@@ -4,6 +4,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { DeferredChatling } from "@/components/DeferredChatling";
 import { DeferredWidgets } from "@/components/DeferredWidgets";
@@ -116,6 +117,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Header />
+        {/* Outside the Suspense boundary below: that boundary streams late (client-only widgets),
+            and a late breadcrumb bar pushes <main> down 69px (layout shift on inner pages). */}
+        <Breadcrumbs />
         <Suspense fallback={null}>
           <DeferredWidgets />
         </Suspense>
