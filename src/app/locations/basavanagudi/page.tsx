@@ -134,6 +134,13 @@ export default function BasavanagudiLocationPage() {
           The Green Line metro at Lalbagh Station is roughly 2.5 km, so commutes from JP Nagar,
           Banashankari, and the city centre do not require a Koramangala hop.
         </p>
+        <p className="text-neutral-700 max-w-3xl mb-8">
+          Travelling from the neighbouring Jayanagar area? Our{" "}
+          <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
+            guide to reaching Spacio from Jayanagar
+          </Link>{" "}
+          covers routes and travel options. Spacio has one centre, here in Basavanagudi.
+        </p>
         <div className="grid sm:grid-cols-3 gap-4">
           {[
             { icon: MapPin, title: "Gandhi Bazaar / NAT Street", desc: "Walkable South Bangalore neighbourhood, a short hop from the coworking centre." },

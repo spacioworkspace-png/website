@@ -69,7 +69,7 @@ export const PLANS: Plan[] = [
     description: "Full-day coworking access from 9 AM to 7 PM at Spacio Workspace, Basavanagudi.",
     shortDescription: "Work for a day with WiFi, common areas and a professional setting.",
     image: "/images/workspace-yellow-green-walls.jpg",
-    videoTour: "/day-pass-tour.mp4",
+    videoTour: "/tour.mp4", // dedicated day-pass video not available; centre tour shows the shared space
     ctaLabel: "Enquire About Day Pass",
     faqs: [
       {

@@ -256,12 +256,9 @@ export function HomePage() {
       <HomeVideoShowcase />
 
       {/* Social proof */}
-      <section className="border-y border-neutral-100 bg-white" aria-labelledby="trust-heading">
+      <section className="border-y border-neutral-100 bg-white" aria-label="Member testimonials and Google reviews">
         <div className="mx-auto max-w-7xl px-4 py-10">
-          <h2 id="trust-heading" className="sr-only">
-            Member testimonials and Google reviews
-          </h2>
-          <GoogleReviews />
+          <GoogleReviews headingLevel="h2" />
           <p className="text-center text-sm text-neutral-600 pb-6">
             Watch member videos above, or{" "}
             <Link href="/reviews" className="font-semibold text-primary hover:underline">

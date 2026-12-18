@@ -209,7 +209,7 @@ export function MobileHomePage() {
           Good work starts with the right environment.
         </h2>
         <div className="mt-8">
-          <GoogleReviews />
+          <GoogleReviews headingLevel="h2" />
         </div>
         <p className="mt-6 text-sm">
           <Link href="/reviews" className="font-semibold text-[var(--m-navy)] hover:underline">

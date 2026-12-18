@@ -3,7 +3,8 @@ import Link from "next/link";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { PublicTransportSection } from "@/components/PublicTransportSection";
 import { Reveal } from "@/components/Reveal";
-import { whatsappUrl } from "@/lib/site";
+import { FaqSection } from "@/components/FaqSection";
+import { SITE_FAQS, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 const collections = [
@@ -119,6 +120,7 @@ export default function WorkspacesPage() {
       </section>
 
       <PlanVideoSection showAllTours />
+      <FaqSection items={[SITE_FAQS[2], SITE_FAQS[3], SITE_FAQS[4]]} title="Choosing a workspace plan" />
       <PublicTransportSection />
 
       <section className="bg-gradient-to-br from-primary/15 via-orange-50 to-white">

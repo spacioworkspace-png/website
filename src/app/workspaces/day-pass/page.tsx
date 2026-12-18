@@ -55,6 +55,13 @@ export default function DayPassPage() {
       ]}
       ctaTitle="Ready for a better working day?"
       ctaBody="Enquire on WhatsApp for day-pass availability, or schedule a short visit to see the space."
+      featuresHeading="What your day pass includes"
+      audiencesHeading="Who a day pass suits"
+      howItWorks={[
+        { title: "Check availability", description: "WhatsApp or call us for the day you want to work. Our team confirms day-pass availability." },
+        { title: "Confirm your day", description: "We share current day-pass details when you enquire — rates are not published online." },
+        { title: "Arrive between 9 AM and 7 PM", description: "Come to Sree Devi Complex, N.A.T. Road, Gandhi Bazaar. Day-pass access runs 9 AM to 7 PM." },
+      ]}
       related={[
         { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
         { href: "/workspaces/meeting-rooms", label: "Meeting rooms" },

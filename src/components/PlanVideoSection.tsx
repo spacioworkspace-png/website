@@ -64,11 +64,6 @@ export function PlanVideoSection({
                 ? `Explore the ${plan.name.toLowerCase()} at our Basavanagudi centre from your phone or laptop. When you are ready, book a free visit to see it in person.`
                 : "Explore Spacio Workspace in Basavanagudi before you visit. Each plan below has its own walkthrough video."}
             </p>
-            <ul className="mt-5 space-y-2 text-sm text-neutral-700">
-              <li>▸ Native player controls — play, pause, volume, fullscreen</li>
-              <li>▸ Works on mobile — tap to play, no app required</li>
-              <li>▸ {plan ? "Prefer in person?" : "Ready to visit?"} Book a free tour anytime</li>
-            </ul>
             <div className="mt-6 flex flex-col gap-3">
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 <Link
@@ -116,7 +111,7 @@ export function PlanVideoSection({
               {!planId ? null : (
                 <li>
                   <Link
-                    href="/tour#video-tour"
+                    href="/#video-experience"
                     className="block rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary hover:bg-primary/10 transition-colors min-h-[44px] flex items-center"
                   >
                     Centre overview tour

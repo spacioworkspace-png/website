@@ -56,6 +56,8 @@ export default function SoloCabinPage() {
       ]}
       ctaTitle="Interested in a private cabin?"
       ctaBody="WhatsApp us for availability, or schedule a private tour of the centre."
+      featuresHeading="Inside the solo cabin"
+      audiencesHeading="Who the solo cabin suits"
       related={[
         { href: "/workspaces/three-seater-cabin", label: "3-seater cabin" },
         { href: "/workspaces/six-seater-cabin", label: "6-seater cabin" },

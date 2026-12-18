@@ -5,7 +5,7 @@ import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { RelatedPlans } from "@/components/RelatedPlans";
 import { HeroContactRow, WhatsAppLink, CallLink } from "@/components/ContactCtas";
 import { Reveal } from "@/components/Reveal";
-import { whatsappUrl } from "@/lib/site";
+import { getPlan, whatsappUrl } from "@/lib/site";
 
 export type ServiceFeature = { title: string; description: string };
 export type ServiceAudience = { title: string; description: string };
@@ -34,7 +34,29 @@ type ServicePageShellProps = {
   ctaBody: string;
   related: { href: string; label: string }[];
   afterVideo?: React.ReactNode;
+  /** Descriptive H2s (defaults are derived from the plan name). */
+  featuresHeading?: string;
+  audiencesHeading?: string;
+  /** Ordered enquiry/booking steps. Defaults to the standard membership flow. */
+  howItWorks?: ServiceStep[];
 };
+
+export type ServiceStep = { title: string; description: string };
+
+const DEFAULT_STEPS: ServiceStep[] = [
+  {
+    title: "Tell us what you need",
+    description: "Message or call us with your team size and preferred start date.",
+  },
+  {
+    title: "See the space",
+    description: "Book a free private tour to compare options in person before you decide.",
+  },
+  {
+    title: "Confirm your membership",
+    description: "We share current membership details and availability — rates are not published online.",
+  },
+];
 
 export function ServicePageShell({
   planId,
@@ -60,7 +82,11 @@ export function ServicePageShell({
   ctaBody,
   related,
   afterVideo,
+  featuresHeading,
+  audiencesHeading,
+  howItWorks = DEFAULT_STEPS,
 }: ServicePageShellProps) {
+  const planName = getPlan(planId)?.name.toLowerCase() ?? "workspace";
   return (
     <div className="bg-white min-h-screen">
       <section className="relative bg-gradient-to-br from-primary/10 via-orange-50/40 to-white">
@@ -113,9 +139,8 @@ export function ServicePageShell({
         <div className="mx-auto max-w-7xl px-4">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 mb-3">
-              Why choose this workspace?
+              {featuresHeading ?? `Why choose the ${planName} at Spacio?`}
             </h2>
-            <p className="text-neutral-600">Designed around how you actually work at Spacio.</p>
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, i) => (
@@ -180,9 +205,44 @@ export function ServicePageShell({
         </div>
       </section>
 
+      <section className="py-16 md:py-20 bg-neutral-50" aria-labelledby="how-to-enquire-heading">
+        <div className="mx-auto max-w-5xl px-4">
+          <h2 id="how-to-enquire-heading" className="text-3xl sm:text-4xl font-bold text-neutral-900 text-center mb-10">
+            How to enquire and book
+          </h2>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {howItWorks.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+                <span
+                  className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="text-lg font-semibold text-neutral-900 mb-1">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-700">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 text-center text-sm text-neutral-600">
+            Compare all options on our{" "}
+            <Link href="/pricing" className="font-semibold text-primary hover:underline">
+              membership details page
+            </Link>
+            , or read about{" "}
+            <Link href="/locations/basavanagudi" className="font-semibold text-primary hover:underline">
+              the Basavanagudi centre and how to get here
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       <section className="py-16 md:py-20 bg-gradient-to-br from-orange-50/60 to-white">
         <div className="mx-auto max-w-7xl px-4">
-          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 text-center mb-10">Perfect for</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 text-center mb-10">
+            {audiencesHeading ?? `Who the ${planName} suits`}
+          </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {audiences.map((item) => (
               <div key={item.title} className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">

@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const DISALLOW = ["/api/", "/_next/", "/admin/"];
+// Do not block /_next/ — it serves the CSS/JS (and /_next/image) that crawlers need to render pages.
+const DISALLOW = ["/api/", "/admin/"];
 
 const RULE = {
   allow: "/" as const,

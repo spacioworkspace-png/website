@@ -1,11 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+// Static import: breadcrumbs are server-rendered and hydrate with the page, so the bar never
+// appears after load (which shifted <main> down 69px on inner pages).
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const Breadcrumbs = dynamic(
-  () => import("@/components/Breadcrumbs").then((m) => ({ default: m.Breadcrumbs })),
-  { ssr: false }
-);
 
 const FloatingContact = dynamic(
   () => import("@/components/FloatingContact").then((m) => ({ default: m.FloatingContact })),

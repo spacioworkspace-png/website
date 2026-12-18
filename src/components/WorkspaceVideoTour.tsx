@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 export type VideoTourProps = {
   id?: string;
@@ -10,6 +10,11 @@ export type VideoTourProps = {
   /** Shown under the player — e.g. plan price */
   meta?: string;
 };
+
+/** Serve posters through Next's image optimizer (AVIF/WebP, <=828px) instead of the raw JPEG. */
+function optimizedPoster(poster: string) {
+  return poster.startsWith("/") ? `/_next/image?url=${encodeURIComponent(poster)}&w=828&q=75` : poster;
+}
 
 export function WorkspaceVideoTour({
   id = "workspace-video-tour",
@@ -30,8 +35,8 @@ export function WorkspaceVideoTour({
           className="h-full w-full object-cover"
           controls
           playsInline
-          preload="metadata"
-          poster={poster}
+          preload="none"
+          poster={optimizedPoster(poster)}
           aria-labelledby={titleId}
           aria-describedby={descId}
         >
@@ -60,7 +65,6 @@ export function WorkspaceVideoTour({
         </p>
         {meta ? <p className="text-sm font-medium text-primary">{meta}</p> : null}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-neutral-500">
-          <span>Use player controls for play, pause, volume, and fullscreen.</span>
           <a href={src} download className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
             Download tour video
           </a>
