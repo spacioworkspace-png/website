@@ -3,9 +3,9 @@ import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gallery | Office Space & Private Cabins Basavanagudi",
+  title: "Photos of Spacio Workspace | Cabins, Desks & Meeting Rooms",
   description:
-    "Photos of office space in Basavanagudi — private cabins, dedicated desks, meeting rooms and common areas at Spacio Workspace, near Bull Temple and Lalbagh.",
+    "See the private cabins, dedicated desks, meeting rooms and common areas at Spacio Workspace in Basavanagudi, Bengaluru, before you visit.",
   path: "/gallery",
   keywords: [...SEO_KEYWORDS.workspaces],
 });

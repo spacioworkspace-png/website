@@ -4,9 +4,9 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Meeting Rooms Basavanagudi | Book by the Hour",
+  title: "Meeting Room on Rent in Bangalore | Spacio Basavanagudi",
   description:
-    "Meeting rooms in Basavanagudi for about 4–12 people with AV for hybrid calls. Enquire for booking availability.",
+    "AV-ready meeting rooms for about 4–12 people, booked by the hour in Basavanagudi, South Bengaluru. WhatsApp us for availability.",
   path: "/workspaces/meeting-rooms",
   keywords: [...SEO_KEYWORDS.meetingRoom],
   ogImage: "/images/meeting-room-frosted-glass.jpg",

@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 
 export const metadata: Metadata = pageMeta({
-  title: "Membership Details | Spacio Workspace Basavanagudi",
+  title: "Coworking Plans in Bangalore | Spacio Workspace",
   description:
     "Enquire for Spacio Workspace membership details in Basavanagudi — cabins, desks, day pass, meeting rooms and virtual office.",
   path: "/pricing-bangalore",

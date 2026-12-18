@@ -5,9 +5,9 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Dedicated Desk Basavanagudi | Fixed Seat Coworking",
+  title: "Dedicated Desk Coworking Bangalore | Spacio Basavanagudi",
   description:
-    "Dedicated desk in Basavanagudi with assigned seat, locker and 24/7 access. Enquire for membership details.",
+    "Assigned desk with locker storage, 1Gbps internet and 24/7 member access in Basavanagudi, South Bengaluru. Book a free tour.",
   path: "/workspaces/dedicated-desks",
   keywords: [...SEO_KEYWORDS.dedicatedDesk],
   ogImage: "/images/workspace-orange-screens.jpg",

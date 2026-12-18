@@ -194,6 +194,18 @@ export const PLANS: Plan[] = [
         q: "Can I use Spacio for GST registration in Bangalore?",
         a: "The virtual office provides a business address in Basavanagudi, Bengaluru 560004 that members commonly use for GST, ROC and mail. Confirm documentation needs with our team before applying.",
       },
+      {
+        q: "What is a virtual office?",
+        a: "A virtual office gives your business a professional address — here, in Basavanagudi, Bengaluru — and mail handling, without renting a desk or cabin. If you also need somewhere to work, ask about a day pass or dedicated desk.",
+      },
+      {
+        q: "What documents are involved?",
+        a: "Typical papers include a NOC and an agreement, plus utility references where applicable. Requirements can change, so confirm the current list with our team before you apply. Registration approval is decided by the authorities.",
+      },
+      {
+        q: "Is the virtual office an annual plan?",
+        a: "Yes, the virtual office is offered as an annual plan. Renewal steps and timelines are shared when you enquire.",
+      },
     ],
   },
 ];

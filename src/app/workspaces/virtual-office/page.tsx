@@ -4,9 +4,9 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Virtual Office Basavanagudi | GST Business Address Bangalore",
+  title: "Virtual Office Bangalore | GST Address in Basavanagudi",
   description:
-    "Virtual office in Basavanagudi with business address and mail handling. Enquire for documentation support — GST approval is not guaranteed.",
+    "Business address in Basavanagudi, Bengaluru with mail handling and documentation guidance for GST and ROC. Approval rests with the authorities.",
   path: "/workspaces/virtual-office",
   keywords: [...SEO_KEYWORDS.virtualOffice],
   ogImage: "/images/building-exterior-sree-devi-complex.jpg",
@@ -67,6 +67,42 @@ export default function VirtualOfficePage() {
         { title: "Review the documents", description: "We explain the current document set — such as NOC and agreement — before you apply." },
         { title: "Apply with the authorities", description: "Registration decisions rest with the authorities. Spacio does not guarantee approval." },
       ]}
+      afterVideo={
+        <section className="py-16 md:py-20 bg-white" aria-labelledby="vo-checklist-heading">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 id="vo-checklist-heading" className="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">
+              Before you apply: a short checklist
+            </h2>
+            <p className="text-neutral-700 leading-relaxed mb-6">
+              A virtual office gives your business a business address at Spacio in Basavanagudi, Bengaluru 560004,
+              plus mail handling. It does not include a desk — add a day pass or dedicated desk if you also want to work
+              here. Confirm these points with our team first:
+            </p>
+            <ul className="space-y-3 text-neutral-700">
+              <li className="flex gap-3">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span>What the address is for — GST, ROC or business correspondence — so we can explain the right papers.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span>The current document set, such as a NOC, an agreement and utility references where applicable.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span>The plan term and renewal steps. The virtual office is an annual plan.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span>How incoming mail is handled, which is explained when you enrol.</span>
+              </li>
+            </ul>
+            <p className="mt-6 text-sm text-neutral-600">
+              Registration decisions rest with the authorities. Spacio provides the address and documentation support and
+              does not guarantee approval.
+            </p>
+          </div>
+        </section>
+      }
       related={[
         { href: "/workspaces/day-pass", label: "Day pass" },
         { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },

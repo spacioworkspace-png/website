@@ -6,9 +6,9 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { PRICING_FAQS } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Membership Details | Spacio Workspace Basavanagudi",
+  title: "Coworking Membership Options | Spacio Basavanagudi",
   description:
-    "Get membership details for coworking in Basavanagudi — private cabins, desks, day pass, meeting rooms and virtual office.",
+    "Compare day pass, dedicated desk, private cabin, meeting room and virtual office options in Basavanagudi. Rates are shared on enquiry — WhatsApp us or book a tour.",
   path: "/pricing",
   keywords: [...SEO_KEYWORDS.workspaces],
 });
