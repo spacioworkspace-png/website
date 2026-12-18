@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ContactCtaPair } from "@/components/ContactCtas";
-import { FaqSection } from "@/components/FaqSection";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
-import { PRICING_FAQS, PLANS, whatsappUrl } from "@/lib/site";
+import { PLANS, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export default function PricingPage() {
@@ -80,7 +79,6 @@ export default function PricingPage() {
       </section>
 
       <PlanVideoSection showAllTours />
-      <FaqSection items={PRICING_FAQS} title="Before you enquire" />
     </div>
   );
 }

@@ -94,7 +94,7 @@ export function organizationGraph() {
         email: EMAIL,
         category: "Coworking space",
         currenciesAccepted: "INR",
-        paymentAccepted: "UPI, Card, Bank transfer",
+        paymentAccepted: "UPI, Bank transfer",
         parentOrganization: { "@id": orgId },
         address: {
           "@type": "PostalAddress",
@@ -110,22 +110,6 @@ export function organizationGraph() {
           longitude: GEO.longitude,
         },
         hasMap: MAPS_URL,
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "00:00",
-            closes: "23:59",
-          },
-        ],
         areaServed: [
           { "@type": "AdministrativeArea", name: "Basavanagudi" },
           { "@type": "AdministrativeArea", name: "South Bengaluru" },

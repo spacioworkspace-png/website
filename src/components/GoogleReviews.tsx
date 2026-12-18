@@ -17,7 +17,9 @@ type ReviewsResponse = {
 const GBP_URL =
   "https://www.google.com/maps/place/Spacio+Workspace/@12.9449135,77.5658325,17z";
 
-export function GoogleReviews() {
+export function GoogleReviews({ headingLevel = "h1" }: { headingLevel?: "h1" | "h2" }) {
+  const Heading = headingLevel;
+  const isHome = headingLevel === "h2";
   const [data, setData] = useState<ReviewsResponse>({ reviews: [] });
   const [loaded, setLoaded] = useState(false);
 
@@ -36,11 +38,17 @@ export function GoogleReviews() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20">
+    <section className={isHome ? "mx-auto max-w-7xl px-4 py-10" : "mx-auto max-w-7xl px-4 py-20"}>
       <div className="text-center mb-10">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900">
+        <Heading
+          className={
+            isHome
+              ? "text-3xl md:text-4xl font-bold text-neutral-900"
+              : "text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900"
+          }
+        >
           Reviews of Spacio Workspace
-        </h1>
+        </Heading>
         <p className="mt-4 text-neutral-700 max-w-2xl mx-auto">
           Google reviews for our Basavanagudi coworking centre. We only show reviews from Google — no invented counts or sample quotes.
         </p>
@@ -51,10 +59,14 @@ export function GoogleReviews() {
         ) : null}
       </div>
 
-      {loaded && data.reviews.length === 0 ? (
+      {!loaded ? (
+        <div className="min-h-[14rem]" aria-hidden="true" />
+      ) : data.reviews.length === 0 ? (
         <div className="max-w-xl mx-auto text-center rounded-2xl border border-neutral-200 p-8">
           <p className="text-neutral-700 mb-6">
-            Live Google reviews are not connected on this site yet. Read what members wrote on Google Maps, or book a tour and see the space yourself.
+            {isHome
+              ? "Read what members say about Spacio Workspace on Google Maps, or book a tour and see the space yourself."
+              : "Live Google reviews are not connected on this site yet. Read what members wrote on Google Maps, or book a tour and see the space yourself."}
           </p>
           <a
             href={GBP_URL}

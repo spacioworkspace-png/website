@@ -15,7 +15,7 @@ export function HomeHero() {
           <p className={styles.eyebrow}>Boutique coworking · Basavanagudi, South Bengaluru</p>
 
           <h1 id="hero-heading" className={styles.title}>
-            A better place to do your best work.
+            A Better Place to Work in Basavanagudi, Bengaluru
           </h1>
 
           <p className={styles.lead}>
