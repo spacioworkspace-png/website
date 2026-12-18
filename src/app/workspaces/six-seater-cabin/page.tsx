@@ -55,6 +55,8 @@ export default function SixSeaterCabinPage() {
       ]}
       ctaTitle="Looking for a 6-seater cabin?"
       ctaBody="Message us on WhatsApp or book a private tour."
+      featuresHeading="Inside the 6-seater cabin"
+      audiencesHeading="Who the 6-seater cabin suits"
       related={[
         { href: "/workspaces/three-seater-cabin", label: "3-seater cabin" },
         { href: "/workspaces/solo-cabin", label: "Solo cabin" },

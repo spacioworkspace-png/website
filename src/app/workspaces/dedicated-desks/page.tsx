@@ -56,6 +56,8 @@ export default function DedicatedDesksPage() {
       ]}
       ctaTitle="Ready for your dedicated desk?"
       ctaBody="Enquire for availability or schedule a tour to see the floor in person."
+      featuresHeading="What a dedicated desk includes"
+      audiencesHeading="Who dedicated desks suit"
       related={[
         { href: "/workspaces/solo-cabin", label: "Private cabins" },
         { href: "/workspaces/day-pass", label: "Day pass" },

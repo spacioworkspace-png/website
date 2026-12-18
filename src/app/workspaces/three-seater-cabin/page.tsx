@@ -55,6 +55,8 @@ export default function ThreeSeaterCabinPage() {
       ]}
       ctaTitle="Enquire about a 3-seater cabin"
       ctaBody="WhatsApp our team or schedule a private tour."
+      featuresHeading="Inside the 3-seater cabin"
+      audiencesHeading="Who the 3-seater cabin suits"
       related={[
         { href: "/workspaces/solo-cabin", label: "Solo cabin" },
         { href: "/workspaces/six-seater-cabin", label: "6-seater cabin" },

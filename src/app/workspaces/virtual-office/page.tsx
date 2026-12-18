@@ -60,6 +60,13 @@ export default function VirtualOfficePage() {
       ]}
       ctaTitle="Need a Basavanagudi business address?"
       ctaBody="Chat with our team about virtual office options, documents and next steps."
+      featuresHeading="What the virtual office includes"
+      audiencesHeading="Who the virtual office suits"
+      howItWorks={[
+        { title: "Tell us what you need", description: "Let us know whether the address is for GST, ROC or business correspondence." },
+        { title: "Review the documents", description: "We explain the current document set — such as NOC and agreement — before you apply." },
+        { title: "Apply with the authorities", description: "Registration decisions rest with the authorities. Spacio does not guarantee approval." },
+      ]}
       related={[
         { href: "/workspaces/day-pass", label: "Day pass" },
         { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },

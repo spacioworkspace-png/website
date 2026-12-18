@@ -55,6 +55,13 @@ export default function MeetingRoomsPage() {
       ]}
       ctaTitle="Need a meeting room?"
       ctaBody="Tell us your date, time and headcount — we’ll share availability."
+      featuresHeading="What the meeting rooms offer"
+      audiencesHeading="What the meeting rooms are used for"
+      howItWorks={[
+        { title: "Share your requirements", description: "Send your date, time and headcount on WhatsApp, or call us." },
+        { title: "We confirm the slot", description: "Our team confirms availability and booking terms for your hourly slot." },
+        { title: "Meet at Spacio", description: "Use the room for your session, with AV support for presentations and hybrid calls." },
+      ]}
       related={[
         { href: "/workspaces/day-pass", label: "Day pass" },
         { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
