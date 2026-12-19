@@ -139,7 +139,12 @@ export default function BasavanagudiLocationPage() {
           <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
             guide to reaching Spacio from Jayanagar
           </Link>{" "}
-          covers routes and travel options. Spacio has one centre, here in Basavanagudi.
+          covers routes and travel options. Spacio has one centre, here in Basavanagudi. More
+          broadly, see{" "}
+          <Link href="/locations/south-bangalore" className="font-semibold text-primary hover:underline">
+            coworking in South Bangalore
+          </Link>
+          .
         </p>
         <div className="grid sm:grid-cols-3 gap-4">
           {[

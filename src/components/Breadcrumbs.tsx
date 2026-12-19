@@ -12,6 +12,9 @@ const LABELS: Record<string, string> = {
   locations: "Locations",
   basavanagudi: "Basavanagudi",
   jayanagar: "Near Jayanagar",
+  "south-bangalore": "South Bangalore",
+  "choose-a-workspace-plan": "Choosing a plan",
+  "virtual-office-gst-bangalore": "Virtual office for GST",
   gallery: "Gallery",
   reviews: "Reviews",
   contact: "Contact",
@@ -34,7 +37,7 @@ export function Breadcrumbs() {
 
   // "/locations" is only a path prefix (no page exists there), so it is not a breadcrumb step.
   const segments = pathname.split("/").filter(Boolean);
-  const NON_PAGE_SEGMENTS = new Set(["locations"]);
+  const NON_PAGE_SEGMENTS = new Set(["locations", "guides"]);
   const crumbs = [
     { name: "Home", path: "/" },
     ...segments

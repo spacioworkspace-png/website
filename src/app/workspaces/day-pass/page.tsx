@@ -4,7 +4,7 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Day Pass Basavanagudi | Flexible Day Coworking",
+  title: "Coworking Day Pass in Bangalore | Spacio Basavanagudi",
   description:
     "Day pass in Basavanagudi for single-day coworking. Full-day access 9 AM–7 PM and 1Gbps WiFi. Enquire for availability.",
   path: "/workspaces/day-pass",

@@ -47,6 +47,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE_URL}/images/building-exterior-sree-devi-complex.jpg`],
     },
     {
+      path: "/locations/south-bangalore",
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [`${SITE_URL}/images/building-exterior-sree-devi-complex.jpg`],
+    },
+    { path: "/guides/choose-a-workspace-plan", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/guides/virtual-office-gst-bangalore", changeFrequency: "monthly", priority: 0.7 },
+    {
       path: "/gallery",
       changeFrequency: "monthly",
       priority: 0.7,

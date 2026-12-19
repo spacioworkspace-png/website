@@ -45,6 +45,11 @@ export default function PricingPage() {
               <h3 className="text-lg font-bold text-neutral-900">{plan.name}</h3>
               <p className="mt-2 text-sm text-neutral-600 flex-1">{plan.shortDescription}</p>
               <p className="mt-2 text-xs text-neutral-500">{plan.unitLabel}</p>
+              {plan.startingPrice && (
+                <p className="mt-2 text-sm font-semibold text-neutral-900">
+                  Starting from ₹{plan.startingPrice.amountInr.toLocaleString("en-IN")} {plan.startingPrice.per}
+                </p>
+              )}
               <div className="mt-4 flex flex-col gap-2">
                 <Link
                   href={plan.path}
@@ -76,6 +81,16 @@ export default function PricingPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-16 text-center">
+        <p className="text-neutral-700">
+          Not sure which plan fits? Read{" "}
+          <Link href="/guides/choose-a-workspace-plan" className="font-semibold text-primary hover:underline">
+            day pass, dedicated desk or private cabin: how to choose
+          </Link>
+          .
+        </p>
       </section>
 
       <PlanVideoSection showAllTours />

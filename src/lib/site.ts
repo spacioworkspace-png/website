@@ -43,6 +43,11 @@ export type Plan = {
   path: string;
   /** Billing cadence label only — no public rates */
   unitLabel: string;
+  /**
+   * Optional public "starting from" rate. Leave undefined until the owner confirms a figure; the pricing page
+   * only shows a price when this is set, so no rate is ever invented.
+   */
+  startingPrice?: { amountInr: number; per: string };
   description: string;
   shortDescription: string;
   image: string;

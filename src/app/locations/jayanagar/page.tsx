@@ -115,6 +115,7 @@ export default function JayanagarNearbyPage() {
               { href: "/workspaces/solo-cabin", label: "Private Cabins", detail: "Enquire for limited availability" },
               { href: "/workspaces/meeting-rooms", label: "Meeting Rooms", detail: "AV-ready rooms for 4–12" },
               { href: "/locations/basavanagudi", label: "Basavanagudi guide", detail: "Neighbourhood and landmarks" },
+              { href: "/locations/south-bangalore", label: "South Bangalore", detail: "Coworking across South Bengaluru" },
             ].map((item) => (
               <Link
                 key={item.href}

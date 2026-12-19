@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
@@ -99,6 +100,14 @@ export default function VirtualOfficePage() {
             <p className="mt-6 text-sm text-neutral-600">
               Registration decisions rest with the authorities. Spacio provides the address and documentation support and
               does not guarantee approval.
+            </p>
+            <p className="mt-4 text-neutral-700 leading-relaxed">
+              Your business does not need to be based in Basavanagudi to use the address. Businesses elsewhere in
+              Bengaluru can use it for correspondence. Read our{" "}
+              <Link href="/guides/virtual-office-gst-bangalore" className="font-semibold text-primary hover:underline">
+                guide to using a virtual office for GST in Bangalore
+              </Link>{" "}
+              for what to confirm before you apply.
             </p>
           </div>
         </section>
