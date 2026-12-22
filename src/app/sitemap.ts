@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { AD_LANDING_PAGES, GALLERY_IMAGES, PLANS, SITE_UPDATED, SITE_URL } from "@/lib/site";
+import { GALLERY_IMAGES, PLANS, SITE_UPDATED, SITE_URL } from "@/lib/site";
 import { TESTIMONIAL_POSTERS } from "@/lib/testimonials";
 
 export const revalidate = 3600;
@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(SITE_UPDATED);
   const testimonialImages = TESTIMONIAL_POSTERS.map((poster) => `${SITE_URL}${poster}`);
 
+  // Google Ads landing pages (/…-bangalore) are left out: each one is canonicalised to its main page.
   const pages: {
     path: string;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -58,12 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
     { path: "/refund", changeFrequency: "yearly", priority: 0.3 },
-    ...AD_LANDING_PAGES.map((page) => ({
-      path: page.path,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-      ...(page.image ? { images: [`${SITE_URL}${page.image}`] } : {}),
-    })),
   ];
 
   return pages.map(({ path, changeFrequency, priority, images }) => ({

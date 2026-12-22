@@ -56,6 +56,23 @@ export function serviceOfferJsonLd(planId: string) {
       { "@type": "AdministrativeArea", name: "Basavanagudi" },
       { "@type": "City", name: "Bengaluru" },
     ],
+    ...(plan.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: `${SITE_URL}${plan.path}`,
+            priceCurrency: "INR",
+            // Starting prices are marked as a minimum, not as the exact price.
+            ...(plan.price.from ? {} : { price: plan.price.amount }),
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              ...(plan.price.from ? { minPrice: plan.price.amount } : { price: plan.price.amount }),
+              priceCurrency: "INR",
+              unitText: plan.price.per,
+            },
+          },
+        }
+      : {}),
   };
 }
 

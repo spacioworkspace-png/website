@@ -2,12 +2,13 @@ import { CabinDeskCompare } from "@/components/CabinDeskCompare";
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Private Solo Cabin Basavanagudi | Enclosed Office",
+  title: "Private Cabin Office Space in Bangalore | Basavanagudi",
   description:
-    "Solo private cabin in Basavanagudi with 24/7 access and 1Gbps internet. Limited availability — enquire for a tour.",
+    `Private cabins for 1, 3 or 6 people in Basavanagudi, South Bangalore, ${priceInText("solo-cabin")}. Lockable, 24/7 access, 1Gbps internet. Book a free tour.`,
   path: "/workspaces/solo-cabin",
   keywords: [...SEO_KEYWORDS.privateCabin],
   ogImage: "/images/solo-cabin-workspace.jpg",
@@ -18,9 +19,10 @@ export default function SoloCabinPage() {
   return (
     <ServicePageShell
       planId="solo-cabin"
-      eyebrow="Private Cabins · Solo"
-      title="Your own space to focus, build and grow."
-      lead="A fully enclosed solo cabin in Basavanagudi for founders, consultants and professionals who need privacy for calls and deep work. Cabin inventory is limited — enquire for current availability."
+      eyebrow="Private Cabins · 1, 3 and 6 seats"
+      title="Private cabin office space in Basavanagudi, Bangalore"
+      tagline="Your own space to focus, build and grow."
+      lead="Lockable cabins for one, three or six people near Gandhi Bazaar, on a monthly membership instead of a long commercial lease. This page covers the solo cabin and compares all three sizes."
       heroImage="/images/solo-cabin-workspace.jpg"
       heroImageAlt="Solo private cabin interior at Spacio Workspace"
       trackingLocation="solo-cabin-hero"
@@ -46,8 +48,8 @@ export default function SoloCabinPage() {
       ]}
       storyImage="/images/hero-solo-cabin.jpg"
       storyImageAlt="Premium solo cabin workspace at Spacio"
-      termsTitle="Availability on enquiry"
-      termsBody="Private cabin membership details and move-in timelines are shared privately. Inventory is limited."
+      termsTitle="Check cabin availability"
+      termsBody="The final price depends on the cabin. Cabins are limited, so ask us what is free now and when you could move in."
       termsFacts={["Solo cabin", "24/7 access", "1Gbps internet", "Basavanagudi"]}
       audiences={[
         { title: "Founders", description: "Build with focus while staying close to South Bengaluru networks." },
@@ -61,6 +63,7 @@ export default function SoloCabinPage() {
         { href: "/workspaces/six-seater-cabin", label: "6-seater cabin" },
         { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
       ]}
+      optionIds={["solo-cabin", "three-seater-cabin", "six-seater-cabin"]}
       afterVideo={<CabinDeskCompare />}
     />
   );

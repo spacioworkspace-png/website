@@ -17,7 +17,7 @@ type ReviewsResponse = {
 const GBP_URL =
   "https://www.google.com/maps/place/Spacio+Workspace/@12.9449135,77.5658325,17z";
 
-export function GoogleReviews() {
+export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?: "h1" | "h2" }) {
   const [data, setData] = useState<ReviewsResponse>({ reviews: [] });
   const [loaded, setLoaded] = useState(false);
 
@@ -38,9 +38,9 @@ export function GoogleReviews() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-20">
       <div className="text-center mb-10">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900">
+        <Heading className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900">
           Reviews of Spacio Workspace
-        </h1>
+        </Heading>
         <p className="mt-4 text-neutral-700 max-w-2xl mx-auto">
           Google reviews for our Basavanagudi coworking centre. We only show reviews from Google — no invented counts or sample quotes.
         </p>

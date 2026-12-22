@@ -18,7 +18,7 @@ export default function DayPassBangalore() {
           </div>
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-20 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >

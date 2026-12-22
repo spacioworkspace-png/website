@@ -4,8 +4,10 @@ import { PlanSeo } from "@/components/PlanSeo";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { RelatedPlans } from "@/components/RelatedPlans";
 import { HeroContactRow, WhatsAppLink, CallLink } from "@/components/ContactCtas";
+import { PlanOptions } from "@/components/service/PlanOptions";
+import { CentreDetails } from "@/components/service/CentreDetails";
 import { Reveal } from "@/components/Reveal";
-import { whatsappUrl } from "@/lib/site";
+import { getPlan, priceLabel, whatsappUrl } from "@/lib/site";
 
 export type ServiceFeature = { title: string; description: string };
 export type ServiceAudience = { title: string; description: string };
@@ -14,6 +16,8 @@ type ServicePageShellProps = {
   planId: string;
   eyebrow: string;
   title: string;
+  /** Short brand line shown under the H1 */
+  tagline?: string;
   lead: string;
   heroImage: string;
   heroImageAlt: string;
@@ -34,12 +38,15 @@ type ServicePageShellProps = {
   ctaBody: string;
   related: { href: string; label: string }[];
   afterVideo?: React.ReactNode;
+  /** Plans compared in the "Starting options" table — defaults to this plan */
+  optionIds?: string[];
 };
 
 export function ServicePageShell({
   planId,
   eyebrow,
   title,
+  tagline,
   lead,
   heroImage,
   heroImageAlt,
@@ -60,7 +67,10 @@ export function ServicePageShell({
   ctaBody,
   related,
   afterVideo,
+  optionIds,
 }: ServicePageShellProps) {
+  const plan = getPlan(planId);
+
   return (
     <div className="bg-white min-h-screen">
       <section className="relative bg-gradient-to-br from-primary/10 via-orange-50/40 to-white">
@@ -71,7 +81,11 @@ export function ServicePageShell({
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight">
               {title}
             </h1>
+            {tagline ? <p className="text-xl font-medium text-neutral-800 mb-3">{tagline}</p> : null}
             <p className="text-lg text-neutral-700 leading-relaxed mb-6">{lead}</p>
+            {plan?.price ? (
+              <p className="mb-6 text-2xl font-bold text-neutral-900">{priceLabel(plan)}</p>
+            ) : null}
             <HeroContactRow
               className="mb-6"
               location={trackingLocation}
@@ -106,6 +120,8 @@ export function ServicePageShell({
         </div>
       </section>
 
+      <PlanOptions planIds={optionIds ?? [planId]} trackingLocation={trackingLocation} />
+      <CentreDetails trackingLocation={trackingLocation} />
       <PlanVideoSection planId={planId} showAllTours />
       {afterVideo}
 

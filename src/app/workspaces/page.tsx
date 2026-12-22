@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { PublicTransportSection } from "@/components/PublicTransportSection";
+import { CallLink } from "@/components/ContactCtas";
 import { Reveal } from "@/components/Reveal";
-import { whatsappUrl } from "@/lib/site";
+import { PLANS, priceLabel, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 const collections = [
@@ -49,22 +50,36 @@ const collections = [
   },
 ];
 
+function pricePath(href: string) {
+  const plan = PLANS.find((p) => p.path === href);
+  return plan ? priceLabel(plan) : null;
+}
+
 export default function WorkspacesPage() {
   return (
     <div className="bg-white min-h-screen">
       <section className="relative bg-gradient-to-br from-primary/10 via-orange-50/50 to-white overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50 pointer-events-none" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-20">
-          <Reveal className="max-w-3xl">
+          <div className="max-w-3xl">
             <span className="badge-premium mb-4 inline-block">Workspace collection</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight">
-              Your work. <span className="text-gradient">Your space.</span>
+              Coworking and office space in <span className="text-gradient">Basavanagudi, Bangalore</span>
             </h1>
             <p className="mt-4 text-lg text-neutral-700 leading-relaxed">
               Explore Spacio’s options in Basavanagudi. Day pass, virtual office and dedicated desks are easy
-              starting points — private cabins available when inventory allows. Membership details on enquiry.
+              starting points — private cabins available when inventory allows.
             </p>
-          </Reveal>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/book-tour"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90"
+              >
+                Book a free tour
+              </Link>
+              <CallLink location="workspaces-hero-call" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -95,12 +110,13 @@ export default function WorkspacesPage() {
                   ) : null}
                   <h2 className="text-2xl md:text-3xl font-bold text-neutral-900">{item.title}</h2>
                   <p className="mt-3 text-neutral-700 leading-relaxed max-w-md">{item.description}</p>
+                  <p className="mt-3 text-lg font-bold text-neutral-900">{pricePath(item.href)}</p>
                   <div className="mt-7 flex flex-col sm:flex-row gap-3">
                     <Link
                       href={item.href}
                       className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-primary/90 shadow-md shadow-primary/20"
                     >
-                      Explore
+                      View {item.title.toLowerCase()}
                     </Link>
                     <a
                       href={whatsappUrl(item.message)}

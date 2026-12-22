@@ -9,7 +9,9 @@ import {
   ADDRESS,
   GALLERY_IMAGES,
   MAPS_URL,
+  PLANS,
   SITE_FAQS,
+  priceLabel,
 } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
@@ -83,6 +85,11 @@ const WHY = [
 
 const gallery = GALLERY_IMAGES.filter((img) => !img.src.includes("og-image")).slice(0, 6);
 
+function cardPrice(href: string) {
+  const plan = PLANS.find((p) => p.path === href);
+  return plan ? priceLabel(plan) : null;
+}
+
 export function HomePage() {
   return (
     <div className="bg-white">
@@ -137,7 +144,7 @@ export function HomePage() {
               Explore our workspace
             </h2>
             <p className="mt-3 text-neutral-600">
-              Clear options for how you work — enquire for membership details and availability.
+              Clear options and prices for how you work. Call or book a free tour to check availability.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -164,6 +171,7 @@ export function HomePage() {
                   </Link>
                 </h3>
                   <p className="mt-2 text-sm text-neutral-600 leading-relaxed flex-1">{card.description}</p>
+                  <p className="mt-3 font-bold text-neutral-900">{cardPrice(card.href)}</p>
                   {"related" in card && card.related ? (
                     <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-neutral-500">
                       {card.related.map((r) => (
@@ -261,7 +269,7 @@ export function HomePage() {
           <h2 id="trust-heading" className="sr-only">
             Member testimonials and Google reviews
           </h2>
-          <GoogleReviews />
+          <GoogleReviews headingLevel="h2" />
           <p className="text-center text-sm text-neutral-600 pb-6">
             Watch member videos above, or{" "}
             <Link href="/reviews" className="font-semibold text-primary hover:underline">
@@ -282,8 +290,11 @@ export function HomePage() {
             </h2>
             <p className="mt-4 text-neutral-600 leading-relaxed">
               Spacio Workspace sits on N.A.T. Road in Basavanagudi, close to Gandhi Bazaar — a practical base for
-              professionals who work across South Bengaluru, including nearby Jayanagar. Spacio operates one
-              centre: Basavanagudi.
+              professionals who work across South Bengaluru, including{" "}
+              <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
+                nearby Jayanagar
+              </Link>
+              . Spacio operates one centre: Basavanagudi.
             </p>
             <div className="mt-6 flex gap-3 text-sm text-neutral-700">
               <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden />

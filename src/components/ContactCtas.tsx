@@ -115,7 +115,7 @@ type HeroContactRowProps = {
   className?: string;
 };
 
-/** Hero pattern: WhatsApp + Call + optional book-tour link. */
+/** Hero pattern: book a tour first, then call, then WhatsApp. */
 export function HeroContactRow({
   whatsappMessage,
   location,
@@ -127,16 +127,16 @@ export function HeroContactRow({
 }: HeroContactRowProps) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
-      <WhatsAppLink message={whatsappMessage} location={`${location}-whatsapp`}>
-        {whatsappLabel}
-      </WhatsAppLink>
-      <CallLink location={`${location}-call`}>{callLabel}</CallLink>
       <Link
         href={bookTourHref}
-        className="rounded-xl border border-primary px-6 py-3 text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]"
+        className="rounded-xl bg-primary px-6 py-3 text-white font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]"
       >
         {bookTourLabel}
       </Link>
+      <CallLink location={`${location}-call`}>{callLabel}</CallLink>
+      <WhatsAppLink message={whatsappMessage} location={`${location}-whatsapp`} variant="outline">
+        {whatsappLabel}
+      </WhatsAppLink>
     </div>
   );
 }

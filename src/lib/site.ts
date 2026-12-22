@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.spacioworkspace.com";
 export const SITE_NAME = "Spacio Workspace";
-export const SITE_UPDATED = "2026-11-10";
+export const SITE_UPDATED = "2026-12-22";
 
 export const PHONE_DISPLAY = "+91 70227 80310";
 export const PHONE_TEL = "+917022780310";
@@ -41,8 +41,18 @@ export type Plan = {
   id: string;
   name: string;
   path: string;
-  /** Billing cadence label only — no public rates */
+  /** Billing cadence label */
   unitLabel: string;
+  /** Smallest way to start on this plan — shown wherever a price is not set. */
+  startingOption: string;
+  /**
+   * Public price in rupees. This is the only place to change a price: the plan pages,
+   * plans table, FAQs, page titles/descriptions and structured data all read it.
+   * Set `from: true` when it is a starting price. Leave out for "Price on enquiry".
+   */
+  price?: { amount: number; per: "hour" | "day" | "month" | "year"; from?: boolean };
+  capacity: string;
+  access: string;
   description: string;
   shortDescription: string;
   image: string;
@@ -66,19 +76,27 @@ export const PLANS: Plan[] = [
     name: "Day pass",
     path: "/workspaces/day-pass",
     unitLabel: "flexible day access",
+    startingOption: "One day, no monthly commitment",
+    price: { amount: 200, per: "day" },
+    capacity: "1 person",
+    access: "9 AM–7 PM",
     description: "Full-day coworking access from 9 AM to 7 PM at Spacio Workspace, Basavanagudi.",
     shortDescription: "Work for a day with WiFi, common areas and a professional setting.",
     image: "/images/workspace-yellow-green-walls.jpg",
-    videoTour: "/day-pass-tour.mp4",
+    videoTour: "/tour.mp4",
     ctaLabel: "Enquire About Day Pass",
     faqs: [
       {
         q: "Can I book a day pass at Spacio Workspace?",
-        a: "Yes. Day passes are available for single-day coworking access from 9 AM to 7 PM, including high-speed WiFi and common areas. WhatsApp us for current availability and membership details.",
+        a: "Yes. Day passes are available for single-day coworking access from 9 AM to 7 PM, including high-speed WiFi and common areas. WhatsApp us to check seats.",
       },
       {
         q: "What is included in a Spacio day pass?",
         a: "A day pass includes a workspace seat, high-speed internet, printing support, beverages, and access to common areas at the Basavanagudi centre.",
+      },
+      {
+        q: "Where is the day pass centre in Bangalore?",
+        a: "Day passes are used at our Basavanagudi centre: No. 7, Sree Devi Complex, N.A.T. Road, Gandhi Bazaar, Bengaluru 560004, near Bull Temple and Lalbagh.",
       },
     ],
   },
@@ -87,6 +105,10 @@ export const PLANS: Plan[] = [
     name: "Dedicated desk",
     path: "/workspaces/dedicated-desks",
     unitLabel: "monthly membership",
+    startingOption: "One assigned desk, monthly membership",
+    price: { amount: 4000, per: "month" },
+    capacity: "1 person",
+    access: "24/7",
     description: "Assigned desk with 24/7 access at Spacio Workspace, Basavanagudi.",
     shortDescription: "Your fixed desk with locker storage and round-the-clock member access.",
     image: "/images/workspace-numbered-cabins.jpg",
@@ -101,6 +123,10 @@ export const PLANS: Plan[] = [
         q: "Is a dedicated desk better than a private cabin?",
         a: "Choose a dedicated desk for a fixed seat in a shared bay. Choose a private cabin if you need a door, privacy for calls, and a lockable room. Our team can help you decide on a tour.",
       },
+      {
+        q: "Can I try the space before taking a dedicated desk?",
+        a: "Yes. Book a free tour, or work from the centre for a day on a day pass (9 AM–7 PM) before you commit to a monthly desk.",
+      },
     ],
   },
   {
@@ -108,6 +134,10 @@ export const PLANS: Plan[] = [
     name: "Solo cabin",
     path: "/workspaces/solo-cabin",
     unitLabel: "monthly membership",
+    startingOption: "One-person cabin, monthly membership",
+    price: { amount: 8500, per: "month", from: true },
+    capacity: "1 person",
+    access: "24/7",
     description: "Private 1-person cabin with 24/7 access at Spacio Workspace, Basavanagudi.",
     shortDescription: "A quiet enclosed cabin for focused work and confidential calls.",
     image: "/images/solo-cabin-workspace.jpg",
@@ -116,11 +146,15 @@ export const PLANS: Plan[] = [
     faqs: [
       {
         q: "Do you offer private cabins in Basavanagudi?",
-        a: "Yes. Spacio offers solo, 3-seater and 6-seater private cabins with 1Gbps internet and 24/7 access. WhatsApp us for membership details and availability.",
+        a: "Yes. Spacio offers solo, 3-seater and 6-seater private cabins with 1Gbps internet and 24/7 access. WhatsApp us for availability.",
       },
       {
         q: "Who is the solo cabin for?",
         a: "The solo cabin is for founders, consultants and professionals who need a quiet enclosed office in Basavanagudi.",
+      },
+      {
+        q: "What cabin sizes do you have?",
+        a: "Three sizes: a solo cabin for one person, a 3-seater cabin and a 6-seater cabin. Tell us your headcount and we will confirm which cabins are free.",
       },
     ],
   },
@@ -129,6 +163,10 @@ export const PLANS: Plan[] = [
     name: "3-seater cabin",
     path: "/workspaces/three-seater-cabin",
     unitLabel: "monthly membership",
+    startingOption: "One cabin for up to three, monthly membership",
+    price: { amount: 16000, per: "month", from: true },
+    capacity: "Up to 3 people",
+    access: "24/7",
     description: "Private cabin for up to three people at Spacio Workspace, Basavanagudi.",
     shortDescription: "A lockable cabin for co-founders and small partner teams.",
     image: "/images/3-seater-cabin-orange-screens.jpg",
@@ -146,6 +184,10 @@ export const PLANS: Plan[] = [
     name: "6-seater cabin",
     path: "/workspaces/six-seater-cabin",
     unitLabel: "monthly membership",
+    startingOption: "One cabin for up to six, monthly membership",
+    price: { amount: 26000, per: "month", from: true },
+    capacity: "Up to 6 people",
+    access: "24/7",
     description: "Private cabin for teams of up to six at Spacio Workspace, Basavanagudi.",
     shortDescription: "A private team cabin without a long commercial lease.",
     image: "/images/6-seater-cabin-workspace.jpg",
@@ -154,7 +196,7 @@ export const PLANS: Plan[] = [
     faqs: [
       {
         q: "Do you have cabins for larger teams?",
-        a: "Yes. The 6-seater cabin suits teams that need a private South Bangalore office. Contact us for membership details.",
+        a: "Yes. The 6-seater cabin suits teams that need a private South Bangalore office. Contact us for availability.",
       },
     ],
   },
@@ -163,6 +205,9 @@ export const PLANS: Plan[] = [
     name: "Meeting rooms",
     path: "/workspaces/meeting-rooms",
     unitLabel: "hourly booking",
+    startingOption: "One room, booked by the hour",
+    capacity: "About 4–12 people",
+    access: "By booking",
     description: "Bookable meeting rooms for 4–12 people with AV for hybrid calls.",
     shortDescription: "Professional rooms for client meetings, interviews and team sessions.",
     image: "/images/meeting-room-frosted-glass.jpg",
@@ -173,6 +218,10 @@ export const PLANS: Plan[] = [
         q: "Are meeting rooms available at Spacio Workspace?",
         a: "Yes. Meeting rooms for about 4 to 12 people include AV for hybrid calls. WhatsApp us to check availability and booking details.",
       },
+      {
+        q: "How do I book a meeting room in Basavanagudi?",
+        a: "Rooms are booked by the hour. Send us your date, time and headcount on WhatsApp or call +91 70227 80310 to confirm a slot.",
+      },
     ],
   },
   {
@@ -180,6 +229,10 @@ export const PLANS: Plan[] = [
     name: "Virtual office",
     path: "/workspaces/virtual-office",
     unitLabel: "annual plan",
+    startingOption: "Business address, annual plan",
+    price: { amount: 15000, per: "year" },
+    capacity: "Per business",
+    access: "Mail handling",
     description: "GST and ROC business address with mail handling at Spacio Workspace, Basavanagudi.",
     shortDescription: "A professional Basavanagudi business address with mail handling support.",
     image: "/images/building-exterior-sree-devi-complex.jpg",
@@ -245,7 +298,7 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How can I enquire about membership?",
-    a: "WhatsApp +91 70227 80310, book a free tour at spacioworkspace.com/book-tour, or visit the Basavanagudi centre. Membership details are shared on enquiry — rates are not published online.",
+    a: "WhatsApp +91 70227 80310, book a free tour at spacioworkspace.com/book-tour, or visit the Basavanagudi centre. Our team shares current plans and availability.",
   },
 ];
 
@@ -269,6 +322,12 @@ export const LOCATION_FAQS: { q: string; a: string }[] = [
 
 export const PRICING_FAQS = [
   {
+    q: "How much does coworking cost at Spacio Workspace in Basavanagudi?",
+    a: `${PLANS.filter((plan) => plan.price)
+      .map((plan) => `${plan.name}: ${priceInText(plan.id)}`)
+      .join(". ")}. Meeting rooms are quoted for your date, time and headcount.`,
+  },
+  {
     q: "How do I get membership details?",
     a: "WhatsApp +91 70227 80310 or book a free tour. Our team shares current membership options and availability based on what you need.",
   },
@@ -282,18 +341,6 @@ export const PRICING_FAQS = [
   },
 ];
 
-/** Keyword landing pages for Google Ads & Meta Ads campaigns. */
-export const AD_LANDING_PAGES: {
-  path: string;
-  image?: string;
-}[] = [
-  { path: "/day-pass-bangalore", image: "/images/workspace-yellow-green-walls.jpg" },
-  { path: "/private-cabins-bangalore", image: "/images/solo-cabin-workspace.jpg" },
-  { path: "/meeting-rooms-bangalore", image: "/images/meeting-room-frosted-glass.jpg" },
-  { path: "/virtual-office-bangalore", image: "/images/building-exterior-sree-devi-complex.jpg" },
-  { path: "/pricing-bangalore" },
-];
-
 export const GALLERY_IMAGES = [
   { src: "/images/building-exterior-sree-devi-complex.jpg", alt: "Sree Devi Complex exterior, Spacio Workspace Basavanagudi" },
   { src: "/images/solo-cabin-workspace.jpg", alt: "Solo private cabin at Spacio Workspace Basavanagudi" },
@@ -305,6 +352,28 @@ export const GALLERY_IMAGES = [
   { src: "/og-image.jpg", alt: "Spacio Workspace coworking space in Basavanagudi, Bengaluru" },
 ];
 
+/** "₹200 a day", "From ₹8,500 a month", or "Price on enquiry" when no price is set. */
+export function priceLabel(plan: Plan): string {
+  if (!plan.price) return "Price on enquiry";
+  const { amount, per, from } = plan.price;
+  return `${from ? "From " : ""}₹${amount.toLocaleString("en-IN")} ${per === "hour" ? "an" : "a"} ${per}`;
+}
+
+/** Same as priceLabel, for use mid-sentence: "from ₹8,500 a month". */
+export function priceInText(planId: string): string {
+  const plan = getPlan(planId);
+  return plan ? priceLabel(plan).replace(/^(From|Price)/, (word) => word.toLowerCase()) : "";
+}
+
+/** Buying question for plans with a public price. */
+export function priceFaq(plan: Plan): { q: string; a: string } | null {
+  if (!plan.price) return null;
+  return {
+    q: `How much does a ${plan.name.toLowerCase()} cost at Spacio?`,
+    a: `${plan.name}: ${priceInText(plan.id)} at our Basavanagudi centre. Call or WhatsApp +91 70227 80310 to confirm availability, GST and any deposit.`,
+  };
+}
+
 export function getPlan(id: string) {
   return PLANS.find((plan) => plan.id === id);
 }
@@ -312,7 +381,7 @@ export function getPlan(id: string) {
 export function getAllVideoTours() {
   return [
     OVERVIEW_VIDEO_TOUR,
-    ...PLANS.filter((plan) => plan.id !== "virtual-office").map((plan) => ({
+    ...PLANS.filter((plan) => plan.videoTour !== OVERVIEW_VIDEO_TOUR.src).map((plan) => ({
       id: plan.id,
       title: `${plan.name} tour`,
       description: plan.description,

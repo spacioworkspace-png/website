@@ -18,7 +18,7 @@ export default function AboutPage() {
         </div>
         <motion.div
           className="relative z-10"
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -26,7 +26,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <motion.h1
               className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, type: "spring" }}
@@ -37,7 +37,7 @@ export default function AboutPage() {
             </motion.h1>
             <motion.p
               className="text-lg sm:text-xl text-neutral-700 max-w-3xl mx-auto leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.8 }}
@@ -154,7 +154,7 @@ export default function AboutPage() {
         <h2 className="text-3xl font-bold text-neutral-900 mb-8 text-center">What the centre includes</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { title: "Basavanagudi location", desc: "NAT Street, near Bull Temple and Lalbagh, South Bangalore." },
+            { title: "Basavanagudi location", desc: "N.A.T. Road, near Bull Temple and Lalbagh, South Bangalore." },
             { title: "1Gbps internet", desc: "Fibre connectivity for calls, code and file transfers." },
             { title: "24/7 member access", desc: "Secure entry for cabin and desk members." },
             { title: "Meeting rooms", desc: "4 to 12 seats with displays and video conferencing. Enquire for booking." },

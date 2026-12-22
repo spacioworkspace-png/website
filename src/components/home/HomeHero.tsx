@@ -12,7 +12,7 @@ export function HomeHero() {
     <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.inner}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Boutique coworking · Basavanagudi, South Bengaluru</p>
+          <p className={styles.eyebrow}>Boutique coworking space in Basavanagudi, Bangalore</p>
 
           <h1 id="hero-heading" className={styles.title}>
             A better place to do your best work.

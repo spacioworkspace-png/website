@@ -34,7 +34,7 @@ export function BookTourForm() {
   return (
     <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
       <motion.div
-        initial={{ opacity: 0, x: -30 }}
+        initial={false}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6 }}
         className="card-premium rounded-2xl border-2 border-primary/20 p-8 bg-white"
@@ -174,7 +174,7 @@ export function BookTourForm() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, x: 30 }}
+        initial={false}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6 }}
         className="space-y-6"
@@ -207,7 +207,7 @@ export function BookTourForm() {
             <div>
               <div className="font-semibold text-neutral-900 mb-1">Basavanagudi</div>
               <p className="text-neutral-600 text-sm">
-                No 7, Sree Devi Complex, NAT Street
+                No 7, Sree Devi Complex, N.A.T. Road
                 <br />
                 Bangalore - 560004
               </p>

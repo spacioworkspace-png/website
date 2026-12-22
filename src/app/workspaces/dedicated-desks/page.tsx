@@ -2,12 +2,13 @@ import { CabinDeskCompare } from "@/components/CabinDeskCompare";
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Dedicated Desk Basavanagudi | Fixed Seat Coworking",
+  title: "Dedicated Desks in Basavanagudi, Bangalore | Spacio",
   description:
-    "Dedicated desk in Basavanagudi with assigned seat, locker and 24/7 access. Enquire for membership details.",
+    `Your own desk in Basavanagudi, South Bangalore at ${priceInText("dedicated-desks")}, with locker, 1Gbps internet and 24/7 access. Book a free tour or call.`,
   path: "/workspaces/dedicated-desks",
   keywords: [...SEO_KEYWORDS.dedicatedDesk],
   ogImage: "/images/workspace-orange-screens.jpg",
@@ -19,7 +20,8 @@ export default function DedicatedDesksPage() {
     <ServicePageShell
       planId="dedicated-desks"
       eyebrow="Dedicated Desks · Basavanagudi"
-      title="A consistent workspace for your everyday routine."
+      title="Dedicated desks in Basavanagudi, Bangalore"
+      tagline="A consistent workspace for your everyday routine."
       lead="Your assigned desk at Spacio — ergonomic seating, storage and 24/7 member access — for professionals who want rhythm without a private cabin lease."
       heroImage="/images/workspace-orange-screens.jpg"
       heroImageAlt="Dedicated desks at Spacio Workspace Basavanagudi"
@@ -42,12 +44,12 @@ export default function DedicatedDesksPage() {
       storyBullets={[
         "Assigned desk with ergonomic seating",
         "High-speed internet and common amenities",
-        "Membership details shared privately on enquiry",
+        "Monthly membership",
       ]}
       storyImage="/images/workspace-numbered-cabins.jpg"
       storyImageAlt="Numbered workspace bays at Spacio"
-      termsTitle="Membership details on enquiry"
-      termsBody="We share current dedicated-desk options, inclusions and availability over WhatsApp or during a private tour. No public rates."
+      termsTitle="Simple monthly membership"
+      termsBody="Your desk, locker and 24/7 access on a monthly membership. Ask us about current availability, GST and any deposit on WhatsApp or during a tour."
       termsFacts={["Assigned seat", "Locker storage", "24/7 member access", "Basavanagudi centre"]}
       audiences={[
         { title: "Consultants & freelancers", description: "A reliable daily base with storage and professional surroundings." },

@@ -25,7 +25,7 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Coworking Space Basavanagudi | Spacio Workspace",
+  title: "Coworking Space in Basavanagudi, Bangalore | Spacio",
   description:
     "Premium coworking in Basavanagudi near Gandhi Bazaar. Private cabins, desks, meeting rooms and virtual office. Book a tour.",
   applicationName: SITE_NAME,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   category: "Coworking space",
   keywords: [...SEO_KEYWORDS.site],
   openGraph: {
-    title: "Coworking Space Basavanagudi | Spacio Workspace",
+    title: "Coworking Space in Basavanagudi, Bangalore | Spacio",
     description:
       "Thoughtfully designed workspaces in Basavanagudi for founders, professionals and teams in South Bengaluru.",
     url: "/",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coworking Space Basavanagudi | Spacio Workspace",
+    title: "Coworking Space in Basavanagudi, Bangalore | Spacio",
     description:
       "Thoughtfully designed workspaces in Basavanagudi for founders, professionals and teams in South Bengaluru.",
     images: ["/og-image.jpg"],

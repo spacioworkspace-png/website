@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LazyPosterVideo } from "@/components/LazyPosterVideo";
 import type { CustomerTestimonial } from "@/lib/testimonials";
 
 type CustomerTestimonialVideoProps = {
@@ -53,7 +54,7 @@ export function CustomerTestimonialVideo({
             portrait ? "mx-auto max-w-sm aspect-[478/850]" : "aspect-video"
           }`}
         >
-          <video
+          <LazyPosterVideo
             className="h-full w-full object-cover"
             controls
             playsInline
@@ -80,7 +81,7 @@ export function CustomerTestimonialVideo({
               </a>
               .
             </p>
-          </video>
+          </LazyPosterVideo>
           <span className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/70 px-2 py-1 text-xs font-medium text-white">
             {testimonial.durationLabel}
           </span>

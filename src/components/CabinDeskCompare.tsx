@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getPlan, priceLabel } from "@/lib/site";
 
 export function CabinDeskCompare() {
+  const cabin = getPlan("solo-cabin");
+  const desk = getPlan("dedicated-desks");
+
   return (
     <section className="py-16 bg-neutral-50">
       <div className="mx-auto max-w-5xl px-4">
@@ -30,9 +34,9 @@ export function CabinDeskCompare() {
             </thead>
             <tbody className="text-neutral-700">
               <tr className="border-t">
-                <td className="p-4 font-medium">Membership</td>
-                <td className="p-4">Details on enquiry</td>
-                <td className="p-4">Details on enquiry</td>
+                <td className="p-4 font-medium">Price</td>
+                <td className="p-4">{cabin ? priceLabel(cabin) : null}</td>
+                <td className="p-4">{desk ? priceLabel(desk) : null}</td>
               </tr>
               <tr className="border-t bg-neutral-50/60">
                 <td className="p-4 font-medium">Space</td>

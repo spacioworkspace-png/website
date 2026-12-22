@@ -146,7 +146,7 @@ export default function TermsPage() {
             <ul className="list-none space-y-2 mt-4">
               <li><strong>Email:</strong> hello@spacioworkspace.com</li>
               <li><strong>Phone:</strong> +91-7022780310</li>
-              <li><strong>Address:</strong> No 7, Sree Devi Complex, NAT Street, Basavanagudi, Bangalore - 560004</li>
+              <li><strong>Address:</strong> No 7, Sree Devi Complex, N.A.T. Road, Basavanagudi, Bangalore - 560004</li>
             </ul>
           </section>
         </div>

@@ -1,12 +1,13 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "3-Seater Private Cabin Basavanagudi | Small Team Office",
+  title: "3-Seater Office Cabin in Basavanagudi, Bangalore | Spacio",
   description:
-    "3-seater private cabin in Basavanagudi for co-founders and small teams. Enquire for availability and a tour.",
+    `3-seater private cabin in Basavanagudi, Bangalore, ${priceInText("three-seater-cabin")}. Lockable, 24/7 access, for co-founders and small teams. Book a free tour.`,
   path: "/workspaces/three-seater-cabin",
   keywords: [...SEO_KEYWORDS.privateCabin],
   ogImage: "/images/3-seater-cabin-orange-screens.jpg",
@@ -18,7 +19,8 @@ export default function ThreeSeaterCabinPage() {
     <ServicePageShell
       planId="three-seater-cabin"
       eyebrow="Private Cabins · 3-Seater"
-      title="A private cabin for partners and small teams."
+      title="3-seater office cabin in Basavanagudi, Bangalore"
+      tagline="A private cabin for partners and small teams."
       lead="Room for up to three people in an enclosed cabin — suited to co-founders, boutique agencies and partner practices in Basavanagudi. Availability is limited."
       heroImage="/images/3-seater-cabin-orange-screens.jpg"
       heroImageAlt="3-seater cabin at Spacio Workspace"
@@ -41,12 +43,12 @@ export default function ThreeSeaterCabinPage() {
       storyBullets={[
         "Private cabin for up to three",
         "Basavanagudi location",
-        "Membership details on enquiry",
+        "Monthly membership",
       ]}
       storyImage="/images/workspace-yellow-green-walls.jpg"
       storyImageAlt="Cabin interiors at Spacio Workspace"
       termsTitle="Limited cabin inventory"
-      termsBody="Ask for current 3-seater availability and membership details. We do not publish rates online."
+      termsBody="The final price depends on the cabin. Ask us which 3-seater cabins are free now."
       termsFacts={["Capacity: 3", "Private cabin", "24/7 access", "Basavanagudi"]}
       audiences={[
         { title: "Co-founders", description: "A shared private room to build and meet from." },

@@ -1,4 +1,4 @@
-/** Context-aware WhatsApp prefills — no public pricing. Tracking events unchanged. */
+/** Context-aware WhatsApp prefills. Tracking events unchanged. */
 export const WA = {
   general:
     "Hello Spacio, I would like to explore your workspace options and arrange a visit.",

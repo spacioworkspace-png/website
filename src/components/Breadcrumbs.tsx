@@ -8,9 +8,9 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 const LABELS: Record<string, string> = {
   about: "About",
   workspaces: "Workspaces",
-  pricing: "Membership",
-  locations: "Locations",
+  pricing: "Prices",
   basavanagudi: "Basavanagudi",
+  jayanagar: "Near Jayanagar",
   gallery: "Gallery",
   reviews: "Reviews",
   contact: "Contact",
@@ -34,10 +34,13 @@ export function Breadcrumbs() {
   const segments = pathname.split("/").filter(Boolean);
   const crumbs = [
     { name: "Home", path: "/" },
-    ...segments.map((segment, index) => ({
-      name: LABELS[segment] ?? segment.replace(/-/g, " "),
-      path: `/${segments.slice(0, index + 1).join("/")}`,
-    })),
+    ...segments
+      .map((segment, index) => ({
+        name: LABELS[segment] ?? segment.replace(/-/g, " "),
+        path: `/${segments.slice(0, index + 1).join("/")}`,
+      }))
+      // There is no /locations index page, so do not link to it.
+      .filter((crumb) => crumb.path !== "/locations"),
   ];
 
   return (

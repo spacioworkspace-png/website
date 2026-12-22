@@ -21,7 +21,7 @@ const transportOptions = [
     title: "Auto & Taxi",
     desc: "Easy access via Ola, Uber and local autos",
     time: "Available 24/7",
-    details: "Autos and cabs are readily available around NAT Street and Gandhi Bazaar.",
+    details: "Autos and cabs are readily available around N.A.T. Road and Gandhi Bazaar.",
   },
   {
     icon: Navigation,

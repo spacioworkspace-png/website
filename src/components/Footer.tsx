@@ -4,13 +4,13 @@ import { EMAIL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 const workspace = [
-  { label: "Private cabins", href: "/workspaces/solo-cabin#video-tour" },
-  { label: "3-Seater Cabin", href: "/workspaces/three-seater-cabin#video-tour" },
-  { label: "6-Seater Cabin", href: "/workspaces/six-seater-cabin#video-tour" },
-  { label: "Dedicated desks", href: "/workspaces/dedicated-desks#video-tour" },
-  { label: "Meeting rooms", href: "/workspaces/meeting-rooms#video-tour" },
-  { label: "Virtual office", href: "/workspaces/virtual-office#video-tour" },
-  { label: "Day pass", href: "/workspaces/day-pass#video-tour" },
+  { label: "Private cabins", href: "/workspaces/solo-cabin" },
+  { label: "3-Seater Cabin", href: "/workspaces/three-seater-cabin" },
+  { label: "6-Seater Cabin", href: "/workspaces/six-seater-cabin" },
+  { label: "Dedicated desks", href: "/workspaces/dedicated-desks" },
+  { label: "Meeting rooms", href: "/workspaces/meeting-rooms" },
+  { label: "Virtual office", href: "/workspaces/virtual-office" },
+  { label: "Day pass", href: "/workspaces/day-pass" },
 ];
 
 export function Footer() {
@@ -60,7 +60,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/locations/basavanagudi" className="text-neutral-700 hover:text-primary transition-colors duration-300">
-                  Basavanagudi
+                  Basavanagudi centre
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/jayanagar" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Coworking near Jayanagar
                 </Link>
               </li>
               <li>
@@ -70,7 +75,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/pricing" className="text-neutral-700 hover:text-primary transition-colors duration-300">
-                  Membership
+                  Prices
                 </Link>
               </li>
               <li>
@@ -116,7 +121,7 @@ export function Footer() {
                 </li>
               ))}
               <li className="hover:text-primary transition-colors duration-300">
-                <Link href="/workspaces#workspace-sitelinks">See All Plans</Link>
+                <Link href="/workspaces">See All Plans</Link>
               </li>
             </ul>
           </div>
@@ -132,7 +137,7 @@ export function Footer() {
                   <Link href="/locations/basavanagudi" className="font-semibold mb-1 hover:text-primary block">
                     <span itemProp="addressLocality">Basavanagudi</span>
                   </Link>
-                  <div itemProp="streetAddress">No 7, Sree Devi Complex, NAT Street</div>
+                  <div itemProp="streetAddress">No 7, Sree Devi Complex, N.A.T. Road</div>
                   <div>
                     <span itemProp="addressRegion">Bangalore</span> -{" "}
                     <span itemProp="postalCode">560004</span>, Karnataka, India
@@ -193,7 +198,7 @@ export function Footer() {
               Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
             </p>
             <p className="mb-3">
-              Visit us at No 7, Sree Devi Complex, NAT Street, Basavanagudi — 560004.
+              Visit us at No 7, Sree Devi Complex, N.A.T. Road, Basavanagudi — 560004.
               Plans include solo, 3-seater and 6-seater cabins, dedicated desks, meeting rooms, day passes and virtual office.
             </p>
             <p>

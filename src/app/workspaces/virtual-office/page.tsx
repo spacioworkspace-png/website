@@ -1,12 +1,13 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Virtual Office Basavanagudi | GST Business Address Bangalore",
+  title: "Virtual Office in Bangalore | Basavanagudi GST Address",
   description:
-    "Virtual office in Basavanagudi with business address and mail handling. Enquire for documentation support — GST approval is not guaranteed.",
+    `Virtual office in Basavanagudi, Bangalore at ${priceInText("virtual-office")}: business address, mail handling and document guidance. GST approval is not guaranteed.`,
   path: "/workspaces/virtual-office",
   keywords: [...SEO_KEYWORDS.virtualOffice],
   ogImage: "/images/building-exterior-sree-devi-complex.jpg",
@@ -18,7 +19,8 @@ export default function VirtualOfficePage() {
     <ServicePageShell
       planId="virtual-office"
       eyebrow="Virtual Office · Basavanagudi"
-      title="A professional business presence, wherever you work."
+      title="Virtual office in Basavanagudi, Bangalore"
+      tagline="A professional business presence, wherever you work."
       lead="Use Spacio’s Basavanagudi address for business correspondence and documentation support, with mail handling. We help you understand paperwork requirements — GST registration approval is decided by the authorities, not by Spacio."
       heroImage="/images/building-exterior-sree-devi-complex.jpg"
       heroImageAlt="Sree Devi Complex exterior — Spacio Workspace Basavanagudi"
@@ -45,8 +47,8 @@ export default function VirtualOfficePage() {
       ]}
       storyImage="/images/spacio-sign-green-wall.jpg"
       storyImageAlt="Spacio Workspace signage in Basavanagudi"
-      termsTitle="Plan details on enquiry"
-      termsBody="Virtual office inclusions, documentation lists and renewal terms are shared privately. Enquire on WhatsApp for the current plan."
+      termsTitle="Annual plan"
+      termsBody="Ask us on WhatsApp for the current document list, inclusions and renewal terms before you apply."
       termsFacts={[
         "Address: Gandhi Bazaar, Basavanagudi",
         "Mail handling included",

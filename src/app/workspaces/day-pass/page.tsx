@@ -1,12 +1,13 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Day Pass Basavanagudi | Flexible Day Coworking",
+  title: `Coworking Day Pass in Bangalore, ${priceInText("day-pass")} | Spacio`,
   description:
-    "Day pass in Basavanagudi for single-day coworking. Full-day access 9 AM–7 PM and 1Gbps WiFi. Enquire for availability.",
+    `Coworking day pass at ${priceInText("day-pass")} in Basavanagudi, South Bangalore. Seat, 1Gbps WiFi, tea and coffee, 9 AM–7 PM. Call or WhatsApp for seats.`,
   path: "/workspaces/day-pass",
   keywords: [...SEO_KEYWORDS.dayPass],
   ogImage: "/images/workspace-green-screens.jpg",
@@ -18,7 +19,8 @@ export default function DayPassPage() {
     <ServicePageShell
       planId="day-pass"
       eyebrow="Day Pass · Basavanagudi"
-      title="Step into a better working day."
+      title="Coworking day pass in Basavanagudi, Bangalore"
+      tagline="Step into a better working day."
       lead="A Spacio day pass gives you a full day of productive coworking in Basavanagudi — 9 AM to 7 PM — with high-speed internet and a professional setting. Ideal when you need flexibility without a monthly commitment."
       heroImage="/images/workspace-green-screens.jpg"
       heroImageAlt="Day pass coworking area at Spacio Workspace Basavanagudi"
@@ -31,7 +33,7 @@ export default function DayPassPage() {
         { title: "Shared workspace", description: "A seat in our coworking area with natural light and a composed atmosphere." },
         { title: "Pantry access", description: "Tea and coffee available during your day-pass visit." },
         { title: "Meeting room add-ons", description: "Enquire if you need a private room for a client conversation." },
-        { title: "No long lock-in", description: "Use Spacio for a day when you need it — membership details on enquiry." },
+        { title: "No long lock-in", description: "Use Spacio for a day when you need it, with no monthly commitment." },
       ]}
       storyTitle="Perfect for focused days away from home."
       storyBody={[
@@ -46,7 +48,7 @@ export default function DayPassPage() {
       storyImage="/images/workspace-orange-screens.jpg"
       storyImageAlt="Open coworking seating at Spacio Workspace"
       termsTitle="Clear terms. Flexible access."
-      termsBody="Membership and day-pass details are shared on enquiry — rates are not published online. WhatsApp us or visit to confirm today’s availability."
+      termsBody="Call, WhatsApp us or visit to confirm today’s availability."
       termsFacts={["Access: 9 AM – 7 PM", "Location: Basavanagudi", "Internet: 1Gbps", "Best for: flexible day work"]}
       audiences={[
         { title: "Freelancers", description: "A professional day base for client work, proposals and focused deep work." },

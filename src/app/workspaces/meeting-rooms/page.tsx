@@ -4,9 +4,9 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "Meeting Rooms Basavanagudi | Book by the Hour",
+  title: "Meeting Rooms in Basavanagudi, Bangalore | Book Hourly",
   description:
-    "Meeting rooms in Basavanagudi for about 4–12 people with AV for hybrid calls. Enquire for booking availability.",
+    "Meeting rooms for about 4–12 people in Basavanagudi, South Bangalore, with AV for hybrid calls. Book by the hour. Call or WhatsApp your date and headcount.",
   path: "/workspaces/meeting-rooms",
   keywords: [...SEO_KEYWORDS.meetingRoom],
   ogImage: "/images/meeting-room-frosted-glass.jpg",
@@ -18,7 +18,8 @@ export default function MeetingRoomsPage() {
     <ServicePageShell
       planId="meeting-rooms"
       eyebrow="Meeting Rooms · Basavanagudi"
-      title="Make every conversation count."
+      title="Meeting rooms in Basavanagudi, Bangalore"
+      tagline="Make every conversation count."
       lead="Book an AV-ready meeting room at Spacio for client presentations, interviews, board discussions and team sessions — in the heart of Basavanagudi."
       heroImage="/images/meeting-room-frosted-glass.jpg"
       heroImageAlt="Frosted-glass meeting room at Spacio Workspace"
@@ -46,7 +47,7 @@ export default function MeetingRoomsPage() {
       storyImage="/images/office-corridor-glass-partitions.jpg"
       storyImageAlt="Glass-partitioned interiors at Spacio Workspace"
       termsTitle="Booking on enquiry"
-      termsBody="Meeting room availability and booking terms are confirmed by our team. No public rate cards — enquire for your slot."
+      termsBody="Meeting room availability and booking terms are confirmed by our team. Send your date, time and headcount to check a slot."
       termsFacts={["Capacity: about 4–12", "AV-ready", "Basavanagudi", "Hourly booking"]}
       audiences={[
         { title: "Client meetings", description: "Present proposals and updates in a private, professional room." },

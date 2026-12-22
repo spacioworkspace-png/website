@@ -11,7 +11,7 @@ import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { ADDRESS, EMAIL, LOCATION_FAQS, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Coworking Space Basavanagudi | Near Bull Temple & Lalbagh",
+  title: "Coworking near Bull Temple & Gandhi Bazaar | Spacio",
   description:
     "Coworking near Bull Temple and Lalbagh in Basavanagudi. Private cabins, dedicated desks and meeting rooms at Spacio Workspace.",
   path: "/locations/basavanagudi",
@@ -129,14 +129,19 @@ export default function BasavanagudiLocationPage() {
           Why Basavanagudi
         </h2>
         <p className="text-neutral-700 max-w-3xl mb-8">
-          Spacio sits on NAT Street in Gandhi Bazaar, a walkable South Bangalore neighbourhood.
+          Spacio sits on N.A.T. Road in Gandhi Bazaar, a walkable South Bangalore neighbourhood.
           Bull Temple is about five minutes away. Lalbagh Botanical Gardens is about ten minutes.
           The Green Line metro at Lalbagh Station is roughly 2.5 km, so commutes from JP Nagar,
-          Banashankari, and the city centre do not require a Koramangala hop.
+          Banashankari, and the city centre do not require a Koramangala hop.{" "}
+          See{" "}
+          <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
+            how to reach us from Jayanagar
+          </Link>
+          .
         </p>
         <div className="grid sm:grid-cols-3 gap-4">
           {[
-            { icon: MapPin, title: "Gandhi Bazaar / NAT Street", desc: "Walkable South Bangalore neighbourhood, a short hop from the coworking centre." },
+            { icon: MapPin, title: "Gandhi Bazaar / N.A.T. Road", desc: "Walkable South Bangalore neighbourhood, a short hop from the coworking centre." },
             { icon: Train, title: "Lalbagh Metro", desc: "Green Line access about 8–10 minutes away by auto." },
             { icon: Building2, title: "Bull Temple & Lalbagh", desc: "Useful landmarks when you brief a client or cab driver." },
           ].map((item) => (

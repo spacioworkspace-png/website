@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LazyPosterVideo } from "@/components/LazyPosterVideo";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 
 export type VideoTourProps = {
@@ -25,12 +26,11 @@ export function WorkspaceVideoTour({
   return (
     <figure className="w-full">
       <div className="aspect-video w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 shadow-sm">
-        <video
+        <LazyPosterVideo
           id={id}
           className="h-full w-full object-cover"
           controls
           playsInline
-          preload="metadata"
           poster={poster}
           aria-labelledby={titleId}
           aria-describedby={descId}
@@ -48,7 +48,7 @@ export function WorkspaceVideoTour({
             </Link>
             .
           </p>
-        </video>
+        </LazyPosterVideo>
       </div>
 
       <figcaption className="mt-3 space-y-2">

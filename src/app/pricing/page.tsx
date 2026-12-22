@@ -1,36 +1,27 @@
 import Link from "next/link";
-import { ContactCtaPair } from "@/components/ContactCtas";
-import { FaqSection } from "@/components/FaqSection";
+import { HeroContactRow } from "@/components/ContactCtas";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
-import { PRICING_FAQS, PLANS, whatsappUrl } from "@/lib/site";
+import { PLANS, priceLabel, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export default function PricingPage() {
   return (
     <div className="bg-white min-h-screen">
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24 text-center">
-        <span className="badge-premium mb-4 inline-block">Membership</span>
+        <span className="badge-premium mb-4 inline-block">Prices</span>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-neutral-900">
-          Get membership details
+          Coworking prices in Basavanagudi, Bangalore
         </h1>
         <p className="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
-          Tell us what you need — private cabin, dedicated desk, day pass, meeting room or virtual
-          office. Our team will share current options and availability.
+          Day passes, dedicated desks, private cabins and virtual office at one centre near Gandhi Bazaar.
+          Meeting rooms are quoted for your date, time and headcount.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ContactCtaPair
-            location="membership-hero"
-            whatsappMessage={WA.membership}
-            whatsappLabel="Get Membership Details"
-            callLabel="Speak With Our Team"
-          />
-          <Link
-            href="/book-tour"
-            className="rounded-xl border border-neutral-300 px-6 py-3 font-semibold text-neutral-900 hover:border-primary hover:text-primary min-h-[44px] inline-flex items-center"
-          >
-            Book a Private Tour
-          </Link>
-        </div>
+        <HeroContactRow
+          className="mt-8 justify-center"
+          location="membership-hero"
+          whatsappMessage={WA.membership}
+          whatsappLabel="Check availability"
+        />
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-16">
@@ -45,13 +36,14 @@ export default function PricingPage() {
             >
               <h3 className="text-lg font-bold text-neutral-900">{plan.name}</h3>
               <p className="mt-2 text-sm text-neutral-600 flex-1">{plan.shortDescription}</p>
-              <p className="mt-2 text-xs text-neutral-500">{plan.unitLabel}</p>
+              <p className="mt-3 text-sm font-semibold text-neutral-900">{priceLabel(plan)}</p>
+              <p className="text-sm text-neutral-600">{plan.startingOption}</p>
               <div className="mt-4 flex flex-col gap-2">
                 <Link
                   href={plan.path}
                   className="text-sm font-semibold text-primary hover:underline"
                 >
-                  View details →
+                  View {plan.name.toLowerCase()} details →
                 </Link>
                 <a
                   href={whatsappUrl(
@@ -80,7 +72,6 @@ export default function PricingPage() {
       </section>
 
       <PlanVideoSection showAllTours />
-      <FaqSection items={PRICING_FAQS} title="Before you enquire" />
     </div>
   );
 }

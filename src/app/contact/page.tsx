@@ -32,7 +32,7 @@ export default function ContactPage() {
       <section className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-30" />
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="relative z-10 text-center"
@@ -244,7 +244,7 @@ export default function ContactPage() {
                 <div>
                   <div className="font-semibold text-neutral-900 mb-1">Basavanagudi</div>
                   <p className="text-neutral-600 text-sm">
-                    No 7, Sree Devi Complex, NAT Street<br />
+                    No 7, Sree Devi Complex, N.A.T. Road<br />
                     Bangalore - 560004, Karnataka
                   </p>
                   <a
