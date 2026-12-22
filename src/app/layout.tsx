@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { DeferredChatling } from "@/components/DeferredChatling";
 import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { MarketingNoScript, MarketingScripts } from "@/components/MarketingScripts";
+import { MetaPixel } from "@/components/MetaPixel";
 import { organizationGraph } from "@/lib/schema";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { EMAIL, PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -109,6 +110,7 @@ export default function RootLayout({
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM facts" />
         <JsonLd data={organizationGraph()} />
+        <MetaPixel />
       </head>
       <body className={`${geistSans.variable} font-sans antialiased`} suppressHydrationWarning>
         <MarketingNoScript />
