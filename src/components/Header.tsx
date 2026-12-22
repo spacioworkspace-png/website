@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "./MobileNav";
 import { WorkspacesNav } from "./WorkspacesNav";
@@ -22,9 +23,15 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-neutral-200/50 shadow-sm">
       <div className="mx-auto flex h-14 sm:h-16 md:h-20 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 hover:opacity-80 transition-opacity min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center bg-primary text-white font-bold text-sm shadow-md shadow-primary/25 shrink-0">
-            S
-          </div>
+          <Image
+            src="/spacio-icon.png"
+            alt=""
+            width={153}
+            height={176}
+            className="h-10 sm:h-11 md:h-14 w-auto shrink-0"
+            loading="eager"
+            unoptimized
+          />
           <div className="flex flex-col min-w-0">
             <span className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight truncate">
               Spacio Workspace

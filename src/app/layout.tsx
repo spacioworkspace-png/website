@@ -74,9 +74,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
     ],
-    apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-icon-180.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.json",
   ...(googleSiteVerification || fbDomainVerification
