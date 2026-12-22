@@ -3,6 +3,7 @@ type DataLayerEvent = Record<string, unknown>;
 declare global {
   interface Window {
     dataLayer?: DataLayerEvent[];
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -12,13 +13,16 @@ export function pushDataLayer(payload: DataLayerEvent) {
   window.dataLayer.push(payload);
 }
 
-/** Fires GTM-compatible lead events for Google Ads & Meta conversion tags. */
+/** Form submitted: GTM lead event for Google, plus the Meta Pixel Lead event. No personal details are sent. */
 export function trackLead(source: string, formName = "book_tour") {
   pushDataLayer({
     event: "generate_lead",
     lead_source: source,
     form_name: formName,
   });
+  if (typeof window !== "undefined") {
+    window.fbq?.("track", "Lead", { content_name: formName });
+  }
 }
 
 /** Phone CTA clicks — map to Google Ads call conversions in GTM. */
@@ -35,7 +39,7 @@ export function trackPhoneClick(location: string) {
   });
 }
 
-/** WhatsApp CTA clicks — map to Meta Contact and Google Ads secondary conversions in GTM. */
+/** WhatsApp CTA clicks — map to Google Ads secondary conversions in GTM. */
 export function trackWhatsAppClick(location: string) {
   pushDataLayer({
     event: "whatsapp_click",
