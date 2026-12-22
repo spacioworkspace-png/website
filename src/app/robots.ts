@@ -1,7 +1,11 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const DISALLOW = ["/api/", "/_next/", "/admin/"];
+/**
+ * Do not add "/_next/" here. It holds the CSS, JavaScript and optimised images
+ * that Google needs to render the pages and index the photos.
+ */
+const DISALLOW = ["/api/", "/admin/"];
 
 const RULE = {
   allow: "/" as const,
