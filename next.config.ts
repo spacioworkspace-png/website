@@ -79,6 +79,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // This video was never uploaded; the day pass page uses the centre tour.
+        source: "/day-pass-tour.mp4",
+        destination: "/tour.mp4",
+        permanent: true,
+      },
+      {
         source: "/features",
         destination: "/about",
         permanent: true,
