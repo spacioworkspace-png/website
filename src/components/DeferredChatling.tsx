@@ -4,10 +4,15 @@ import { useEffect } from "react";
 
 const CHATLING_ID = "1118293796";
 
-/** Loads Chatling after idle — does not block LCP or main thread. */
+const FIRST_INTERACTION = ["pointerdown", "touchstart", "keydown", "scroll"] as const;
+
+/** Loads Chatling (~350 KB) on the visitor's first scroll, tap or key press, not during page load. */
 export function DeferredChatling() {
   useEffect(() => {
-    const load = () => {
+    const stop = () => FIRST_INTERACTION.forEach((name) => window.removeEventListener(name, load));
+
+    function load() {
+      stop();
       if (document.getElementById("chatling-script")) return;
       window.chtlConfig = { chatbotId: CHATLING_ID };
       const script = document.createElement("script");
@@ -16,15 +21,10 @@ export function DeferredChatling() {
       script.async = true;
       script.dataset.id = CHATLING_ID;
       document.body.appendChild(script);
-    };
-
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(load, { timeout: 6000 });
-      return () => window.cancelIdleCallback(id);
     }
 
-    const timeout = setTimeout(load, 5000);
-    return () => clearTimeout(timeout);
+    FIRST_INTERACTION.forEach((name) => window.addEventListener(name, load, { passive: true }));
+    return stop;
   }, []);
 
   return null;
