@@ -75,7 +75,7 @@ const WHY = [
   },
   {
     title: "Prices you can see",
-    description: "Every plan is listed with its price. Start with a ₹200 day pass and move up when you are ready.",
+    description: "Desk, cabin, day pass and virtual office prices are all on this page. Start with a ₹200 day pass and move up when you are ready.",
   },
   {
     title: "An address people know",
