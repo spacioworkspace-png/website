@@ -84,7 +84,7 @@ export default function VirtualOfficeBangalore() {
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-4xl font-bold mb-6">Get Your Virtual Office Today</h2>
             <p className="text-xl text-neutral-700 mb-8">
-              Establish your business presence in Basavanagudi with our virtual office services.
+              A Basavanagudi business address for ₹15,000 a year. Ask us for the document list before you apply.
             </p>
             <ContactCtaPair
               location="virtual-office-bangalore-cta"

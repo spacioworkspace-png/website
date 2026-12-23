@@ -22,7 +22,7 @@ export function Footer() {
           <div className="md:col-span-1">
             <div className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4">Spacio Workspace</div>
             <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed mb-4 sm:mb-6">
-              Premium coworking space in Basavanagudi, Bangalore. Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
+              A boutique coworking space in Basavanagudi, Bangalore. Private cabins, dedicated desks, day passes, meeting rooms and a virtual office for professionals, startups and growing teams.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-4 sm:mt-6">
               <a 
@@ -191,11 +191,10 @@ export function Footer() {
         <div className="border-t border-neutral-200 pt-8 mb-8">
           <div className="prose prose-sm max-w-none text-neutral-600 leading-relaxed">
             <h3 className="text-lg font-bold text-neutral-900 mb-4">
-              Premium Coworking Space in Basavanagudi, Bangalore
+              Coworking space in Basavanagudi, Bangalore
             </h3>
             <p className="mb-3">
-              <strong>Spacio Workspace</strong> is a premium coworking space in Basavanagudi, Bangalore.
-              Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
+              <strong>Spacio Workspace</strong> is a coworking space in Basavanagudi, Bangalore, for professionals, startups and growing teams across South Bangalore. Desks cost ₹4,000 a month and private cabins start at ₹8,500 a month.
             </p>
             <p className="mb-3">
               Visit us at No 7, Sree Devi Complex, N.A.T. Road, Basavanagudi — 560004.
@@ -210,8 +209,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col-reverse items-center justify-between gap-6 border-t border-neutral-200 pt-8 md:flex-row">
           <p className="text-neutral-600 text-center md:text-left">
-            © {new Date().getFullYear()} Spacio Workspace. All rights reserved. | 
-            Premium Coworking Space in Basavanagudi, Bangalore
+            © {new Date().getFullYear()} Spacio Workspace. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 text-neutral-600">
             <Link href="/privacy" className="hover:text-primary transition-colors duration-300">

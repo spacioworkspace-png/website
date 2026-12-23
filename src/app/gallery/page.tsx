@@ -48,12 +48,11 @@ export default function GalleryPage() {
             Explore Our <span className="text-gradient">Premium Space</span>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
-            Take a virtual tour of our modern coworking space in Basavanagudi, Bangalore. 
-            See our private cabins, dedicated desks, meeting rooms, and vibrant community areas.
+            The private cabins, dedicated desks, meeting room and shared areas at our coworking space in Basavanagudi, Bangalore. Every photo was taken at the centre you will visit.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
-              href="https://wa.me/917022780310?text=I'd like to book a free tour to see Spacio Workspace in person #BookTour #SpacioWorkspace #CoworkingBangalore #Basavanagudi"
+              href="https://wa.me/917022780310?text=I'd like to book a free tour to see Spacio Workspace in person"
               className="btn-premium inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 shadow-xl hover:scale-105"
             >
               <MessageCircle className="w-5 h-5" />
@@ -81,7 +80,7 @@ export default function GalleryPage() {
               <Camera className="w-8 h-8 text-primary mx-auto mb-2" />
               <h3 className="font-bold text-neutral-900 mb-1 text-sm">{category.title}</h3>
               <p className="text-xs text-neutral-600 mb-2">{category.description}</p>
-              <span className="text-xs text-primary font-semibold">{category.count} photos</span>
+              <span className="text-xs text-primary font-semibold">{category.count === 1 ? "1 photo" : `${category.count} photos`}</span>
             </div>
           ))}
         </div>
@@ -143,15 +142,14 @@ export default function GalleryPage() {
             Our <span className="text-gradient">Location</span>
           </h2>
           <p className="text-lg text-neutral-700 max-w-2xl mx-auto">
-            Located in the heart of Basavanagudi, near Bull Temple and Lalbagh Botanical Gardens. 
-            Experience the perfect blend of tradition and innovation in South Bangalore.
+            On N.A.T. Road in Basavanagudi, near Bull Temple, Lalbagh and Gandhi Bazaar.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
           {[
             { src: "/images/building-exterior-sree-devi-complex.jpg", title: "Sree Devi Complex", desc: "Spacio Workspace Building" },
-            { src: "/images/spacio-sign-green-wall.jpg", title: "Spacio Entrance", desc: "Find Your True Space" },
-            { src: "/images/office-corridor-glass-partitions.jpg", title: "Modern Interior", desc: "Premium Design" },
+            { src: "/images/spacio-sign-green-wall.jpg", title: "Spacio Entrance", desc: "Find your true space" },
+            { src: "/images/office-corridor-glass-partitions.jpg", title: "Modern Interior", desc: "The cabin corridor" },
           ].map((img) => (
             <div
               key={`location-${img.src}`}
@@ -182,8 +180,7 @@ export default function GalleryPage() {
             Ready to See It in Person?
           </h2>
           <p className="text-xl text-neutral-700 mb-8 max-w-2xl mx-auto">
-            Photos can only show so much. Book a free tour and experience our premium coworking space 
-            in Basavanagudi, Bangalore for yourself.
+            Photos only tell you so much. Come and hear how quiet the cabins are. A tour is free and takes about 15 to 20 minutes.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <ContactCtaPair
@@ -206,23 +203,15 @@ export default function GalleryPage() {
       <section className="mx-auto max-w-4xl px-4 pb-20">
         <div className="prose prose-lg max-w-none text-neutral-700 leading-relaxed">
           <h2 className="text-2xl font-bold text-neutral-900 mb-6">
-            Photo Gallery - Spacio Workspace Coworking Space in Bangalore
+            What the photos show
           </h2>
           <p className="mb-4">
-            Explore our <strong>premium coworking space in Bangalore</strong> through our comprehensive photo gallery. 
-            See photos of our <strong>private cabins</strong> (solo, 3-seater, and 6-seater options), 
-            <strong> dedicated desks</strong>, <strong>meeting rooms</strong>, <strong>common areas</strong>, 
-            and <strong>modern amenities</strong> at our Basavanagudi location.
-          </p>
-          <p className="mb-4">
-            Our <strong>coworking space gallery</strong> showcases the premium design, Vastu-compliant layouts, 
-            and modern infrastructure at our Basavanagudi coworking space. 
-            From ergonomic furniture to high-speed WiFi infrastructure, see what makes our workspace special.
+            These photos show the <strong>private cabins</strong> (solo, 3-seater and 6-seater), <strong>dedicated desks</strong>,
+            the <strong>meeting room</strong> and the shared areas at Spacio Workspace in Basavanagudi, Bangalore.
           </p>
           <p>
-            While photos can show you our space, nothing beats experiencing it in person. 
-            <strong> Book your free tour</strong> today to visit our coworking space in Basavanagudi, 
-            near Bull Temple and Lalbagh. Contact us via WhatsApp or call to schedule your visit.
+            Private cabins start at ₹8,500 a month and a dedicated desk is ₹4,000 a month. To see them in person,
+            book a free tour, WhatsApp us or call +91 70227 80310.
           </p>
         </div>
       </section>

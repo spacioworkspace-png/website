@@ -129,9 +129,9 @@ export function ServicePageShell({
         <div className="mx-auto max-w-7xl px-4">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 mb-3">
-              Why choose this workspace?
+              What you get
             </h2>
-            <p className="text-neutral-600">Designed around how you actually work at Spacio.</p>
+            <p className="text-neutral-600">Everything below comes with the space.</p>
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, i) => (
@@ -198,7 +198,7 @@ export function ServicePageShell({
 
       <section className="py-16 md:py-20 bg-gradient-to-br from-orange-50/60 to-white">
         <div className="mx-auto max-w-7xl px-4">
-          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 text-center mb-10">Perfect for</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 text-center mb-10">Who it suits best</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {audiences.map((item) => (
               <div key={item.title} className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">

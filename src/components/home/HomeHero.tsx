@@ -19,8 +19,7 @@ export function HomeHero() {
           </h1>
 
           <p className={styles.lead}>
-            Thoughtfully designed workspaces for independent minds, ambitious founders and growing
-            businesses in the heart of Basavanagudi.
+            Private cabins from ₹8,500 a month and your own desk at ₹4,000, near Gandhi Bazaar. Bring your laptop. Leave the noise, and the long office lease, behind.
           </p>
 
           <div className={styles.ctas}>
@@ -47,9 +46,9 @@ export function HomeHero() {
               Google Reviews
             </Link>
             {" · "}
-            1 Gbps Internet
+            1 Gbps internet
             {" · "}
-            24/7 Access for members
+            24/7 access for members
           </p>
 
           <p className={styles.locale}>Private cabins · Dedicated desks · Day pass · Virtual office</p>

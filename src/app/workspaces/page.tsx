@@ -10,7 +10,7 @@ import { WA } from "@/lib/whatsapp-messages";
 const collections = [
   {
     title: "Private Cabins",
-    description: "Enclosed cabins for focused work — solo, 3-seater and 6-seater. Limited availability.",
+    description: "A lock, a door and quiet. Cabins for one, three or six people, yours at any hour.",
     image: "/images/solo-cabin-workspace.jpg",
     href: "/workspaces/solo-cabin",
     message: WA.privateCabin,
@@ -18,7 +18,7 @@ const collections = [
   },
   {
     title: "Dedicated Desks",
-    description: "A consistent everyday seat with storage and 24/7 member access.",
+    description: "The same seat every morning, with a locker and 24/7 access.",
     image: "/images/workspace-numbered-cabins.jpg",
     href: "/workspaces/dedicated-desks",
     message: WA.dedicatedDesk,
@@ -26,7 +26,7 @@ const collections = [
   },
   {
     title: "Day Pass",
-    description: "Step into a better working day — 9 AM to 7 PM coworking access.",
+    description: "One good working day, 9 AM to 7 PM, with no commitment after it.",
     image: "/images/workspace-yellow-green-walls.jpg",
     href: "/workspaces/day-pass",
     message: WA.dayPass,
@@ -34,7 +34,7 @@ const collections = [
   },
   {
     title: "Virtual Office",
-    description: "A Basavanagudi business address with mail handling and documentation guidance.",
+    description: "A Basavanagudi business address, with your mail handled and help with the paperwork.",
     image: "/images/building-exterior-sree-devi-complex.jpg",
     href: "/workspaces/virtual-office",
     message: WA.virtualOffice,
@@ -42,7 +42,7 @@ const collections = [
   },
   {
     title: "Meeting Rooms",
-    description: "AV-ready rooms for about 4–12 people — enquire for your slot.",
+    description: "A private room for about 4 to 12 people, with a screen for those joining by video.",
     image: "/images/meeting-room-frosted-glass.jpg",
     href: "/workspaces/meeting-rooms",
     message: WA.meetingRoom,
@@ -67,8 +67,7 @@ export default function WorkspacesPage() {
               Coworking and office space in <span className="text-gradient">Basavanagudi, Bangalore</span>
             </h1>
             <p className="mt-4 text-lg text-neutral-700 leading-relaxed">
-              Explore Spacio’s options in Basavanagudi. Day pass, virtual office and dedicated desks are easy
-              starting points — private cabins available when inventory allows.
+              Five ways to work at Spacio, all under one roof near Gandhi Bazaar. Start with a single day, or walk straight into a cabin of your own.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -141,7 +140,7 @@ export default function WorkspacesPage() {
         <div className="mx-auto max-w-3xl px-4 py-16 md:py-20 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">Not sure which option fits?</h2>
           <p className="mt-4 text-neutral-700">
-            Book a free tour — the easiest way to choose between a day pass, desk, cabin or virtual office.
+            Take a free tour and sit in both. It is the easiest way to choose between a day pass, a desk, a cabin and a virtual office.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link

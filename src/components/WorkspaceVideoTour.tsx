@@ -60,7 +60,6 @@ export function WorkspaceVideoTour({
         </p>
         {meta ? <p className="text-sm font-medium text-primary">{meta}</p> : null}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-neutral-500">
-          <span>Use player controls for play, pause, volume, and fullscreen.</span>
           <a href={src} download className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
             Download tour video
           </a>

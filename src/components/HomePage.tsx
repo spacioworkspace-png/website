@@ -21,7 +21,7 @@ const SERVICE_CARDS = [
     href: "/workspaces/solo-cabin",
     image: "/images/solo-cabin-workspace.jpg",
     description:
-      "Enclosed cabins for focused work — solo, 3-seater and 6-seater layouts for individuals and small teams.",
+      "A door that closes and locks. Take the confidential call, bring the client in, spread the team out. For one, three or six people.",
     cta: "Explore Private Cabins",
     message: WA.privateCabin,
     related: [
@@ -34,7 +34,7 @@ const SERVICE_CARDS = [
     title: "Dedicated Desks",
     href: "/workspaces/dedicated-desks",
     image: "/images/workspace-numbered-cabins.jpg",
-    description: "Your assigned desk with storage and 24/7 member access.",
+    description: "The same seat every morning, with a locker for your things and access at any hour.",
     cta: "Explore Dedicated Desks",
     message: WA.dedicatedDesk,
   },
@@ -42,7 +42,7 @@ const SERVICE_CARDS = [
     title: "Day Pass",
     href: "/workspaces/day-pass",
     image: "/images/workspace-yellow-green-walls.jpg",
-    description: "Full-day coworking from 9 AM to 7 PM when you need flexible access.",
+    description: "One good working day, 9 AM to 7 PM, with fast internet and no commitment after it.",
     cta: "Enquire About Day Pass",
     message: WA.dayPass,
   },
@@ -50,7 +50,7 @@ const SERVICE_CARDS = [
     title: "Virtual Office",
     href: "/workspaces/virtual-office",
     image: "/images/building-exterior-sree-devi-complex.jpg",
-    description: "A professional Basavanagudi address with mail handling and documentation guidance.",
+    description: "A Basavanagudi address for your business, with your mail handled and help with the paperwork.",
     cta: "Get Virtual Office Details",
     message: WA.virtualOffice,
   },
@@ -58,7 +58,7 @@ const SERVICE_CARDS = [
     title: "Meeting Rooms",
     href: "/workspaces/meeting-rooms",
     image: "/images/meeting-room-frosted-glass.jpg",
-    description: "AV-ready rooms for client meetings, interviews and team sessions.",
+    description: "A private room with a screen, for the meetings a café cannot handle.",
     cta: "Enquire About Meeting Rooms",
     message: WA.meetingRoom,
   },
@@ -66,20 +66,20 @@ const SERVICE_CARDS = [
 
 const WHY = [
   {
-    title: "Thoughtful interiors",
-    description: "Calm, carefully finished spaces designed for focus and client visits.",
+    title: "Calm you can hear",
+    description: "Glass cabins, greenery and quiet. A place you are happy to bring a client to.",
   },
   {
-    title: "Business-ready infrastructure",
-    description: "High-speed internet, secure access and rooms that support real work.",
+    title: "Everything already works",
+    description: "1 Gbps internet, secure entry, meeting rooms and printing, ready on your first morning.",
   },
   {
-    title: "Clear workspace options",
-    description: "Cabins, desks, day passes, meeting rooms and virtual office — choose what fits.",
+    title: "Prices you can see",
+    description: "Every plan is listed with its price. Start with a ₹200 day pass and move up when you are ready.",
   },
   {
-    title: "Basavanagudi location",
-    description: "A practical South Bengaluru base near Gandhi Bazaar, Bull Temple and Lalbagh.",
+    title: "An address people know",
+    description: "On N.A.T. Road near Gandhi Bazaar, Bull Temple and Lalbagh. Easy for clients, close to home.",
   },
 ];
 
@@ -107,12 +107,10 @@ export function HomePage() {
               Work deserves a better setting.
             </h2>
             <p className="mt-4 text-neutral-600 leading-relaxed">
-              Spacio Workspace is a boutique coworking destination in Basavanagudi — designed for
-              professionals, founders and growing teams who want a calm, professional environment
-              without a long commercial lease.
+              Spacio Workspace is a boutique coworking space in Basavanagudi, Bangalore. It has private cabins, dedicated desks, day passes, meeting rooms and a virtual office, all without a long commercial lease.
             </p>
             <p className="mt-3 text-neutral-600 leading-relaxed">
-              Visit the centre, see the cabins and desks in person, and decide what fits how you work.
+              Founders, consultants, CAs and small teams work here because home is too loud and a rented office is too much. Come and see it before you decide. The tour is free.
             </p>
             <Link
               href="/about"
@@ -141,10 +139,10 @@ export function HomePage() {
           <div className="mx-auto max-w-2xl text-center mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">Workspaces</p>
             <h2 id="explore-heading" className="text-3xl md:text-4xl font-bold text-neutral-900">
-              Explore our workspace
+              Find the space that fits you
             </h2>
             <p className="mt-3 text-neutral-600">
-              Clear options and prices for how you work. Call or book a free tour to check availability.
+              Real prices, no guesswork. Pick what suits you, then call or book a free tour to check what is free.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -215,7 +213,7 @@ export function HomePage() {
               Why Spacio Workspace
             </h2>
             <p className="mt-3 text-white/80">
-              A professional environment in Basavanagudi — without the noise of a generic coworking template.
+              You came to work. We take care of the rest.
             </p>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -289,12 +287,11 @@ export function HomePage() {
               Basavanagudi, South Bengaluru
             </h2>
             <p className="mt-4 text-neutral-600 leading-relaxed">
-              Spacio Workspace sits on N.A.T. Road in Basavanagudi, close to Gandhi Bazaar — a practical base for
-              professionals who work across South Bengaluru, including{" "}
+              Spacio Workspace is on N.A.T. Road, close to Gandhi Bazaar. Bull Temple is about five minutes away and Lalbagh about ten. It is an easy base for work across South Bengaluru, including{" "}
               <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
                 nearby Jayanagar
               </Link>
-              . Spacio operates one centre: Basavanagudi.
+              . We run one centre, here in Basavanagudi.
             </p>
             <div className="mt-6 flex gap-3 text-sm text-neutral-700">
               <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden />
@@ -340,10 +337,10 @@ export function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-24">
         <div className="rounded-3xl bg-primary px-6 py-12 md:px-12 md:py-16 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Your next chapter starts somewhere.
+            Come and try the chair.
           </h2>
           <p className="mt-4 text-white/85 max-w-xl mx-auto">
-            Schedule a private tour, see the workspace in person, and find the option that fits how you work.
+            A tour is free and takes about 15 to 20 minutes. Walk around, sit down, ask anything. No pressure.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
             <Link

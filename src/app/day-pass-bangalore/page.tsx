@@ -29,8 +29,7 @@ export default function DayPassBangalore() {
                 <span className="text-neutral-900">Basavanagudi, Bangalore</span>
               </h1>
               <p className="text-xl md:text-2xl text-neutral-700 max-w-3xl mx-auto mb-8">
-                Need a workspace for just one day? Get flexible day access to our premium coworking space 
-                in Basavanagudi. Perfect for freelancers, remote workers, and entrepreneurs.
+                Need a proper place to work, just for today? ₹200 gets you a seat in Basavanagudi from 9 AM to 7 PM, with fast internet and no commitment.
               </p>
               <div className="flex flex-col items-center gap-4">
                 <ContactCtaPair
@@ -53,7 +52,7 @@ export default function DayPassBangalore() {
           <h2 className="text-4xl font-bold text-center mb-12">What's Included in Day Pass</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { icon: Wifi, title: "1Gbps High-Speed Internet", desc: "Blazing fast fiber internet" },
+              { icon: Wifi, title: "1Gbps High-Speed Internet", desc: "Fibre for calls, uploads and large files" },
               { icon: Clock, title: "9 AM – 7 PM access", desc: "Full-day coworking during centre day-pass hours" },
               { icon: MapPin, title: "Basavanagudi location", desc: "Near Bull Temple, Gandhi Bazaar & Lalbagh" },
               { icon: CheckCircle2, title: "Workspace amenities", desc: "Seat, printing support, beverages and common areas" },
@@ -82,7 +81,7 @@ export default function DayPassBangalore() {
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-4xl font-bold mb-6">Ready to Try Our Day Pass?</h2>
             <p className="text-xl text-neutral-700 mb-8">
-              Experience premium coworking in Basavanagudi. Book your day pass today!
+              WhatsApp us and we will tell you if a seat is free today.
             </p>
             <ContactCtaPair
               location="day-pass-bangalore-cta"

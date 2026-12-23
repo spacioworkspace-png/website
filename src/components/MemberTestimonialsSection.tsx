@@ -44,8 +44,7 @@ export function MemberTestimonialsSection({
             What our members say
           </h2>
           <p className="mt-3 text-neutral-700 leading-relaxed">
-            Real experiences from people who work at Spacio Workspace, our coworking space in Basavanagudi,
-            South Bangalore.
+            Two members on working at Spacio Workspace, Basavanagudi, in their own words.
           </p>
         </div>
 

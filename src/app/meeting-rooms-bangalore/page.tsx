@@ -29,8 +29,7 @@ export default function MeetingRoomsBangalore() {
                 <span className="text-neutral-900">Basavanagudi, Bangalore</span>
               </h1>
               <p className="text-xl md:text-2xl text-neutral-700 max-w-3xl mx-auto mb-8">
-                Professional meeting rooms and conference spaces in Basavanagudi. Fully equipped with 
-                AV equipment, video conferencing, whiteboards, and high-speed internet. Book by the hour or day.
+                A private room for about 4 to 12 people in Basavanagudi, with a screen, video calling, a whiteboard and fast internet. Send us your date, time and headcount.
               </p>
               <div className="flex flex-col items-center gap-4">
                 <ContactCtaPair
@@ -55,10 +54,10 @@ export default function MeetingRoomsBangalore() {
             {[
               { icon: Video, title: "Video Conferencing", desc: "HD video conferencing setup" },
               { icon: Users, title: "Flexible Capacity", desc: "Rooms for about 4–12 people" },
-              { icon: Wifi, title: "High-Speed Internet", desc: "1Gbps fiber internet" },
-              { icon: CheckCircle2, title: "AV Equipment", desc: "Projectors, screens, and sound" },
+              { icon: Wifi, title: "High-Speed Internet", desc: "1Gbps fibre internet" },
+              { icon: CheckCircle2, title: "AV Equipment", desc: "Wall-mounted screen for presentations" },
               { icon: Clock, title: "Flexible Booking", desc: "Book by hour or full day" },
-              { icon: MessageCircle, title: "Whiteboards", desc: "Interactive whiteboards included" },
+              { icon: MessageCircle, title: "Whiteboards", desc: "A whiteboard in the room" },
             ].map((feature, i) => (
               <motion.div
                 key={feature.title}
@@ -83,7 +82,7 @@ export default function MeetingRoomsBangalore() {
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-4xl font-bold mb-6">Book Your Meeting Room Today</h2>
             <p className="text-xl text-neutral-700 mb-8">
-              Professional meeting spaces in Basavanagudi. Perfect for client meetings, team sessions, and presentations.
+              For client meetings, interviews and team sessions. Tell us when and how many, and we will confirm a slot.
             </p>
             <ContactCtaPair
               location="meeting-rooms-bangalore-cta"

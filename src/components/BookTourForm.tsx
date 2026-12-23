@@ -25,7 +25,7 @@ export function BookTourForm() {
     e.preventDefault();
     setSubmitting(true);
     const emailBit = formData.email ? ` Email: ${formData.email}.` : "";
-    const message = `Hi! I'm ${formData.name}.${emailBit} I'd like to book a tour at Spacio Workspace Basavanagudi on ${formData.preferredDate} at ${formData.preferredTime}. ${formData.message ? `Message: ${formData.message}` : ""}`;
+    const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}.${emailBit} I'd like to book a tour at Spacio Workspace Basavanagudi on ${formData.preferredDate} at ${formData.preferredTime}. ${formData.message ? `Message: ${formData.message}` : ""}`;
     trackLead("book_tour_form");
     window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, "_blank");
     router.push("/book-tour/thank-you");
@@ -150,7 +150,7 @@ export function BookTourForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               className={`${fieldClass} resize-none`}
-              placeholder="Any specific requirements or questions?"
+              placeholder="For example: a cabin for three from next month"
             />
           </div>
 
@@ -183,12 +183,11 @@ export function BookTourForm() {
           <h3 className="text-xl font-bold text-neutral-900 mb-4">What to Expect</h3>
           <ul className="space-y-3">
             {[
-              "Tour of private cabins and dedicated desks",
-              "See our meeting rooms and common areas",
-              "Experience our lightning-fast WiFi",
-              "Meet our community manager",
-              "Get answers to all your questions",
-              "No pressure, just information",
+              "See the private cabins and dedicated desks, and sit in them",
+              "Look around the meeting rooms and shared areas",
+              "Test the WiFi on your own phone or laptop",
+              "Ask about price, GST, deposit and availability",
+              "No charge and no pressure to sign up",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden />
@@ -221,8 +220,7 @@ export function BookTourForm() {
             Tour Duration
           </h3>
           <p className="text-neutral-700">
-            Our tours typically last 15-20 minutes. We&apos;ll show you around, answer your questions, and help
-            you find the perfect workspace solution for your needs.
+            About 15 to 20 minutes. Stay longer if you have more questions.
           </p>
         </div>
       </motion.div>

@@ -23,7 +23,7 @@ export function HomeVideoShowcase() {
             Watch the workspace tour
           </h2>
           <p className="mt-3 text-neutral-600 leading-relaxed">
-            A centre walkthrough and member stories — see the space before you visit.
+            Walk through the centre in under a minute, then hear from two people who work here.
           </p>
         </div>
 

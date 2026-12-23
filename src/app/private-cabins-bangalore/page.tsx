@@ -29,8 +29,7 @@ export default function PrivateCabinsBangalore() {
                 <span className="text-neutral-900">Basavanagudi, Bangalore</span>
               </h1>
               <p className="text-xl md:text-2xl text-neutral-700 max-w-3xl mx-auto mb-8">
-                Solo cabins, 3-seater, and 6-seater private cabins available. Perfect for individuals, 
-                partners, and small teams. Vastu-compliant spaces designed for productivity and focus.
+                Lockable cabins for one, three or six people, from ₹8,500 a month. Yours at any hour, without a long commercial lease.
               </p>
               <div className="flex flex-col items-center gap-4">
                 <ContactCtaPair
@@ -136,7 +135,7 @@ export default function PrivateCabinsBangalore() {
         <section className="max-w-4xl mx-auto px-4 py-20 text-center">
           <h2 className="text-4xl font-bold mb-6">Book Your Private Cabin Today</h2>
           <p className="text-xl text-neutral-700 mb-8">
-            Find your true space in Basavanagudi. Private cabins designed for productivity and success.
+            Cabins are limited. Ask us which ones are free now.
           </p>
           <ContactCtaPair
             location="private-cabins-bangalore-cta"

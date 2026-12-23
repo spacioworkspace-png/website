@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.spacioworkspace.com";
 export const SITE_NAME = "Spacio Workspace";
-export const SITE_UPDATED = "2026-12-22";
+export const SITE_UPDATED = "2026-12-23";
 
 export const PHONE_DISPLAY = "+91 70227 80310";
 export const PHONE_TEL = "+917022780310";
@@ -258,19 +258,19 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What workspace options are available?",
-    a: "Private cabins (solo, 3-seater and 6-seater), dedicated desks, day passes, meeting rooms and a virtual office address for business documentation.",
+    a: `Seven plans at one centre: ${PLANS.map((plan) => `${plan.name.toLowerCase()} (${plan.price ? priceInText(plan.id) : "price on enquiry"})`).join(", ")}.`,
   },
   {
     q: "Do you offer dedicated desks?",
-    a: "Yes. Dedicated desks include an assigned seat, locker storage and 24/7 access for members.",
+    a: `Yes. A dedicated desk costs ${priceInText("dedicated-desks")} and includes an assigned seat, locker storage, 1Gbps internet and 24/7 access.`,
   },
   {
     q: "Can I book a day pass?",
-    a: "Yes. Day passes are available for single-day coworking from 9 AM to 7 PM. WhatsApp us for same-day or next-day availability.",
+    a: `Yes. A day pass costs ${priceInText("day-pass")} and covers coworking from 9 AM to 7 PM. WhatsApp us for same-day or next-day availability.`,
   },
   {
     q: "Are private cabins available?",
-    a: "Yes. Spacio offers solo, 3-seater and 6-seater private cabins. Cabin inventory is limited — enquire for current availability and a private tour.",
+    a: `Yes. A solo cabin starts ${priceInText("solo-cabin")}, a 3-seater ${priceInText("three-seater-cabin")} and a 6-seater ${priceInText("six-seater-cabin")}. Cabins are limited, so ask for current availability and a private tour.`,
   },
   {
     q: "Do you offer virtual office services?",

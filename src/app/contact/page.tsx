@@ -19,7 +19,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `Hi! I'm ${formData.name}. ${formData.message}${formData.workspace ? ` I'm interested in: ${formData.workspace}` : ''}`;
+    const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}. Email: ${formData.email}. ${formData.message}${formData.workspace ? ` I'm interested in: ${formData.workspace}` : ''}`;
     trackLead("contact_form", "contact");
     window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, '_blank');
     setSubmitted(true);
@@ -39,11 +39,10 @@ export default function ContactPage() {
         >
           <span className="badge-premium mb-4 inline-block">Get In Touch</span>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mt-4">
-            <span className="text-gradient">Let's Build</span> Something Great
+            <span className="text-gradient">Talk to</span> Spacio Workspace
           </h1>
           <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
-            Ready to join Namma Bengaluru's most vibrant coworking community? 
-            Get in touch and let's make it happen.
+            Ask about a price, a cabin that is free, or a time to visit. WhatsApp and phone reach us fastest.
           </p>
         </motion.div>
       </section>
@@ -152,7 +151,7 @@ export default function ContactPage() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 resize-none"
-                  placeholder="Tell us about your workspace needs..."
+                  placeholder="For example: a 3-seater cabin from next month"
                 />
               </div>
 
@@ -162,7 +161,7 @@ export default function ContactPage() {
               >
                 {submitted ? (
                   <>
-                    <span>✓ Message Sent!</span>
+                    <span>WhatsApp opened. Press send there.</span>
                   </>
                 ) : (
                   <>
@@ -186,7 +185,7 @@ export default function ContactPage() {
             <div className="card-premium rounded-2xl border-2 border-primary/20 p-6 bg-gradient-to-br from-primary/5 to-white">
               <h3 className="text-xl font-bold text-neutral-900 mb-4">Get In Touch</h3>
               <p className="text-neutral-700 mb-6">
-                We're here to help! Reach out through any of these channels and we'll get back to you within 24 hours.
+                Pick whichever is easiest for you.
               </p>
               
               <div className="space-y-4">
@@ -199,7 +198,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className="font-semibold text-neutral-900">Call Us</div>
-                    <div className="text-neutral-600">+91-7022780310</div>
+                    <div className="text-neutral-600">+91 70227 80310</div>
                   </div>
                 </a>
 
@@ -228,7 +227,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className="font-semibold text-neutral-900">WhatsApp</div>
-                    <div className="text-neutral-600">Chat with us instantly</div>
+                    <div className="text-neutral-600">Message us any time</div>
                   </div>
                 </a>
               </div>

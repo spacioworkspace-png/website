@@ -29,7 +29,7 @@ export default function BookTourPage() {
           </h1>
           <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
             See the private cabins, dedicated desks and meeting rooms at our Basavanagudi centre. 
-            Book your free tour and experience premium coworking firsthand.
+            Pick a day and a time, and come and sit in the space before you decide.
           </p>
         </div>
         <BookTourForm />
