@@ -5,65 +5,66 @@ import { getPlan, priceLabel, type Plan } from "@/lib/site";
 type PlanOptionsProps = {
   planIds: string[];
   trackingLocation: string;
-  /** What to know before asking for a price or slot */
-  title?: string;
-  note?: string;
 };
 
-/** Who fits, access hours and price for one or more plans. */
-export function PlanOptions({ planIds, trackingLocation, title, note }: PlanOptionsProps) {
+/** Smallest way to start, who fits, access hours and price for one or more plans. */
+export function PlanOptions({ planIds, trackingLocation }: PlanOptionsProps) {
   const plans = planIds.map(getPlan).filter((plan): plan is Plan => Boolean(plan));
   if (!plans.length) return null;
-  const compare = plans.length > 1;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24" aria-labelledby="starting-options-heading">
-      <h2 id="starting-options-heading">{compare ? "Compare cabin sizes and prices" : (title ?? "Price and what you get")}</h2>
-      {note ? <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-neutral-700">{note}</p> : null}
-      <ul className={`mt-10 grid border-t border-neutral-300 ${compare ? "md:grid-cols-3 md:gap-x-10" : ""}`}>
-        {plans.map((plan) => (
-          <li key={plan.id} className="border-b border-neutral-300 py-7">
-            <h3 className="display text-2xl">
-              {compare ? (
-                <Link href={plan.path} className="hover:text-primary">
-                  {plan.name}
-                </Link>
-              ) : (
-                plan.name
-              )}
-            </h3>
-            <p className="mt-2 text-xl font-medium text-primary">{priceLabel(plan)}</p>
-            <dl className={`mt-5 grid gap-4 ${compare ? "" : "sm:grid-cols-3"}`}>
-              <div>
-                <dt className="text-sm text-neutral-600">Start with</dt>
-                <dd>{plan.startingOption}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-neutral-600">Fits</dt>
-                <dd>{plan.capacity}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-neutral-600">Access</dt>
-                <dd>{plan.access}</dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <Link href="/book-tour" className="btn btn-solid">
-          Book a private tour
-        </Link>
-        <CallLink
-          location={`${trackingLocation}-options-call`}
-          variant="inherit"
-          className="font-semibold text-primary"
-        >
-          Call for today’s availability
-        </CallLink>
-        <Link href="/pricing" className="text-link text-primary">
-          Compare all prices
-        </Link>
+    <section className="bg-white py-12 md:py-16" aria-labelledby="starting-options-heading">
+      <div className="mx-auto max-w-5xl px-4">
+        <h2 id="starting-options-heading" className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-6">
+          {plans.length > 1 ? "Compare cabin sizes and prices" : "Price and what you get"}
+        </h2>
+        <ul className={`grid gap-4 ${plans.length > 1 ? "md:grid-cols-3" : ""}`}>
+          {plans.map((plan) => (
+            <li key={plan.id} className="rounded-2xl border border-neutral-200 p-5 sm:p-6">
+              <h3 className="text-lg font-bold text-neutral-900">
+                {plans.length > 1 ? (
+                  <Link href={plan.path} className="hover:text-primary hover:underline">
+                    {plan.name}
+                  </Link>
+                ) : (
+                  plan.name
+                )}
+              </h3>
+              <p className="mt-1 font-semibold text-neutral-900">{priceLabel(plan)}</p>
+              <dl
+                className={`mt-4 grid gap-3 text-sm text-neutral-700 ${plans.length > 1 ? "" : "sm:grid-cols-3"}`}
+              >
+                <div>
+                  <dt className="font-semibold text-neutral-900">Start with</dt>
+                  <dd>{plan.startingOption}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-neutral-900">Fits</dt>
+                  <dd>{plan.capacity}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-neutral-900">Access</dt>
+                  <dd>{plan.access}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link
+            href="/book-tour"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90"
+          >
+            Book a free tour
+          </Link>
+          <CallLink location={`${trackingLocation}-options-call`}>Call for today’s availability</CallLink>
+          <Link
+            href="/pricing"
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary hover:underline"
+          >
+            Compare all prices
+          </Link>
+        </div>
       </div>
     </section>
   );

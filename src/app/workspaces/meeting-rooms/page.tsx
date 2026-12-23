@@ -17,6 +17,7 @@ export default function MeetingRoomsPage() {
   return (
     <ServicePageShell
       planId="meeting-rooms"
+      eyebrow="Meeting Rooms · Basavanagudi"
       title="Meeting rooms in Basavanagudi, Bangalore"
       tagline="Make every conversation count."
       lead="Book an AV-ready meeting room at Spacio for client presentations, interviews, board discussions and team sessions — in the heart of Basavanagudi."
@@ -24,6 +25,7 @@ export default function MeetingRoomsPage() {
       heroImageAlt="Frosted-glass meeting room at Spacio Workspace"
       trackingLocation="meeting-rooms-hero"
       whatsappMessage={WA.meetingRoom}
+      highlights={["About 4–12 people", "AV for hybrid calls", "Hourly booking"]}
       features={[
         { title: "Right-sized rooms", description: "Spaces suited to roughly 4–12 people depending on the room and setup." },
         { title: "Hybrid-ready AV", description: "Screen and connectivity support for remote participants." },
@@ -46,6 +48,7 @@ export default function MeetingRoomsPage() {
       storyImageAlt="Glass-partitioned interiors at Spacio Workspace"
       termsTitle="Booking on enquiry"
       termsBody="Meeting room availability and booking terms are confirmed by our team. Send your date, time and headcount to check a slot."
+      termsFacts={["Capacity: about 4–12", "AV-ready", "Basavanagudi", "Hourly booking"]}
       audiences={[
         { title: "Client meetings", description: "Present proposals and updates in a private, professional room." },
         { title: "Interviews & hiring", description: "A quiet setting for candidate conversations." },

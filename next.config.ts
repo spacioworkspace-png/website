@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
-        source: "/:file(og-image.jpg|og-spacio.jpg|favicon.ico|logo.png|manifest.json|llms.txt|ads.txt)",
+        source: "/:file(og-image.jpg|favicon.ico|logo.png|manifest.json|llms.txt|ads.txt)",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       },
     ];

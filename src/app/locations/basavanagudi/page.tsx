@@ -31,8 +31,9 @@ const services = [
 export default function BasavanagudiLocationPage() {
   return (
     <div className="bg-white min-h-screen">
-      <section className="mx-auto max-w-7xl scroll-mt-16 px-4 sm:px-6 py-16 md:py-20">
+      <section className="mx-auto max-w-7xl scroll-mt-16 px-4 py-16 md:py-20">
         <div className="mb-10 text-center max-w-3xl mx-auto">
+          <span className="badge-premium mb-4 inline-block">Basavanagudi, Bangalore</span>
           <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             Coworking Space in <span className="text-gradient">Basavanagudi</span>, Bangalore
           </h1>
@@ -42,7 +43,7 @@ export default function BasavanagudiLocationPage() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
-          <div className="card-premium rounded-2xl border border-primary/20 p-6 sm:p-8 bg-white">
+          <div className="card-premium rounded-2xl border-2 border-primary/20 p-6 sm:p-8 bg-white">
             <div className="relative aspect-video w-full rounded-xl overflow-hidden mb-6 bg-neutral-100">
               <Image
                 src="/images/building-exterior-sree-devi-complex.jpg"
@@ -97,12 +98,12 @@ export default function BasavanagudiLocationPage() {
               </CallLink>
               <Link
                 href="/book-tour"
-                className="rounded-xl border border-primary px-5 py-3 font-semibold text-primary hover:bg-primary hover:text-white transition-colors"
+                className="rounded-xl border-2 border-primary px-5 py-3 font-semibold text-primary hover:bg-primary hover:text-white transition-colors"
               >
                 Book a free tour
               </Link>
               <a
-                className="rounded-xl border border-neutral-200 px-5 py-3 font-semibold hover:border-primary transition-colors"
+                className="rounded-xl border-2 border-neutral-200 px-5 py-3 font-semibold hover:border-primary transition-colors"
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -123,7 +124,7 @@ export default function BasavanagudiLocationPage() {
 
       <PlanVideoSection showAllTours />
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-16">
+      <section className="mx-auto max-w-7xl px-4 pb-16">
         <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
           Why Basavanagudi
         </h2>
@@ -153,7 +154,7 @@ export default function BasavanagudiLocationPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-16">
+      <section className="mx-auto max-w-7xl px-4 pb-16">
         <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
           Who this centre suits
         </h2>
@@ -172,7 +173,7 @@ export default function BasavanagudiLocationPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-16">
+      <section className="mx-auto max-w-7xl px-4 pb-16">
         <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
           Workspace plans at this location
         </h2>
@@ -181,7 +182,7 @@ export default function BasavanagudiLocationPage() {
             <Link
               key={service.href}
               href={service.href}
-              className="rounded-2xl border border-neutral-200 p-5 hover:border-primary transition-colors"
+              className="rounded-2xl border-2 border-neutral-200 p-5 hover:border-primary transition-colors"
             >
               <div className="font-bold text-neutral-900 mb-1">{service.label}</div>
               <p className="text-sm text-neutral-600 mb-3">{service.detail}</p>
@@ -202,7 +203,7 @@ export default function BasavanagudiLocationPage() {
         <Link href="/book-tour" className="rounded-xl bg-primary px-6 py-3 text-white font-semibold">
           Book a free tour
         </Link>
-        <Link href="/contact" className="rounded-xl border border-primary px-6 py-3 text-primary font-semibold">
+        <Link href="/contact" className="rounded-xl border-2 border-primary px-6 py-3 text-primary font-semibold">
           Contact
         </Link>
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LazyPosterVideo } from "@/components/LazyPosterVideo";
+import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 
 export type VideoTourProps = {
   id?: string;
@@ -9,8 +10,6 @@ export type VideoTourProps = {
   description: string;
   /** Shown under the player — e.g. plan price */
   meta?: string;
-  /** "dark" on aubergine panels */
-  tone?: "light" | "dark";
 };
 
 export function WorkspaceVideoTour({
@@ -20,14 +19,13 @@ export function WorkspaceVideoTour({
   title,
   description,
   meta,
-  tone = "light",
 }: VideoTourProps) {
   const titleId = `${id}-title`;
   const descId = `${id}-description`;
 
   return (
     <figure className="w-full">
-      <div className="aspect-video w-full overflow-hidden bg-neutral-950">
+      <div className="aspect-video w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 shadow-sm">
         <LazyPosterVideo
           id={id}
           className="h-full w-full object-cover"
@@ -53,17 +51,26 @@ export function WorkspaceVideoTour({
         </LazyPosterVideo>
       </div>
 
-      <figcaption className="mt-4">
-        <p id={titleId} className="font-semibold">
+      <figcaption className="mt-3 space-y-2">
+        <p id={titleId} className="text-base font-semibold text-neutral-900">
           {title}
         </p>
-        <p
-          id={descId}
-          className={`mt-1 text-[0.9375rem] leading-relaxed ${tone === "dark" ? "text-white/75" : "text-neutral-600"}`}
-        >
+        <p id={descId} className="text-sm text-neutral-600 leading-relaxed">
           {description}
-          {meta ? ` Available as: ${meta}.` : null}
         </p>
+        {meta ? <p className="text-sm font-medium text-primary">{meta}</p> : null}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-neutral-500">
+          <span>Use player controls for play, pause, volume, and fullscreen.</span>
+          <a href={src} download className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
+            Download tour video
+          </a>
+          <Link href="/book-tour" className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
+            Book a free in-person tour
+          </Link>
+          <a href={PHONE_HREF} className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
+            Call {PHONE_DISPLAY}
+          </a>
+        </div>
       </figcaption>
     </figure>
   );

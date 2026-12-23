@@ -11,8 +11,6 @@ type CustomerTestimonialVideoProps = {
   preload?: "none" | "metadata";
   showExploreLink?: boolean;
   showStoryHeading?: boolean;
-  /** "dark" on aubergine panels */
-  tone?: "light" | "dark";
 };
 
 export function CustomerTestimonialVideo({
@@ -21,7 +19,6 @@ export function CustomerTestimonialVideo({
   preload = "none",
   showExploreLink = true,
   showStoryHeading = true,
-  tone = "light",
 }: CustomerTestimonialVideoProps) {
   const videoId = `testimonial-${testimonial.id}`;
   const titleId = `${videoId}-title`;
@@ -38,7 +35,7 @@ export function CustomerTestimonialVideo({
     >
       {showStoryHeading ? (
         <header className="mb-4">
-          <h3 className="text-lg font-semibold">Member story</h3>
+          <h3 className="text-lg font-bold text-neutral-900">Customer story</h3>
           {byline ? (
             <p className="mt-1 text-base font-semibold text-neutral-900">{byline}</p>
           ) : null}
@@ -53,8 +50,8 @@ export function CustomerTestimonialVideo({
 
       <figure className="w-full">
         <div
-          className={`relative w-full overflow-hidden bg-neutral-950 ${
-            portrait ? "max-w-sm aspect-[4/5]" : "aspect-video"
+          className={`relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 shadow-sm ${
+            portrait ? "mx-auto max-w-sm aspect-[478/850]" : "aspect-video"
           }`}
         >
           <LazyPosterVideo
@@ -90,32 +87,33 @@ export function CustomerTestimonialVideo({
           </span>
         </div>
 
-        <figcaption className="mt-4">
-          <p id={titleId} className="font-semibold">
+        <figcaption className="mt-3 space-y-3">
+          <p id={titleId} className="text-base font-semibold text-neutral-900">
             {testimonial.title}
           </p>
-          <p
-            id={showStoryHeading ? undefined : summaryId}
-            className={`mt-1 text-[0.9375rem] leading-relaxed ${tone === "dark" ? "text-white/75" : "text-neutral-600"}`}
-          >
-            {testimonial.description}
-          </p>
+          <p className="text-sm text-neutral-600 leading-relaxed">{testimonial.description}</p>
 
-          <details className="mt-3">
-            <summary className="inline-flex cursor-pointer items-center text-link">Read transcript</summary>
-            <p
+          <details className="group rounded-xl border border-neutral-200 bg-neutral-50/80">
+            <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-neutral-900 min-h-[44px] flex items-center justify-between [&::-webkit-details-marker]:hidden">
+              Read transcript
+              <span className="text-neutral-500 group-open:rotate-180 transition-transform" aria-hidden>
+                ▾
+              </span>
+            </summary>
+            <div
               id={transcriptId}
-              className={`mt-3 whitespace-pre-wrap text-[0.9375rem] leading-relaxed ${
-                tone === "dark" ? "text-white/85" : "text-neutral-700"
-              }`}
+              className="border-t border-neutral-200 px-4 py-4 text-sm text-neutral-700 leading-relaxed whitespace-pre-wrap"
             >
               {testimonial.transcript}
-            </p>
+            </div>
           </details>
 
           {showExploreLink ? (
-            <Link href={testimonial.exploreLink.href} className="text-link mt-3 inline-block">
-              {testimonial.exploreLink.label}
+            <Link
+              href={testimonial.exploreLink.href}
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary hover:underline"
+            >
+              {testimonial.exploreLink.label} →
             </Link>
           ) : null}
         </figcaption>

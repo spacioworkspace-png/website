@@ -1,12 +1,13 @@
 "use client";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Clock, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
 import { trackLead } from "@/lib/tracking";
 import { CallLink } from "@/components/ContactCtas";
-import { ADDRESS, MAPS_URL } from "@/lib/site";
 
 const fieldClass =
-  "w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary";
+  "w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/20 transition-all";
 
 export function BookTourForm() {
   const router = useRouter();
@@ -24,20 +25,25 @@ export function BookTourForm() {
     e.preventDefault();
     setSubmitting(true);
     const emailBit = formData.email ? ` Email: ${formData.email}.` : "";
-    const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}.${emailBit} I'd like to book a tour at Spacio Workspace Basavanagudi on ${formData.preferredDate} at ${formData.preferredTime}. ${formData.message ? `Message: ${formData.message}` : ""}`;
+    const message = `Hi! I'm ${formData.name}.${emailBit} I'd like to book a tour at Spacio Workspace Basavanagudi on ${formData.preferredDate} at ${formData.preferredTime}. ${formData.message ? `Message: ${formData.message}` : ""}`;
     trackLead("book_tour_form");
     window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, "_blank");
     router.push("/book-tour/thank-you");
   };
 
   return (
-    <div className="mt-10 grid gap-14 md:mt-14 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-7">
-        <h2 className="sr-only">Tour details</h2>
+    <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <motion.div
+        initial={false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6 }}
+        className="card-premium rounded-2xl border-2 border-primary/20 p-8 bg-white"
+      >
+        <h2 className="text-2xl font-bold text-neutral-900 mb-6">Tour Details</h2>
         <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
           <div>
-            <label htmlFor="tour-name" className="block text-sm font-medium text-neutral-900 mb-2">
-              Your name <span aria-hidden="true">*</span>
+            <label htmlFor="tour-name" className="block text-sm font-semibold text-neutral-900 mb-2">
+              Your Name <span aria-hidden="true">*</span>
             </label>
             <input
               type="text"
@@ -49,12 +55,12 @@ export function BookTourForm() {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               className={fieldClass}
-              placeholder="Your full name"
+              placeholder="Enter your name"
             />
           </div>
 
           <div>
-            <label htmlFor="tour-email" className="block text-sm font-medium text-neutral-900 mb-2">
+            <label htmlFor="tour-email" className="block text-sm font-semibold text-neutral-900 mb-2">
               Email <span className="font-normal text-neutral-500">(optional)</span>
             </label>
             <input
@@ -71,8 +77,8 @@ export function BookTourForm() {
           </div>
 
           <div>
-            <label htmlFor="tour-phone" className="block text-sm font-medium text-neutral-900 mb-2">
-              Phone number <span aria-hidden="true">*</span>
+            <label htmlFor="tour-phone" className="block text-sm font-semibold text-neutral-900 mb-2">
+              Phone Number <span aria-hidden="true">*</span>
             </label>
             <input
               type="tel"
@@ -91,8 +97,8 @@ export function BookTourForm() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="tour-date" className="block text-sm font-medium text-neutral-900 mb-2">
-                Preferred date <span aria-hidden="true">*</span>
+              <label htmlFor="tour-date" className="block text-sm font-semibold text-neutral-900 mb-2">
+                Preferred Date <span aria-hidden="true">*</span>
               </label>
               <input
                 type="date"
@@ -107,8 +113,8 @@ export function BookTourForm() {
               />
             </div>
             <div>
-              <label htmlFor="tour-time" className="block text-sm font-medium text-neutral-900 mb-2">
-                Preferred time <span aria-hidden="true">*</span>
+              <label htmlFor="tour-time" className="block text-sm font-semibold text-neutral-900 mb-2">
+                Preferred Time <span aria-hidden="true">*</span>
               </label>
               <select
                 id="tour-time"
@@ -133,8 +139,8 @@ export function BookTourForm() {
           </div>
 
           <div>
-            <label htmlFor="tour-message" className="block text-sm font-medium text-neutral-900 mb-2">
-              Anything we should know? <span className="font-normal text-neutral-500">(optional)</span>
+            <label htmlFor="tour-message" className="block text-sm font-semibold text-neutral-900 mb-2">
+              Message (Optional)
             </label>
             <textarea
               id="tour-message"
@@ -144,7 +150,7 @@ export function BookTourForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               className={`${fieldClass} resize-none`}
-              placeholder="For example: a cabin for three from next month"
+              placeholder="Any specific requirements or questions?"
             />
           </div>
 
@@ -152,39 +158,74 @@ export function BookTourForm() {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="btn btn-solid w-full disabled:cursor-wait disabled:opacity-70"
+            className="btn-premium w-full rounded-xl bg-primary px-6 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70 disabled:cursor-wait min-h-[52px]"
           >
-            {submitting ? "Opening WhatsApp…" : "Send my tour request on WhatsApp"}
+            {submitting ? "Opening WhatsApp…" : "Book Free Tour via WhatsApp"}
+            {!submitting ? <ArrowRight className="w-5 h-5" aria-hidden /> : null}
           </button>
-          <CallLink location="book-tour-form" variant="outline" className="w-full">
-            Or call us to book
+          <CallLink
+            location="book-tour-form"
+            className="w-full rounded-xl border-2 border-primary/30 px-6 py-4 text-base font-semibold"
+            variant="outline"
+          >
+            Or Call Us to Book
           </CallLink>
         </form>
-      </div>
+      </motion.div>
 
-      <div className="space-y-9 lg:col-span-5 lg:border-l lg:border-neutral-300 lg:pl-12">
-        <div>
-          <h3 className="display text-2xl">What happens on a tour</h3>
-          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700 marker:text-primary">
-            <li>You see the private cabins and dedicated desks, and sit down in whichever you like.</li>
-            <li>You see the meeting rooms and shared areas.</li>
-            <li>You can test the WiFi on your own phone or laptop.</li>
-            <li>We answer your questions on price, GST, deposit and availability.</li>
+      <motion.div
+        initial={false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6 }}
+        className="space-y-6"
+      >
+        <div className="card-premium rounded-2xl border-2 border-primary/20 p-6 bg-gradient-to-br from-primary/5 to-white">
+          <h3 className="text-xl font-bold text-neutral-900 mb-4">What to Expect</h3>
+          <ul className="space-y-3">
+            {[
+              "Tour of private cabins and dedicated desks",
+              "See our meeting rooms and common areas",
+              "Experience our lightning-fast WiFi",
+              "Meet our community manager",
+              "Get answers to all your questions",
+              "No pressure, just information",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden />
+                <span className="text-neutral-700">{item}</span>
+              </li>
+            ))}
           </ul>
-          <p className="mt-4 leading-relaxed text-neutral-700">It takes about 15 to 20 minutes and costs nothing.</p>
         </div>
-        <div>
-          <h3 className="display text-2xl">Where to come</h3>
-          <address className="mt-3 not-italic leading-relaxed text-neutral-700">
-            {ADDRESS.street}
-            <br />
-            {ADDRESS.locality}, {ADDRESS.city} {ADDRESS.postalCode}
-          </address>
-          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-3 inline-block text-primary">
-            Open in Google Maps
-          </a>
+
+        <div className="card-premium rounded-2xl border-2 border-neutral-200 p-6 bg-white">
+          <h3 className="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-primary" aria-hidden />
+            Our Location
+          </h3>
+          <div className="space-y-4">
+            <div>
+              <div className="font-semibold text-neutral-900 mb-1">Basavanagudi</div>
+              <p className="text-neutral-600 text-sm">
+                No 7, Sree Devi Complex, N.A.T. Road
+                <br />
+                Bangalore - 560004
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <div className="card-premium rounded-2xl border-2 border-neutral-200 p-6 bg-white">
+          <h3 className="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <Clock className="w-5 h-5 text-primary" aria-hidden />
+            Tour Duration
+          </h3>
+          <p className="text-neutral-700">
+            Our tours typically last 15-20 minutes. We&apos;ll show you around, answer your questions, and help
+            you find the perfect workspace solution for your needs.
+          </p>
+        </div>
+      </motion.div>
     </div>
   );
 }

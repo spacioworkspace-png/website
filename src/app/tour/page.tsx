@@ -12,6 +12,7 @@ export default function TourPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
+          <span className="badge-premium mb-4 inline-block">Virtual experience</span>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mt-4">
             Take a <span className="text-gradient">Virtual Tour</span>
           </h1>

@@ -18,13 +18,15 @@ export default function DayPassPage() {
   return (
     <ServicePageShell
       planId="day-pass"
+      eyebrow="Day Pass · Basavanagudi"
       title="Coworking day pass in Basavanagudi, Bangalore"
       tagline="Step into a better working day."
       lead="A Spacio day pass gives you a full day of productive coworking in Basavanagudi — 9 AM to 7 PM — with high-speed internet and a professional setting. Ideal when you need flexibility without a monthly commitment."
-      heroImage="/images/glass-cabins-daylight.jpg"
+      heroImage="/images/workspace-green-screens.jpg"
       heroImageAlt="Day pass coworking area at Spacio Workspace Basavanagudi"
       trackingLocation="day-pass-hero"
       whatsappMessage={WA.dayPass}
+      highlights={["9 AM – 7 PM access", "1Gbps internet", "Enquire for availability"]}
       features={[
         { title: "Daytime access", description: "Work from 9 AM to 7 PM in a calm, professional Basavanagudi centre." },
         { title: "Reliable connectivity", description: "1Gbps fibre for calls, uploads and everyday business tools." },
@@ -41,12 +43,13 @@ export default function DayPassPage() {
       storyBullets={[
         "Workspace seat with high-speed WiFi and common areas",
         "Printing support available on request",
-        "Message us first and we will confirm a seat",
+        "Purchase or arrange on arrival after confirming availability",
       ]}
       storyImage="/images/workspace-orange-screens.jpg"
       storyImageAlt="Open coworking seating at Spacio Workspace"
-      termsTitle="One day, one price"
+      termsTitle="Clear terms. Flexible access."
       termsBody="Call, WhatsApp us or visit to confirm today’s availability."
+      termsFacts={["Access: 9 AM – 7 PM", "Location: Basavanagudi", "Internet: 1Gbps", "Best for: flexible day work"]}
       audiences={[
         { title: "Freelancers", description: "A professional day base for client work, proposals and focused deep work." },
         { title: "Remote employees", description: "A composed alternative to cafés when you need reliable calls and WiFi." },

@@ -19,6 +19,7 @@ export default function DedicatedDesksPage() {
   return (
     <ServicePageShell
       planId="dedicated-desks"
+      eyebrow="Dedicated Desks · Basavanagudi"
       title="Dedicated desks in Basavanagudi, Bangalore"
       tagline="A consistent workspace for your everyday routine."
       lead="Your assigned desk at Spacio — ergonomic seating, storage and 24/7 member access — for professionals who want rhythm without a private cabin lease."
@@ -26,6 +27,7 @@ export default function DedicatedDesksPage() {
       heroImageAlt="Dedicated desks at Spacio Workspace Basavanagudi"
       trackingLocation="dedicated-desks-hero"
       whatsappMessage={WA.dedicatedDesk}
+      highlights={["Assigned seat", "Locker storage", "24/7 member access"]}
       features={[
         { title: "Your fixed desk", description: "An assigned seat you can return to each day, with space for your setup." },
         { title: "Secure storage", description: "Locker / pedestal storage so you can leave essentials overnight." },
@@ -44,10 +46,11 @@ export default function DedicatedDesksPage() {
         "High-speed internet and common amenities",
         "Monthly membership",
       ]}
-      storyImage="/images/glass-cabins-daylight.jpg"
-      storyImageAlt="The floor beside the glass cabins at Spacio Workspace"
+      storyImage="/images/workspace-numbered-cabins.jpg"
+      storyImageAlt="Numbered workspace bays at Spacio"
       termsTitle="Simple monthly membership"
       termsBody="Your desk, locker and 24/7 access on a monthly membership. Ask us about current availability, GST and any deposit on WhatsApp or during a tour."
+      termsFacts={["Assigned seat", "Locker storage", "24/7 member access", "Basavanagudi centre"]}
       audiences={[
         { title: "Consultants & freelancers", description: "A reliable daily base with storage and professional surroundings." },
         { title: "Remote employees", description: "Structure and connectivity without renting a full private office." },

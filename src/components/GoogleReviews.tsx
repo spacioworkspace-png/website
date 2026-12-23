@@ -125,9 +125,9 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
   const mapsUrl = data?.mapsUrl ?? MAPS_URL;
 
   return (
-    <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-28">
-      <div className="mb-10">
-        <Heading>
+    <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <div className="mb-10 text-center">
+        <Heading className="text-3xl font-bold text-neutral-900 sm:text-4xl md:text-5xl">
           Reviews of Spacio Workspace
         </Heading>
         {data?.rating && data.total ? (
@@ -136,8 +136,8 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
             <span translate="no">Google Maps</span>
           </p>
         ) : (
-          <p className="mt-4 max-w-[58ch] text-lg text-neutral-700">
-            What members have written about our Basavanagudi centre, on Google and unedited by us.
+          <p className="mx-auto mt-4 max-w-2xl text-neutral-700">
+            See what members say about our Basavanagudi centre on Google.
           </p>
         )}
       </div>
@@ -155,19 +155,19 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
               <ReviewCard key={review.id} review={review} />
             ))}
           </div>
-          <p className="mt-6 max-w-3xl text-sm text-neutral-600">
+          <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-neutral-600">
             These are the reviews Google rates most relevant, in Google’s order. Google does not verify reviews, but
             checks for and removes fake content when it is identified.
           </p>
         </>
       ) : null}
 
-      <p className="mt-8">
+      <p className="mt-8 text-center">
         <a
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-line"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90"
         >
           {data?.total ? `Read all ${data.total} reviews on Google Maps` : "Read our reviews on Google Maps"}
         </a>

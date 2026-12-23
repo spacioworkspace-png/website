@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.spacioworkspace.com";
 export const SITE_NAME = "Spacio Workspace";
-export const SITE_UPDATED = "2026-12-23";
+export const SITE_UPDATED = "2026-12-22";
 
 export const PHONE_DISPLAY = "+91 70227 80310";
 export const PHONE_TEL = "+917022780310";
@@ -33,7 +33,7 @@ export const MAPS_URL =
 
 export const INSTAGRAM_URL = "https://www.instagram.com/spacioworkspace";
 
-export const OG_IMAGE = "/og-spacio.jpg";
+export const OG_IMAGE = "/og-image.jpg";
 
 export const LANDMARKS = ["Bull Temple", "Lalbagh Botanical Gardens", "Gandhi Bazaar", "N.A.T. Road"];
 
@@ -82,7 +82,7 @@ export const PLANS: Plan[] = [
     access: "9 AM–7 PM",
     description: "Full-day coworking access from 9 AM to 7 PM at Spacio Workspace, Basavanagudi.",
     shortDescription: "Work for a day with WiFi, common areas and a professional setting.",
-    image: "/images/glass-cabins-daylight.jpg",
+    image: "/images/workspace-yellow-green-walls.jpg",
     videoTour: "/tour.mp4",
     ctaLabel: "Enquire About Day Pass",
     faqs: [
@@ -111,7 +111,7 @@ export const PLANS: Plan[] = [
     access: "24/7",
     description: "Assigned desk with 24/7 access at Spacio Workspace, Basavanagudi.",
     shortDescription: "Your fixed desk with locker storage and round-the-clock member access.",
-    image: "/images/workspace-orange-screens.jpg",
+    image: "/images/workspace-numbered-cabins.jpg",
     videoTour: "/dedicated-desks-tour.mp4",
     ctaLabel: "Enquire About Dedicated Desks",
     faqs: [
@@ -258,19 +258,19 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What workspace options are available?",
-    a: `Seven plans at one centre: ${PLANS.map((plan) => `${plan.name.toLowerCase()} (${plan.price ? priceInText(plan.id) : "price on enquiry"})`).join(", ")}.`,
+    a: "Private cabins (solo, 3-seater and 6-seater), dedicated desks, day passes, meeting rooms and a virtual office address for business documentation.",
   },
   {
     q: "Do you offer dedicated desks?",
-    a: `Yes. A dedicated desk costs ${priceInText("dedicated-desks")} and includes an assigned seat, locker storage, 1Gbps internet and 24/7 access.`,
+    a: "Yes. Dedicated desks include an assigned seat, locker storage and 24/7 access for members.",
   },
   {
     q: "Can I book a day pass?",
-    a: `Yes. A day pass costs ${priceInText("day-pass")} and covers coworking from 9 AM to 7 PM. WhatsApp us for same-day or next-day availability.`,
+    a: "Yes. Day passes are available for single-day coworking from 9 AM to 7 PM. WhatsApp us for same-day or next-day availability.",
   },
   {
     q: "Are private cabins available?",
-    a: `Yes. A solo cabin starts ${priceInText("solo-cabin")}, a 3-seater ${priceInText("three-seater-cabin")} and a 6-seater ${priceInText("six-seater-cabin")}. Cabins are limited, so ask for current availability and a private tour.`,
+    a: "Yes. Spacio offers solo, 3-seater and 6-seater private cabins. Cabin inventory is limited — enquire for current availability and a private tour.",
   },
   {
     q: "Do you offer virtual office services?",
@@ -349,7 +349,7 @@ export const GALLERY_IMAGES = [
   { src: "/images/meeting-room-frosted-glass.jpg", alt: "Meeting room at Spacio Workspace Basavanagudi" },
   { src: "/images/office-corridor-glass-partitions.jpg", alt: "Office corridor at Spacio Workspace Basavanagudi" },
   { src: "/images/workspace-orange-screens.jpg", alt: "Workspace with privacy screens at Spacio Workspace" },
-  { src: "/og-spacio.jpg", alt: "Spacio Workspace coworking space in Basavanagudi, Bengaluru" },
+  { src: "/og-image.jpg", alt: "Spacio Workspace coworking space in Basavanagudi, Bengaluru" },
 ];
 
 /** "₹200 a day", "From ₹8,500 a month", or "Price on enquiry" when no price is set. */

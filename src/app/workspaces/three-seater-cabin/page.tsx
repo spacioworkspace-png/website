@@ -18,6 +18,7 @@ export default function ThreeSeaterCabinPage() {
   return (
     <ServicePageShell
       planId="three-seater-cabin"
+      eyebrow="Private Cabins · 3-Seater"
       title="3-seater office cabin in Basavanagudi, Bangalore"
       tagline="A private cabin for partners and small teams."
       lead="Room for up to three people in an enclosed cabin — suited to co-founders, boutique agencies and partner practices in Basavanagudi. Availability is limited."
@@ -25,6 +26,7 @@ export default function ThreeSeaterCabinPage() {
       heroImageAlt="3-seater cabin at Spacio Workspace"
       trackingLocation="three-seater-cabin-hero"
       whatsappMessage={WA.privateCabin}
+      highlights={["Up to 3 people", "Enclosed cabin", "24/7 member access"]}
       features={[
         { title: "Team-scale privacy", description: "A lockable cabin for three — collaborate without an open bay." },
         { title: "Professional presence", description: "Host clients and partners in a composed private room." },
@@ -43,10 +45,11 @@ export default function ThreeSeaterCabinPage() {
         "Basavanagudi location",
         "Monthly membership",
       ]}
-      storyImage="/images/glass-cabins-daylight.jpg"
+      storyImage="/images/workspace-yellow-green-walls.jpg"
       storyImageAlt="Cabin interiors at Spacio Workspace"
       termsTitle="Limited cabin inventory"
       termsBody="The final price depends on the cabin. Ask us which 3-seater cabins are free now."
+      termsFacts={["Capacity: 3", "Private cabin", "24/7 access", "Basavanagudi"]}
       audiences={[
         { title: "Co-founders", description: "A shared private room to build and meet from." },
         { title: "Agencies", description: "A boutique team base with room for collaboration." },

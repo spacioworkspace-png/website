@@ -1,10 +1,11 @@
 "use client";
+import Script from "next/script";
+import { motion } from "framer-motion";
 import { useState } from "react";
+import { MapPin, Phone, Mail, Send, MessageCircle, Clock, ArrowRight } from "lucide-react";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { PublicTransportSection } from "@/components/PublicTransportSection";
-import { ADDRESS, EMAIL, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 import { trackLead } from "@/lib/tracking";
-import { WA } from "@/lib/whatsapp-messages";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -18,7 +19,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}. Email: ${formData.email}. ${formData.message}${formData.workspace ? ` I'm interested in: ${formData.workspace}` : ''}`;
+    const message = `Hi! I'm ${formData.name}. ${formData.message}${formData.workspace ? ` I'm interested in: ${formData.workspace}` : ''}`;
     trackLead("contact_form", "contact");
     window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, '_blank');
     setSubmitted(true);
@@ -26,19 +27,43 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-white">
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 md:pb-24 lg:pt-10">
-        <h1 className="max-w-[16ch]">Talk to Spacio Workspace</h1>
-        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-neutral-700">
-          Ask about a price, a cabin that is free, or a time to visit. WhatsApp and phone reach us fastest.
-        </p>
-        <div className="mt-10 grid gap-14 md:mt-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl">Send us a message</h2>
-            <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+    <div className="bg-white min-h-screen">
+      {/* Hero Section */}
+      <section className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 gradient-mesh opacity-30" />
+        <motion.div
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-center"
+        >
+          <span className="badge-premium mb-4 inline-block">Get In Touch</span>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mt-4">
+            <span className="text-gradient">Let's Build</span> Something Great
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
+            Ready to join Namma Bengaluru's most vibrant coworking community? 
+            Get in touch and let's make it happen.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* Contact Form & Info */}
+      <section className="mx-auto max-w-7xl px-4 pb-20">
+        <div className="grid gap-12 lg:grid-cols-2">
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="card-premium rounded-2xl border-2 border-neutral-200 p-8 bg-white"
+          >
+            <h2 className="text-2xl font-bold text-neutral-900 mb-6">Send Us a Message</h2>
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-neutral-900 mb-2">
-                  Your name *
+                <label htmlFor="name" className="block text-sm font-semibold text-neutral-900 mb-2">
+                  Your Name *
                 </label>
                 <input
                   type="text"
@@ -49,14 +74,14 @@ export default function ContactPage() {
                   autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary"
-                  placeholder="Your full name"
+                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300"
+                  placeholder="Enter your name"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-neutral-900 mb-2">
-                  Email address *
+                <label htmlFor="email" className="block text-sm font-semibold text-neutral-900 mb-2">
+                  Email Address *
                 </label>
                 <input
                   type="email"
@@ -67,14 +92,14 @@ export default function ContactPage() {
                   autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary"
+                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300"
                   placeholder="your.email@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-neutral-900 mb-2">
-                  Phone number *
+                <label htmlFor="phone" className="block text-sm font-semibold text-neutral-900 mb-2">
+                  Phone Number *
                 </label>
                 <input
                   type="tel"
@@ -85,14 +110,14 @@ export default function ContactPage() {
                   autoComplete="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary"
+                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300"
                   placeholder="+91 98765 43210"
                 />
               </div>
 
               <div>
-                <label htmlFor="workspace" className="block text-sm font-medium text-neutral-900 mb-2">
-                  Interested in
+                <label htmlFor="workspace" className="block text-sm font-semibold text-neutral-900 mb-2">
+                  Interested In
                 </label>
                 <select
                   id="workspace"
@@ -100,7 +125,7 @@ export default function ContactPage() {
                   autoComplete="off"
                   value={formData.workspace}
                   onChange={(e) => setFormData({ ...formData, workspace: e.target.value })}
-                  className="w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary"
+                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 bg-white"
                 >
                   <option value="">Select workspace type</option>
                   <option value="Solo Cabin">Solo Cabin</option>
@@ -114,7 +139,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-neutral-900 mb-2">
+                <label htmlFor="message" className="block text-sm font-semibold text-neutral-900 mb-2">
                   Message *
                 </label>
                 <textarea
@@ -126,77 +151,147 @@ export default function ContactPage() {
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full rounded-[2px] border border-neutral-400 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 focus:border-primary resize-none"
-                  placeholder="For example: a 3-seater cabin from next month"
+                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 resize-none"
+                  placeholder="Tell us about your workspace needs..."
                 />
               </div>
 
-              <button type="submit" className="btn btn-solid w-full">
-                {submitted ? "WhatsApp opened. Press send there to finish." : "Send on WhatsApp"}
+              <button
+                type="submit"
+                className="btn-premium w-full rounded-xl bg-primary px-6 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+              >
+                {submitted ? (
+                  <>
+                    <span>✓ Message Sent!</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-5 h-5" />
+                    Send Message
+                  </>
+                )}
               </button>
             </form>
-          </div>
+          </motion.div>
 
-          <div className="space-y-9 lg:col-span-5 lg:border-l lg:border-neutral-300 lg:pl-12">
-            <div>
-              <h2 className="text-3xl">Call, write or chat</h2>
-              <ul className="mt-4 border-t border-neutral-300">
-                {[
-                  { label: "Phone", value: PHONE_DISPLAY, href: PHONE_HREF },
-                  { label: "WhatsApp", value: PHONE_DISPLAY, href: whatsappUrl(WA.general), external: true },
-                  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
-                ].map((item) => (
-                  <li key={item.label} className="border-b border-neutral-300">
-                    <a
-                      href={item.href}
-                      className="flex flex-wrap justify-between gap-x-4 py-4 hover:text-primary"
-                      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      <span className="text-neutral-600">{item.label}</span>
-                      <span className="font-medium">{item.value}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="display text-2xl">Visit</h3>
-              <address className="mt-3 not-italic leading-relaxed text-neutral-700">
-                {ADDRESS.street}
-                <br />
-                {ADDRESS.locality}, {ADDRESS.city} {ADDRESS.postalCode}
-              </address>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link mt-3 inline-block text-primary"
-              >
-                Open in Google Maps
-              </a>
-            </div>
-            <div>
-              <h3 className="display text-2xl">Office hours</h3>
-              <dl className="mt-3 space-y-1.5 text-neutral-700">
-                {[
-                  ["Monday to Friday", "9:00 AM – 7:00 PM"],
-                  ["Saturday", "10:00 AM – 5:00 PM"],
-                  ["Sunday", "Closed"],
-                ].map(([day, hours]) => (
-                  <div key={day} className="flex justify-between gap-4">
-                    <dt>{day}</dt>
-                    <dd className="font-medium">{hours}</dd>
+          {/* Contact Information */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            {/* Quick Contact Cards */}
+            <div className="card-premium rounded-2xl border-2 border-primary/20 p-6 bg-gradient-to-br from-primary/5 to-white">
+              <h3 className="text-xl font-bold text-neutral-900 mb-4">Get In Touch</h3>
+              <p className="text-neutral-700 mb-6">
+                We're here to help! Reach out through any of these channels and we'll get back to you within 24 hours.
+              </p>
+              
+              <div className="space-y-4">
+                <a
+                  href="tel:+917022780310"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-lg transition-all duration-300 group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                    <Phone className="w-6 h-6 text-primary group-hover:text-white" />
                   </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-neutral-700">Cabin and desk members have access 24/7.</p>
+                  <div>
+                    <div className="font-semibold text-neutral-900">Call Us</div>
+                    <div className="text-neutral-600">+91-7022780310</div>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:hello@spacioworkspace.com"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-lg transition-all duration-300 group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                    <Mail className="w-6 h-6 text-primary group-hover:text-white" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-neutral-900">Email Us</div>
+                    <div className="text-neutral-600">hello@spacioworkspace.com</div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://wa.me/917022780310?text=Hi! I'd like to know more about Spacio Workspace"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Spacio Workspace (opens in a new window)"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-lg transition-all duration-300 group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                    <MessageCircle className="w-6 h-6 text-primary group-hover:text-white" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-neutral-900">WhatsApp</div>
+                    <div className="text-neutral-600">Chat with us instantly</div>
+                  </div>
+                </a>
+              </div>
             </div>
-          </div>
+
+            {/* Location Card */}
+            <div className="card-premium rounded-2xl border-2 border-neutral-200 p-6 bg-white">
+              <h3 className="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-primary" />
+                Visit Us
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <div className="font-semibold text-neutral-900 mb-1">Basavanagudi</div>
+                  <p className="text-neutral-600 text-sm">
+                    No 7, Sree Devi Complex, N.A.T. Road<br />
+                    Bangalore - 560004, Karnataka
+                  </p>
+                  <a
+                    href="https://www.google.com/maps/place/Spacio+Workspace/@12.9449135,77.5658325,17z"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary font-semibold text-sm mt-2 inline-flex items-center gap-1 hover:underline"
+                  >
+                    View on Google Maps <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+
+            {/* Office Hours */}
+            <div className="card-premium rounded-2xl border-2 border-neutral-200 p-6 bg-white">
+              <h3 className="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+                <Clock className="w-5 h-5 text-primary" />
+                Office Hours
+              </h3>
+              <div className="space-y-2 text-neutral-700">
+                <div className="flex justify-between">
+                  <span>Monday - Friday</span>
+                  <span className="font-semibold">9:00 AM - 7:00 PM</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Saturday</span>
+                  <span className="font-semibold">10:00 AM - 5:00 PM</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Sunday</span>
+                  <span className="font-semibold">Closed</span>
+                </div>
+                <div className="mt-4 pt-4 border-t border-neutral-200">
+                  <p className="text-sm text-primary font-semibold">
+                    24/7 Access Available for Members
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       <PublicTransportSection />
       <PlanVideoSection showAllTours />
-    </div>
+      </div>
   );
 }

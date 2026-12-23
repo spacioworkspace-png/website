@@ -25,12 +25,6 @@ const LABELS: Record<string, string> = {
   privacy: "Privacy",
   terms: "Terms",
   refund: "Refund",
-  "thank-you": "Thank you",
-  "private-cabins-bangalore": "Private cabins",
-  "day-pass-bangalore": "Day pass",
-  "meeting-rooms-bangalore": "Meeting rooms",
-  "virtual-office-bangalore": "Virtual office",
-  "pricing-bangalore": "Prices",
 };
 
 export function Breadcrumbs() {
@@ -50,13 +44,13 @@ export function Breadcrumbs() {
   ];
 
   return (
-    <nav aria-label="Breadcrumb" className="bg-white">
+    <nav aria-label="Breadcrumb" className="border-b border-neutral-100 bg-white">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <ol className="mx-auto flex max-w-7xl flex-wrap gap-x-2 gap-y-1 px-4 py-4 sm:px-6 text-sm text-neutral-600">
+      <ol className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 py-3 text-sm text-neutral-600">
         {crumbs.map((crumb, index) => {
           const last = index === crumbs.length - 1;
           return (
-            <li key={crumb.path} className="flex items-center gap-2">
+            <li key={crumb.path} className="flex items-center gap-1">
               {index > 0 ? <span aria-hidden="true">/</span> : null}
               {last ? (
                 <span className="font-medium text-neutral-900" aria-current="page">

@@ -36,9 +36,11 @@ const faqs = [
 export default function JayanagarNearbyPage() {
   return (
     <div className="bg-white min-h-screen">
-      <section className="relative bg-white overflow-hidden">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-20">
+      <section className="relative bg-gradient-to-br from-primary/10 via-orange-50/40 to-white overflow-hidden">
+        <div className="absolute inset-0 gradient-mesh opacity-40 pointer-events-none" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-20">
           <div className="max-w-3xl">
+            <span className="badge-premium mb-4 inline-block">Near Jayanagar · South Bengaluru</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight">
               Coworking space near Jayanagar — based in{" "}
               <span className="text-gradient">Basavanagudi</span>.
@@ -89,7 +91,7 @@ export default function JayanagarNearbyPage() {
                   href={whatsappUrl(WA.general)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-primary/30 px-5 text-sm font-semibold text-primary"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-primary/30 px-5 text-sm font-semibold text-primary"
                 >
                   WhatsApp Us
                 </a>

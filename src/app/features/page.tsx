@@ -8,6 +8,7 @@ export default function FeaturesPage() {
     <div className="bg-white min-h-screen">
       <section className="mx-auto max-w-7xl scroll-mt-16 px-4 py-20 bg-white">
         <div className="mb-12 text-center">
+          <span className="badge-premium mb-4 inline-block">💫 Why Choose Spacio? 💫</span>
           <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             Built for <span className="text-gradient peacock-text">Ambitious Entrepreneurs</span> Like You
           </h1>

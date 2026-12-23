@@ -19,19 +19,26 @@ export const metadata: Metadata = pageMeta({
 
 export default function BookTourPage() {
   return (
-    <div className="bg-white">
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 md:pb-24 lg:pt-10">
-        <h1 className="max-w-[16ch]">Book a free tour in Basavanagudi</h1>
-        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-neutral-700">
-          Pick a day and a time. We will show you the private cabins, dedicated desks and meeting rooms, and leave you
-          to imagine your things on the desk.
-        </p>
+    <div className="bg-white min-h-screen">
+      <section className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 gradient-mesh opacity-30" />
+        <div className="relative z-10 text-center mb-12">
+          <span className="badge-premium mb-4 inline-block">Book Your Free Tour</span>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mt-4">
+            <span className="text-gradient">Book a free tour</span> in Basavanagudi
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
+            See the private cabins, dedicated desks and meeting rooms at our Basavanagudi centre. 
+            Book your free tour and experience premium coworking firsthand.
+          </p>
+        </div>
         <BookTourForm />
+        <PlanVideoSection showAllTours className="!bg-white !border-0 py-8 md:py-12" />
+        <PublicTransportSection />
+        <JsonLd data={howToTourJsonLd()} />
+        <FaqSection items={[SITE_FAQS[8], SITE_FAQS[0], SITE_FAQS[10]]} title="Before you visit" />
       </section>
-      <PublicTransportSection />
-      <PlanVideoSection showAllTours />
-      <JsonLd data={howToTourJsonLd()} />
-      <FaqSection items={[SITE_FAQS[8], SITE_FAQS[0], SITE_FAQS[10]]} title="Before you visit" />
     </div>
   );
 }
+

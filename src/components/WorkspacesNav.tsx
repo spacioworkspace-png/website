@@ -44,7 +44,7 @@ export function WorkspacesNav() {
     >
       <button
         type="button"
-        className="py-2 text-[0.9375rem] font-medium text-neutral-800 hover:text-primary inline-flex items-center gap-1"
+        className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-primary rounded-xl hover:bg-primary/5 transition-colors inline-flex items-center gap-1"
         aria-expanded={open}
         aria-controls={id}
         aria-haspopup="menu"
@@ -67,7 +67,7 @@ export function WorkspacesNav() {
               <Link
                 role="menuitem"
                 href={item.href}
-                className="block px-4 py-2.5 text-[0.9375rem] text-neutral-800 hover:bg-lilac hover:text-primary"
+                className="block px-4 py-2.5 text-sm text-neutral-700 hover:bg-primary/5 hover:text-primary"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

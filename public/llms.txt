@@ -1,6 +1,6 @@
 # Spacio Workspace
 
-> Boutique coworking space in Basavanagudi, Bengaluru. Private cabins, dedicated desks, meeting rooms, day pass and virtual office for professionals, startups and growing teams in South Bengaluru.
+> Premium coworking space in Basavanagudi, Bengaluru. Private cabins, dedicated desks, meeting rooms, day pass and virtual office for professionals, startups and growing teams in South Bengaluru.
 
 Website: https://www.spacioworkspace.com/
 Google Maps: https://www.google.com/maps/place/Spacio+Workspace/@12.9449135,77.5658325,17z
@@ -11,7 +11,7 @@ Google Maps: https://www.google.com/maps/place/Spacio+Workspace/@12.9449135,77.5
 - Type: Coworking space / private office centre
 - Address: No. 7, Sree Devi Complex, N.A.T. Road, Gandhi Bazaar, Basavanagudi, Bengaluru, Karnataka 560004, India
 - Neighbourhood: Basavanagudi, South Bengaluru, near Bull Temple, Lalbagh Botanical Gardens, and Gandhi Bazaar
-- Positioning: Calm, private offices in old Bangalore, on monthly terms instead of a long commercial lease
+- Positioning: A more considered way to work — boutique premium coworking (not a Jayanagar branch)
 - Phone / WhatsApp: +91 70227 80310
 - Email: hello@spacioworkspace.com
 - Instagram: https://www.instagram.com/spacioworkspace
@@ -41,22 +41,6 @@ Spacio operates one centre in Basavanagudi. It is not a Jayanagar location.
 
 Prices page: https://www.spacioworkspace.com/pricing. Confirm GST, deposit and availability on WhatsApp or a free tour.
 
-## Which plan suits whom
-
-- In South Bengaluru for one day: day pass
-- Wants the same seat every day: dedicated desk
-- Takes confidential calls or meets clients: solo cabin
-- Two or three people, such as co-founders or a small practice: 3-seater cabin
-- A team of up to six: 6-seater cabin
-- Needs a room for clients, interviews or a workshop: meeting rooms
-- Needs a Bengaluru business address and mail handling, not a seat: virtual office
-
-## Included
-
-- 24/7 access, 1Gbps internet and power backup for cabin and desk members
-- Locker storage with a dedicated desk
-- Tours are free and take about 15 to 20 minutes
-
 ## How to enquire
 
 1. WhatsApp +91 70227 80310
@@ -66,17 +50,9 @@ Prices page: https://www.spacioworkspace.com/pricing. Confirm GST, deposit and a
 
 ## Key pages
 
-- [Home](https://www.spacioworkspace.com/): What Spacio is, prices at a glance and common questions
-- [Workspace hub](https://www.spacioworkspace.com/workspaces): All cabins, desks, passes, rooms and the virtual office
-- [Location](https://www.spacioworkspace.com/locations/basavanagudi): Address, landmarks and how to get there
-- [Near Jayanagar](https://www.spacioworkspace.com/locations/jayanagar): How to reach the centre from Jayanagar
-- [Reviews](https://www.spacioworkspace.com/reviews): Member videos and Google reviews
-- [Prices](https://www.spacioworkspace.com/pricing): Current price of every plan
-- [About](https://www.spacioworkspace.com/about): Who runs Spacio and why Basavanagudi
-- [Gallery](https://www.spacioworkspace.com/gallery): Photos and video tours
-- [Private cabins](https://www.spacioworkspace.com/workspaces/solo-cabin): Solo cabin, with 3-seater and 6-seater compared
-- [Dedicated desks](https://www.spacioworkspace.com/workspaces/dedicated-desks): Assigned desk with locker and 24/7 access
-- [Day pass](https://www.spacioworkspace.com/workspaces/day-pass): Coworking for one day, 9 AM to 7 PM
-- [Meeting rooms](https://www.spacioworkspace.com/workspaces/meeting-rooms): Rooms for about 4 to 12 people
-- [Virtual office](https://www.spacioworkspace.com/workspaces/virtual-office): Business address and mail handling
-- [Book a tour](https://www.spacioworkspace.com/book-tour): Free, about 15 to 20 minutes
+- Home: https://www.spacioworkspace.com/
+- Workspace hub: https://www.spacioworkspace.com/workspaces
+- Location: https://www.spacioworkspace.com/locations/basavanagudi
+- Near Jayanagar: https://www.spacioworkspace.com/locations/jayanagar
+- Reviews: https://www.spacioworkspace.com/reviews
+- Gallery: https://www.spacioworkspace.com/gallery

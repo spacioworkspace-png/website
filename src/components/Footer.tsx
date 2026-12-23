@@ -1,140 +1,233 @@
 import Link from "next/link";
-import { EMAIL, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
+import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
-const explore = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Prices", href: "/pricing" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Video tours", href: "/gallery#video-tours" },
-  { label: "Reviews", href: "/reviews" },
-  { label: "Book a tour", href: "/book-tour" },
-  { label: "Contact", href: "/contact" },
-];
-
 const workspace = [
-  { label: "All workspaces", href: "/workspaces" },
   { label: "Private cabins", href: "/workspaces/solo-cabin" },
-  { label: "3-seater cabin", href: "/workspaces/three-seater-cabin" },
-  { label: "6-seater cabin", href: "/workspaces/six-seater-cabin" },
+  { label: "3-Seater Cabin", href: "/workspaces/three-seater-cabin" },
+  { label: "6-Seater Cabin", href: "/workspaces/six-seater-cabin" },
   { label: "Dedicated desks", href: "/workspaces/dedicated-desks" },
-  { label: "Day pass", href: "/workspaces/day-pass" },
   { label: "Meeting rooms", href: "/workspaces/meeting-rooms" },
   { label: "Virtual office", href: "/workspaces/virtual-office" },
+  { label: "Day pass", href: "/workspaces/day-pass" },
 ];
-
-function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <div>
-      <p className="font-semibold text-white">{title}</p>
-      <ul className="mt-3">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className="inline-block py-1.5 hover:text-white">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export function Footer() {
   return (
-    <footer className="on-dark border-t border-white/15 bg-aubergine pb-24 text-[0.9375rem] text-white/75 lg:pb-0">
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
-          <div className="col-span-2 lg:col-span-5">
-            <p className="display text-3xl text-white">Spacio Workspace</p>
-            <p className="mt-4 max-w-[44ch] leading-relaxed">
-              A boutique coworking space in Basavanagudi, Bangalore. Private cabins, dedicated desks, meeting rooms, day
-              passes and a virtual office for professionals, startups and growing teams in South Bengaluru.
+    <footer className="border-t bg-gradient-to-b from-neutral-50 to-white pb-20 lg:pb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12 md:py-16 text-sm">
+        <div className="grid gap-8 sm:gap-10 md:gap-12 md:grid-cols-4 mb-8 sm:mb-10 md:mb-12">
+          {/* Brand Section */}
+          <div className="md:col-span-1">
+            <div className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4">Spacio Workspace</div>
+            <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed mb-4 sm:mb-6">
+              Premium coworking space in Basavanagudi, Bangalore. Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
             </p>
-          </div>
-
-          <div className="lg:col-span-2">
-            <LinkColumn title="Workspaces" links={workspace} />
-          </div>
-          <div className="lg:col-span-2">
-            <LinkColumn title="Explore" links={explore} />
-          </div>
-
-          {/* Visible name, address and phone for local search */}
-          <div className="col-span-2 lg:col-span-3" itemScope itemType="https://schema.org/LocalBusiness">
-            <meta itemProp="name" content="Spacio Workspace" />
-            <p className="font-semibold text-white">Visit</p>
-            <div
-              className="mt-4 leading-relaxed"
-              itemProp="address"
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-            >
-              <span itemProp="streetAddress">No. 7, Sree Devi Complex, N.A.T. Road</span>
-              <br />
-              <Link href="/locations/basavanagudi" className="hover:text-white">
-                <span itemProp="addressLocality">Basavanagudi</span>
-              </Link>
-              , <span itemProp="addressRegion">Bangalore</span> <span itemProp="postalCode">560004</span>
+            <div className="flex flex-col sm:flex-row gap-3 mt-4 sm:mt-6">
+              <a 
+                href={whatsappUrl(WA.general)}
+                className="rounded-xl bg-primary px-4 sm:px-5 py-2.5 sm:py-3 text-white font-bold text-xs sm:text-sm hover:bg-primary/90 active:scale-95 transition-all duration-300 inline-flex items-center justify-center gap-2 touch-manipulation min-h-[44px]"
+                aria-label="WhatsApp"
+              >
+                WhatsApp
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+              </a>
+              <a
+                href={PHONE_HREF}
+                className="rounded-xl border-2 border-primary px-4 sm:px-5 py-2.5 sm:py-3 text-primary font-bold text-xs sm:text-sm hover:bg-primary hover:text-white active:scale-95 transition-all duration-300 inline-flex items-center justify-center gap-2 touch-manipulation min-h-[44px]"
+                aria-label="Call Spacio Workspace"
+              >
+                Call Us
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+              </a>
             </div>
-            <ul className="mt-4">
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <div className="font-bold text-neutral-900 text-base mb-4">Quick Links</div>
+            <ul className="space-y-3">
               <li>
+                <Link href="/" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/workspaces" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Workspaces
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/basavanagudi" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Basavanagudi centre
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/jayanagar" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Coworking near Jayanagar
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Prices
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Gallery
+                </Link>
+              </li>
+              <li>
+                <Link href="/reviews" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Reviews
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery#video-tours" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Video tours
+                </Link>
+              </li>
+              <li>
+                <Link href="/book-tour" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Book a tour
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Services / Sitelinks */}
+          <div>
+            <div className="font-bold text-neutral-900 text-base mb-4">Workspace</div>
+            <ul className="space-y-3 text-neutral-700">
+              {workspace.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-primary transition-colors duration-300"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="hover:text-primary transition-colors duration-300">
+                <Link href="/workspaces">See All Plans</Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Info — visible NAP for local SEO */}
+          <div itemScope itemType="https://schema.org/LocalBusiness">
+            <meta itemProp="name" content="Spacio Workspace" />
+            <div className="font-bold text-neutral-900 text-base mb-4">Contact Us</div>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden />
+                <div className="text-neutral-700" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                  <Link href="/locations/basavanagudi" className="font-semibold mb-1 hover:text-primary block">
+                    <span itemProp="addressLocality">Basavanagudi</span>
+                  </Link>
+                  <div itemProp="streetAddress">No 7, Sree Devi Complex, N.A.T. Road</div>
+                  <div>
+                    <span itemProp="addressRegion">Bangalore</span> -{" "}
+                    <span itemProp="postalCode">560004</span>, Karnataka, India
+                  </div>
+                </div>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-primary flex-shrink-0" aria-hidden />
                 <a
                   href={PHONE_HREF}
                   itemProp="telephone"
-                  className="inline-block py-1.5 text-lg font-medium text-white hover:text-marigold"
+                  className="text-neutral-700 hover:text-primary transition-colors duration-300 font-semibold"
                 >
                   {PHONE_DISPLAY}
                 </a>
               </li>
-              <li>
-                <a href={whatsappUrl(WA.general)} className="inline-block py-1.5 hover:text-white">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${EMAIL}`} itemProp="email" className="inline-block py-1.5 hover:text-white">
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-primary flex-shrink-0" aria-hidden />
+                <a
+                  href={`mailto:${EMAIL}`}
+                  itemProp="email"
+                  className="text-neutral-700 hover:text-primary transition-colors duration-300"
+                >
                   {EMAIL}
                 </a>
               </li>
               <li>
                 <a
-                  href={INSTAGRAM_URL}
+                  href="https://www.instagram.com/spacioworkspace"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="text-neutral-700 hover:text-primary transition-colors duration-300"
                   aria-label="Spacio Workspace on Instagram (opens in a new window)"
                 >
                   Instagram
                 </a>
               </li>
-              <li>
-                <Link href="/locations/jayanagar" className="inline-block py-1.5 hover:text-white">
-                  Coming from Jayanagar
-                </Link>
+              <li className="mt-4 sm:mt-6">
+                <a 
+                  className="inline-block rounded-xl border-2 border-primary px-4 sm:px-5 py-2.5 sm:py-3 font-bold text-xs sm:text-sm hover:bg-primary hover:text-white active:scale-95 transition-all duration-300 touch-manipulation min-h-[44px] flex items-center justify-center" 
+                  href="https://wa.me/917022780310?text=Hi! I'd like to know more about Spacio Workspace"
+                >
+                  Get in Touch
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 py-7 text-sm md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Spacio Workspace. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6">
-            {[
-              { label: "Privacy policy", href: "/privacy" },
-              { label: "Terms of service", href: "/terms" },
-              { label: "Refund policy", href: "/refund" },
-            ].map((link) => (
-              <Link key={link.href} href={link.href} className="py-1.5 hover:text-white">
-                {link.label}
-              </Link>
-            ))}
-            <a
-              href="https://www.google.com/maps/place/Spacio+Workspace"
-              target="_blank"
+        {/* SEO-Rich Content Section */}
+        <div className="border-t border-neutral-200 pt-8 mb-8">
+          <div className="prose prose-sm max-w-none text-neutral-600 leading-relaxed">
+            <h3 className="text-lg font-bold text-neutral-900 mb-4">
+              Premium Coworking Space in Basavanagudi, Bangalore
+            </h3>
+            <p className="mb-3">
+              <strong>Spacio Workspace</strong> is a premium coworking space in Basavanagudi, Bangalore.
+              Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
+            </p>
+            <p className="mb-3">
+              Visit us at No 7, Sree Devi Complex, N.A.T. Road, Basavanagudi — 560004.
+              Plans include solo, 3-seater and 6-seater cabins, dedicated desks, meeting rooms, day passes and virtual office.
+            </p>
+            <p>
+              Book a free tour, call +91 70227 80310, or WhatsApp to see the space.
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col-reverse items-center justify-between gap-6 border-t border-neutral-200 pt-8 md:flex-row">
+          <p className="text-neutral-600 text-center md:text-left">
+            © {new Date().getFullYear()} Spacio Workspace. All rights reserved. | 
+            Premium Coworking Space in Basavanagudi, Bangalore
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-6 text-neutral-600">
+            <Link href="/privacy" className="hover:text-primary transition-colors duration-300">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-primary transition-colors duration-300">
+              Terms of Service
+            </Link>
+            <Link href="/refund" className="hover:text-primary transition-colors duration-300">
+              Refund Policy
+            </Link>
+            <a 
+              href="https://www.google.com/maps/place/Spacio+Workspace" 
+              target="_blank" 
               rel="noopener noreferrer"
-              className="py-1.5 hover:text-white"
+              className="hover:text-primary transition-colors duration-300"
             >
               Google Maps
             </a>

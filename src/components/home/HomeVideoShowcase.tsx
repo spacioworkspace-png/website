@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WorkspaceVideoTour } from "@/components/WorkspaceVideoTour";
 import { CustomerTestimonialVideo } from "@/components/CustomerTestimonialVideo";
 import { TestimonialVideoJsonLd } from "@/components/TestimonialVideoJsonLd";
@@ -6,44 +7,54 @@ import { CUSTOMER_TESTIMONIALS } from "@/lib/testimonials";
 
 export function HomeVideoShowcase() {
   return (
-    <section id="video-experience" aria-labelledby="video-experience-heading" className="etched scroll-mt-24">
+    <section
+      id="video-experience"
+      aria-labelledby="video-experience-heading"
+      className="cv-auto scroll-mt-24 border-y border-neutral-100 bg-neutral-50 py-14 md:py-20"
+    >
       <TestimonialVideoJsonLd testimonials={CUSTOMER_TESTIMONIALS} pagePath="/" />
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-28">
-        <h2 id="video-experience-heading" className="sr-only">
-          What members say about Spacio Workspace
-        </h2>
-        {/* Word for word from the member's video; the full transcript is under the video. */}
-        <figure>
-          <blockquote className="display max-w-[24ch] text-[clamp(2rem,1.2rem+3.2vw,3.75rem)] leading-[1.12]">
-            “Very cool and calm atmosphere, I think most of them like working here.”
-          </blockquote>
-          <figcaption className="mt-6 text-white/75">
-            A member whose team has worked at Spacio for about a year and a half
-          </figcaption>
-        </figure>
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-2xl text-center mb-10 md:mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
+            Workspace tour
+          </p>
+          <h2 id="video-experience-heading" className="text-3xl md:text-4xl font-bold text-neutral-900">
+            Watch the workspace tour
+          </h2>
+          <p className="mt-3 text-neutral-600 leading-relaxed">
+            A centre walkthrough and member stories — see the space before you visit.
+          </p>
+        </div>
 
-        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] lg:gap-10">
-          <div className="md:col-span-2 lg:col-span-1">
-            <WorkspaceVideoTour
-              id="home-overview-tour"
-              src={OVERVIEW_VIDEO_TOUR.src}
-              poster={OVERVIEW_VIDEO_TOUR.poster}
-              title={OVERVIEW_VIDEO_TOUR.title}
-              description={OVERVIEW_VIDEO_TOUR.description}
-              tone="dark"
-            />
-          </div>
-          {[...CUSTOMER_TESTIMONIALS].reverse().map((testimonial) => (
-            <CustomerTestimonialVideo
+        <div className="mb-12 max-w-4xl mx-auto">
+          <WorkspaceVideoTour
+            id="home-overview-tour"
+            src={OVERVIEW_VIDEO_TOUR.src}
+            poster={OVERVIEW_VIDEO_TOUR.poster}
+            title={OVERVIEW_VIDEO_TOUR.title}
+            description={OVERVIEW_VIDEO_TOUR.description}
+          />
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-2">
+          {CUSTOMER_TESTIMONIALS.map((testimonial) => (
+            <div
               key={testimonial.id}
-              testimonial={testimonial}
-              preload="none"
-              showStoryHeading={false}
-              tone="dark"
-            />
+              className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6"
+            >
+              <CustomerTestimonialVideo testimonial={testimonial} preload="none" />
+            </div>
           ))}
         </div>
+
+        <p className="mt-8 text-center text-sm text-neutral-600">
+          Prefer to see it in person?{" "}
+          <Link href="/book-tour" className="font-semibold text-primary hover:underline">
+            Book a private tour
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
