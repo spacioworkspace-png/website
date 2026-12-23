@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -16,12 +16,20 @@ import { EMAIL, PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/site";
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const fbDomainVerification = process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION;
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../fonts/geist-latin-wght-normal.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
-  preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
+});
+
+const marcellus = localFont({
+  src: "../fonts/marcellus-latin-400-normal.woff2",
+  variable: "--font-marcellus",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-spacio.jpg",
         width: 1200,
         height: 630,
         alt: "Spacio Workspace in Basavanagudi, Bengaluru",
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
     title: "Coworking Space in Basavanagudi, Bangalore | Spacio",
     description:
       "Thoughtfully designed workspaces in Basavanagudi for founders, professionals and teams in South Bengaluru.",
-    images: ["/og-image.jpg"],
+    images: ["/og-spacio.jpg"],
   },
   robots: {
     index: true,
@@ -97,7 +105,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#ff6b35",
+  themeColor: "#2a1533",
 };
 
 export default function RootLayout({
@@ -112,7 +120,7 @@ export default function RootLayout({
         <JsonLd data={organizationGraph()} />
         <MetaPixel />
       </head>
-      <body className={`${geistSans.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${marcellus.variable} font-sans antialiased`} suppressHydrationWarning>
         <MarketingNoScript />
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -121,7 +129,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <DeferredWidgets />
         </Suspense>
-        <main id="main-content" tabIndex={-1} className="pb-20 lg:pb-0">
+        <main id="main-content" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />

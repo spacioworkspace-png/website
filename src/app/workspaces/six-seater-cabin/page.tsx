@@ -18,7 +18,6 @@ export default function SixSeaterCabinPage() {
   return (
     <ServicePageShell
       planId="six-seater-cabin"
-      eyebrow="Private Cabins · 6-Seater"
       title="6-seater office cabin in Basavanagudi, Bangalore"
       tagline="A private cabin for growing teams."
       lead="Space for up to six in an enclosed Basavanagudi cabin — for teams that need privacy, presence and flexibility without a traditional office lease. Inventory is limited."
@@ -26,7 +25,6 @@ export default function SixSeaterCabinPage() {
       heroImageAlt="6-seater team cabin at Spacio Workspace"
       trackingLocation="six-seater-cabin-hero"
       whatsappMessage={WA.privateCabin}
-      highlights={["Up to 6 people", "Enclosed team cabin", "24/7 member access"]}
       features={[
         { title: "Team enclosure", description: "A private room scaled for small teams and project pods." },
         { title: "Collaboration ready", description: "Room to plan, build and review together behind a door." },
@@ -49,7 +47,6 @@ export default function SixSeaterCabinPage() {
       storyImageAlt="Glass cabin corridor at Spacio Workspace"
       termsTitle="Enquire for team cabin options"
       termsBody="The final price depends on the cabin. Ask us which 6-seater cabins are free now."
-      termsFacts={["Capacity: 6", "Private cabin", "24/7 access", "Basavanagudi"]}
       audiences={[
         { title: "Growing startups", description: "A private floor-plate for a core team of up to six." },
         { title: "Agencies & studios", description: "Keep creative and client work behind a door." },

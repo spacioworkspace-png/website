@@ -7,11 +7,6 @@ const Breadcrumbs = dynamic(
   { ssr: false }
 );
 
-const FloatingContact = dynamic(
-  () => import("@/components/FloatingContact").then((m) => ({ default: m.FloatingContact })),
-  { ssr: false }
-);
-
 const MobileStickyBar = dynamic(
   () => import("@/components/MobileStickyBar").then((m) => ({ default: m.MobileStickyBar })),
   { ssr: false }
@@ -26,7 +21,6 @@ export function DeferredWidgets() {
   return (
     <>
       <Breadcrumbs />
-      <FloatingContact />
       <MobileStickyBar />
       <Analytics />
     </>

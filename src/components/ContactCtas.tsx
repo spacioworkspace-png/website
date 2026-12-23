@@ -8,14 +8,12 @@ import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 type CtaVariant = "primary" | "outline" | "header" | "inherit";
 
 const variantClass: Record<CtaVariant, string> = {
-  primary:
-    "rounded-xl bg-primary px-6 py-3 text-white font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]",
-  outline:
-    "rounded-xl border border-primary px-6 py-3 text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]",
+  primary: "btn btn-solid",
+  outline: "btn btn-line",
   header:
-    "rounded-xl border border-primary/30 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5 transition-colors inline-flex items-center justify-center gap-2 min-h-[44px]",
-  /** Visual styles come from className — keeps existing page chrome unchanged. */
-  inherit: "inline-flex items-center justify-center gap-2 min-h-[44px]",
+    "inline-flex min-h-[44px] items-center justify-center gap-2 text-sm font-medium text-neutral-800 hover:text-primary",
+  /** Visual styles come from className */
+  inherit: "inline-flex min-h-[44px] items-center justify-center gap-2",
 };
 
 type WhatsAppLinkProps = {
@@ -42,7 +40,7 @@ export function WhatsAppLink({
       rel="noopener noreferrer"
       aria-label={`${typeof children === "string" ? children : "WhatsApp"} (opens in a new window)`}
     >
-      <MessageCircle className="w-5 h-5 shrink-0" aria-hidden />
+      <MessageCircle className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
       {children}
     </a>
   );
@@ -57,7 +55,7 @@ type CallLinkProps = {
 
 export function CallLink({
   location,
-  children = "Call Us",
+  children = "Call us",
   className = "",
   variant = "outline",
 }: CallLinkProps) {
@@ -67,7 +65,7 @@ export function CallLink({
       onClick={() => trackPhoneClick(location)}
       className={`${variantClass[variant]} ${className}`}
     >
-      <Phone className="w-5 h-5 shrink-0" aria-hidden />
+      <Phone className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
       {children}
     </a>
   );
@@ -88,7 +86,7 @@ export function ContactCtaPair({
   whatsappMessage,
   location,
   whatsappLabel = "WhatsApp",
-  callLabel = "Call Us",
+  callLabel = "Call us",
   className = "",
   whatsappVariant = "primary",
   callVariant = "outline",
@@ -120,16 +118,16 @@ export function HeroContactRow({
   whatsappMessage,
   location,
   bookTourHref = "/book-tour",
-  bookTourLabel = "Book Free Tour",
-  whatsappLabel = "WhatsApp to Book",
-  callLabel = "Call Us",
+  bookTourLabel = "Book a private tour",
+  whatsappLabel = "Ask on WhatsApp",
+  callLabel = "Call us",
   className = "",
 }: HeroContactRowProps) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <Link
         href={bookTourHref}
-        className="rounded-xl bg-primary px-6 py-3 text-white font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]"
+        className="btn btn-solid"
       >
         {bookTourLabel}
       </Link>

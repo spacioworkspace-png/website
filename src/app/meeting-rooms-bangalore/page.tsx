@@ -11,18 +11,12 @@ export default function MeetingRoomsBangalore() {
     <div className="bg-white min-h-screen">
         {/* Hero Section */}
         <section className="relative min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-primary/10 via-white to-primary/5 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7z' fill='%23ff6b35' fill-opacity='0.4'/%3E%3C/svg%3E")`,
-            }} />
-          </div>
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-20 text-center">
             <motion.div
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <span className="badge-premium mb-4 inline-block">Meeting Rooms</span>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
                 <span className="text-gradient">Meeting Rooms</span> for Rent
                 <br />
@@ -62,7 +56,7 @@ export default function MeetingRoomsBangalore() {
             ].map((feature, i) => (
               <motion.div
                 key={feature.title}
-                className="card-premium rounded-2xl border-2 border-neutral-200 p-6 bg-white"
+                className="card-premium rounded-2xl border border-neutral-200 p-6 bg-white"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

@@ -33,19 +33,17 @@ export function MemberTestimonialsSection({
     <section
       id="member-testimonials"
       aria-labelledby={headingId}
-      className={`scroll-mt-24 border-y border-neutral-100 bg-white py-12 md:py-16 ${className}`}
+      className={`scroll-mt-24 border-t border-neutral-200 ${className}`}
     >
       <TestimonialVideoJsonLd testimonials={testimonials} pagePath={pagePath} />
 
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-3xl text-center mb-10 md:mb-12">
-          <span className="badge-premium mb-3 inline-block text-xs sm:text-sm">Member stories</span>
-          <h2 id={headingId} className="text-2xl sm:text-3xl font-bold text-neutral-900">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mb-10">
+          <h2 id={headingId}>
             What our members say
           </h2>
           <p className="mt-3 text-neutral-700 leading-relaxed">
-            Real experiences from people who work at Spacio Workspace, our coworking space in Basavanagudi,
-            South Bangalore.
+            Two members on working at Spacio Workspace, Basavanagudi, in their own words.
           </p>
         </div>
 
@@ -53,7 +51,7 @@ export function MemberTestimonialsSection({
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.id}
-              className="card-premium rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6"
+              
             >
               <CustomerTestimonialVideo testimonial={testimonial} preload="none" />
             </div>

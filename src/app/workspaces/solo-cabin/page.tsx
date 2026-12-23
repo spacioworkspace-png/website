@@ -19,38 +19,35 @@ export default function SoloCabinPage() {
   return (
     <ServicePageShell
       planId="solo-cabin"
-      eyebrow="Private Cabins · 1, 3 and 6 seats"
       title="Private cabin office space in Basavanagudi, Bangalore"
       tagline="Your own space to focus, build and grow."
-      lead="Lockable cabins for one, three or six people near Gandhi Bazaar, on a monthly membership instead of a long commercial lease. This page covers the solo cabin and compares all three sizes."
+      lead="Lockable cabins for one, three or six people near Gandhi Bazaar, on a monthly membership instead of a long commercial lease."
       heroImage="/images/solo-cabin-workspace.jpg"
       heroImageAlt="Solo private cabin interior at Spacio Workspace"
       trackingLocation="solo-cabin-hero"
       whatsappMessage={WA.privateCabin}
-      highlights={["Enclosed cabin", "24/7 member access", "Limited availability"]}
       features={[
         { title: "Private enclosure", description: "A lockable cabin for confidential calls and uninterrupted focus." },
-        { title: "Ergonomic setup", description: "Thoughtful furniture for long working days." },
+        { title: "Ergonomic setup", description: "A full-size desk and a high-back chair for long working days." },
         { title: "1Gbps internet", description: "Reliable connectivity for video, code and file transfers." },
         { title: "24/7 member access", description: "Secure entry for cabin members around the clock." },
         { title: "Personal storage", description: "Space to keep essentials inside your cabin." },
-        { title: "Client-ready", description: "A composed room when someone visits you at Spacio." },
+        { title: "Client-ready", description: "A proper room to receive a visitor in." },
       ]}
       storyTitle="Privacy when your work demands it."
       storyBody={[
-        "Solo cabins are designed for people who need a door — not just a desk. Work, take calls and host brief visitor conversations in a quiet enclosed room.",
+        "Some work needs a door. Take the difficult call, think aloud, or sit down with a client, and you have a room of your own to do it in.",
         "Also explore 3-seater and 6-seater cabins if you work with partners or a small team.",
       ]}
       storyBullets={[
         "Enclosed 1-person cabin at Basavanagudi",
         "High-speed internet and member access",
-        "Tour recommended before you decide",
+        "Visit first: a tour is free and takes about 15 to 20 minutes",
       ]}
-      storyImage="/images/hero-solo-cabin.jpg"
-      storyImageAlt="Premium solo cabin workspace at Spacio"
+      storyImage="/images/glass-cabins-daylight.jpg"
+      storyImageAlt="Frosted-glass private cabins at Spacio Workspace"
       termsTitle="Check cabin availability"
       termsBody="The final price depends on the cabin. Cabins are limited, so ask us what is free now and when you could move in."
-      termsFacts={["Solo cabin", "24/7 access", "1Gbps internet", "Basavanagudi"]}
       audiences={[
         { title: "Founders", description: "Build with focus while staying close to South Bengaluru networks." },
         { title: "Consultants & CAs", description: "Confidential conversations without a café backdrop." },

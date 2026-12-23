@@ -51,7 +51,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
       {open ? (
         <nav
           id={panelId}
-          className="fixed inset-0 top-14 z-50 bg-white overflow-y-auto"
+          className="fixed inset-0 top-16 z-50 bg-white overflow-y-auto"
           aria-label="Mobile"
           role="dialog"
           aria-modal="true"
@@ -61,7 +61,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               <li key={`${item.href}-${item.label}`}>
                 <Link
                   href={item.href}
-                  className="block px-4 py-3.5 text-base font-medium text-neutral-800 hover:text-primary hover:bg-primary/5 rounded-xl min-h-[48px]"
+                  className="display block border-b border-neutral-200 px-1 py-3 text-2xl hover:text-primary"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -71,14 +71,14 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             <li className="mt-4 space-y-2 px-1">
               <Link
                 href="/book-tour"
-                className="block text-center rounded-xl bg-primary px-5 py-3.5 text-white font-semibold min-h-[48px] shadow-md shadow-primary/20"
+                className="btn btn-solid w-full"
                 onClick={() => setOpen(false)}
               >
-                Schedule a Tour
+                Book a private tour
               </Link>
               <a
                 href={whatsappUrl(WA.general)}
-                className="block text-center rounded-xl border-2 border-primary/30 px-5 py-3.5 text-primary font-semibold min-h-[48px]"
+                className="btn btn-line w-full"
                 onClick={() => setOpen(false)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -87,10 +87,10 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               </a>
               <a
                 href={PHONE_HREF}
-                className="block text-center rounded-xl border border-neutral-300 px-5 py-3.5 text-neutral-900 font-semibold min-h-[48px]"
+                className="btn btn-line w-full"
                 onClick={() => setOpen(false)}
               >
-                Call Us
+                Call us
               </a>
             </li>
           </ul>

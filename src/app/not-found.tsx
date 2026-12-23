@@ -28,7 +28,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/workspaces"
-            className="group rounded-xl border-2 border-primary px-6 py-4 text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2"
+            className="group rounded-xl border border-primary px-6 py-4 text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2"
           >
             <Search className="w-5 h-5" />
             Browse Workspaces

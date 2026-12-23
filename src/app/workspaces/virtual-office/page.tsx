@@ -18,7 +18,6 @@ export default function VirtualOfficePage() {
   return (
     <ServicePageShell
       planId="virtual-office"
-      eyebrow="Virtual Office · Basavanagudi"
       title="Virtual office in Basavanagudi, Bangalore"
       tagline="A professional business presence, wherever you work."
       lead="Use Spacio’s Basavanagudi address for business correspondence and documentation support, with mail handling. We help you understand paperwork requirements — GST registration approval is decided by the authorities, not by Spacio."
@@ -26,7 +25,6 @@ export default function VirtualOfficePage() {
       heroImageAlt="Sree Devi Complex exterior — Spacio Workspace Basavanagudi"
       trackingLocation="virtual-office-hero"
       whatsappMessage={WA.virtualOffice}
-      highlights={["Basavanagudi address", "Mail handling", "Documentation guidance"]}
       features={[
         { title: "Business address", description: "A recognised Basavanagudi centre address for correspondence and filings." },
         { title: "Mail handling", description: "Incoming mail managed with clear processes explained at enrolment." },
@@ -49,12 +47,6 @@ export default function VirtualOfficePage() {
       storyImageAlt="Spacio Workspace signage in Basavanagudi"
       termsTitle="Annual plan"
       termsBody="Ask us on WhatsApp for the current document list, inclusions and renewal terms before you apply."
-      termsFacts={[
-        "Address: Gandhi Bazaar, Basavanagudi",
-        "Mail handling included",
-        "GST approval not guaranteed",
-        "Documents confirmed before you apply",
-      ]}
       audiences={[
         { title: "Founders & startups", description: "Need a credible Bengaluru address without leasing an office yet." },
         { title: "Consultants & freelancers", description: "Want a professional footprint for invoices and registrations." },
