@@ -66,11 +66,17 @@ Prices page: https://www.spacioworkspace.com/pricing. Confirm GST, deposit and a
 
 ## Key pages
 
-- Home: https://www.spacioworkspace.com/
-- Workspace hub: https://www.spacioworkspace.com/workspaces
-- Location: https://www.spacioworkspace.com/locations/basavanagudi
-- Near Jayanagar: https://www.spacioworkspace.com/locations/jayanagar
-- Reviews: https://www.spacioworkspace.com/reviews
-- Prices: https://www.spacioworkspace.com/pricing
-- About: https://www.spacioworkspace.com/about
-- Gallery: https://www.spacioworkspace.com/gallery
+- [Home](https://www.spacioworkspace.com/): What Spacio is, prices at a glance and common questions
+- [Workspace hub](https://www.spacioworkspace.com/workspaces): All cabins, desks, passes, rooms and the virtual office
+- [Location](https://www.spacioworkspace.com/locations/basavanagudi): Address, landmarks and how to get there
+- [Near Jayanagar](https://www.spacioworkspace.com/locations/jayanagar): How to reach the centre from Jayanagar
+- [Reviews](https://www.spacioworkspace.com/reviews): Member videos and Google reviews
+- [Prices](https://www.spacioworkspace.com/pricing): Current price of every plan
+- [About](https://www.spacioworkspace.com/about): Who runs Spacio and why Basavanagudi
+- [Gallery](https://www.spacioworkspace.com/gallery): Photos and video tours
+- [Private cabins](https://www.spacioworkspace.com/workspaces/solo-cabin): Solo cabin, with 3-seater and 6-seater compared
+- [Dedicated desks](https://www.spacioworkspace.com/workspaces/dedicated-desks): Assigned desk with locker and 24/7 access
+- [Day pass](https://www.spacioworkspace.com/workspaces/day-pass): Coworking for one day, 9 AM to 7 PM
+- [Meeting rooms](https://www.spacioworkspace.com/workspaces/meeting-rooms): Rooms for about 4 to 12 people
+- [Virtual office](https://www.spacioworkspace.com/workspaces/virtual-office): Business address and mail handling
+- [Book a tour](https://www.spacioworkspace.com/book-tour): Free, about 15 to 20 minutes
