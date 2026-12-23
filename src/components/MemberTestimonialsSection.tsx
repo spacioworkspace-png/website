@@ -27,7 +27,7 @@ export function MemberTestimonialsSection({
 
   if (testimonials.length === 0) return null;
 
-  const headingId = planId ? `member-testimonials-${planId}` : "member-testimonials";
+  const headingId = planId ? `member-testimonials-${planId}` : "member-testimonials-heading";
 
   return (
     <section
