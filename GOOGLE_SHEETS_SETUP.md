@@ -1,75 +1,84 @@
-# Google Sheets Integration Setup
+# Save every website enquiry to a Google Sheet
 
-To save lead capture form data to Google Sheets, follow these steps:
+The contact form and the tour form send each enquiry to `/api/leads`. That route passes it to a small Google
+script, which adds a row to your sheet and emails you. Until this is set up, the forms still open WhatsApp, and
+the page tells the visitor to press send there.
 
-## Step 1: Create a Google Apps Script
+## 1. Create the sheet and script
 
-1. Go to [Google Apps Script](https://script.google.com/)
-2. Click "New Project"
-3. Replace the default code with the following:
+1. Sign in to the Google account that should receive enquiries, and create a new Google Sheet.
+2. In the sheet, open **Extensions > Apps Script**.
+3. Delete what is there, paste the code below and save.
 
 ```javascript
+// Leave empty to email the Google account that owns this script.
+const NOTIFY_EMAIL = '';
+
+const COLUMNS = ['Received', 'Form', 'Name', 'Phone', 'Email', 'Interested in',
+  'Tour date', 'Tour time', 'Message', 'Page', 'Status'];
+const KEYS = ['form', 'name', 'phone', 'email', 'interest',
+  'preferredDate', 'preferredTime', 'message', 'page'];
+
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
-    const sheet = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID').getActiveSheet();
-    
-    const data = JSON.parse(e.postData.contents);
-    const timestamp = new Date();
-    
-    sheet.appendRow([
-      timestamp,
-      data.name || '',
-      data.email || '',
-      data.phone || '',
-      data.source || '',
-      data.timestamp || ''
-    ]);
-    
-    return ContentService.createTextOutput(JSON.stringify({
-      success: true,
-      message: 'Data saved successfully'
-    })).setMimeType(ContentService.MimeType.JSON);
-    
+    lock.waitLock(10000);
+    const p = e.parameter;
+    if (!p.name || !p.phone) throw new Error('Name and phone are required');
+
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) sheet.appendRow(COLUMNS);
+
+    // The leading apostrophe stores +91 numbers, and anything typed by a visitor, as plain text.
+    const values = KEYS.map(function (key) { return p[key] ? "'" + p[key] : ''; });
+    sheet.appendRow([new Date()].concat(values, ['New']));
+    SpreadsheetApp.flush();
   } catch (error) {
-    return ContentService.createTextOutput(JSON.stringify({
-      success: false,
-      error: error.toString()
-    })).setMimeType(ContentService.MimeType.JSON);
+    console.error(error);
+    return answer(false);
+  } finally {
+    lock.releaseLock();
   }
+
+  // The row is already safe, so a failed email must not report a failed enquiry.
+  try {
+    const p = e.parameter;
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
+      subject: 'New ' + p.form + ' enquiry: ' + p.name,
+      body: KEYS.filter(function (key) { return p[key]; })
+        .map(function (key) { return COLUMNS[KEYS.indexOf(key) + 1] + ': ' + p[key]; })
+        .join('\n'),
+    });
+  } catch (error) {
+    console.error(error);
+  }
+  return answer(true);
+}
+
+function answer(success) {
+  return ContentService.createTextOutput(JSON.stringify({ success: success }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 ```
 
-## Step 2: Create a Google Sheet
+## 2. Publish the script
 
-1. Create a new Google Sheet
-2. Add headers in the first row: `Timestamp`, `Name`, `Email`, `Phone`, `Source`, `Submitted At`
-3. Copy the Spreadsheet ID from the URL (the long string between `/d/` and `/edit`)
-4. Replace `YOUR_SPREADSHEET_ID` in the script with your actual Spreadsheet ID
+1. Choose **Deploy > New deployment**, then the gear icon, then **Web app**.
+2. Set **Execute as** to **Me** and **Who has access** to **Anyone**.
+3. Choose **Deploy**, approve the permissions Google asks for, and copy the **Web app URL**. It ends in `/exec`.
 
-## Step 3: Deploy as Web App
+Treat this URL like a password: anyone who has it can add rows to the sheet. Do not put it in the code.
 
-1. In the Apps Script editor, click "Deploy" > "New deployment"
-2. Click the gear icon next to "Select type" and choose "Web app"
-3. Set:
-   - Description: "Lead Capture API"
-   - Execute as: "Me"
-   - Who has access: "Anyone"
-4. Click "Deploy"
-5. Copy the Web App URL
+## 3. Add it to Vercel
 
-## Step 4: Add to Environment Variables
+1. In Vercel, open the website project, then **Settings > Environment Variables**.
+2. Add `GOOGLE_SHEETS_WEB_APP_URL` with the web app URL, for Production.
+3. Open **Deployments** and redeploy the latest one.
 
-Add the Web App URL to your `.env.local` file:
+## 4. Test it
 
-```
-GOOGLE_SHEETS_WEB_APP_URL=https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec
-```
+Send an enquiry from the contact page. A row should appear within a few seconds, an email should arrive, and the
+page should say "We have your enquiry".
 
-## Step 5: Test
-
-The lead capture popup will automatically save data to Google Sheets when users submit the form.
-
-## Note
-
-If you don't set up Google Sheets, the form will still work by redirecting users to WhatsApp with their information.
-
+If you edit the script later, choose **Deploy > Manage deployments > Edit > New version**, so the URL stays the same.

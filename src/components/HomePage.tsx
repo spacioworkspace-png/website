@@ -70,8 +70,8 @@ const WHY = [
     description: "Glass cabins, greenery and quiet. A place you are happy to bring a client to.",
   },
   {
-    title: "Everything already works",
-    description: "1 Gbps internet, secure entry, meeting rooms and printing, ready on your first morning.",
+    title: "Open when you are",
+    description: "Cabin and desk members come in at any hour, with secure entry and 1 Gbps internet.",
   },
   {
     title: "Prices you can see",
@@ -139,10 +139,10 @@ export function HomePage() {
           <div className="mx-auto max-w-2xl text-center mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">Workspaces</p>
             <h2 id="explore-heading" className="text-3xl md:text-4xl font-bold text-neutral-900">
-              Find the space that fits you
+              Five ways to work here
             </h2>
             <p className="mt-3 text-neutral-600">
-              Real prices, no guesswork. Pick what suits you, then call or book a free tour to check what is free.
+              Take a cabin for the month, a desk of your own, or a seat for today. Every price we can publish is on this page.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -210,10 +210,10 @@ export function HomePage() {
               The Spacio experience
             </p>
             <h2 id="why-heading" className="text-3xl md:text-4xl font-bold">
-              Why Spacio Workspace
+              Settled in on the first morning
             </h2>
             <p className="mt-3 text-white/80">
-              You came to work. We take care of the rest.
+              The internet, meeting rooms and printing are already here. Bring your laptop and start.
             </p>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -284,10 +284,10 @@ export function HomePage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">Location</p>
             <h2 id="location-heading" className="text-3xl md:text-4xl font-bold text-neutral-900">
-              Basavanagudi, South Bengaluru
+              A neighbourhood your clients already know
             </h2>
             <p className="mt-4 text-neutral-600 leading-relaxed">
-              Spacio Workspace is on N.A.T. Road, close to Gandhi Bazaar. Bull Temple is about five minutes away and Lalbagh about ten. It is an easy base for work across South Bengaluru, including{" "}
+              Spacio Workspace is at Sree Devi Complex on N.A.T. Road in Basavanagudi, close to Gandhi Bazaar. Bull Temple is about five minutes away and Lalbagh about ten. It is an easy base for work across South Bengaluru, including{" "}
               <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
                 nearby Jayanagar
               </Link>
@@ -337,17 +337,17 @@ export function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-24">
         <div className="rounded-3xl bg-primary px-6 py-12 md:px-12 md:py-16 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Come and try the chair.
+            Sit in the chair before you decide
           </h2>
           <p className="mt-4 text-white/85 max-w-xl mx-auto">
-            A tour is free and takes about 15 to 20 minutes. Walk around, sit down, ask anything. No pressure.
+            A private tour is free and takes 15 to 20 minutes. See the cabins that are open, ask about price and terms, then take your time.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
             <Link
               href="/book-tour"
               className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-white px-6 py-3 font-semibold text-primary hover:bg-white/90"
             >
-              Schedule a Private Tour
+              Book a private tour
             </Link>
             <WhatsAppLink
               location="home_final_whatsapp"

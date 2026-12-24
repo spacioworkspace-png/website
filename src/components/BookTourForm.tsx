@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Clock, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
 import { trackLead } from "@/lib/tracking";
+import { submitEnquiry } from "@/lib/leads";
 import { CallLink } from "@/components/ContactCtas";
 
 const fieldClass =
@@ -27,7 +28,10 @@ export function BookTourForm() {
     const emailBit = formData.email ? ` Email: ${formData.email}.` : "";
     const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}.${emailBit} I'd like to book a tour at Spacio Workspace Basavanagudi on ${formData.preferredDate} at ${formData.preferredTime}. ${formData.message ? `Message: ${formData.message}` : ""}`;
     trackLead("book_tour_form");
-    window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, "_blank");
+    submitEnquiry(
+      { form: "Tour", ...formData },
+      `https://wa.me/917022780310?text=${encodeURIComponent(message)}`
+    );
     router.push("/book-tour/thank-you");
   };
 

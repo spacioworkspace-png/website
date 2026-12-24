@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroContactRow } from "@/components/ContactCtas";
+import { GoogleRatingLine } from "@/components/GoogleRatingLine";
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { PLANS, priceLabel, whatsappUrl } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
@@ -22,6 +23,7 @@ export default function PricingPage() {
           whatsappMessage={WA.membership}
           whatsappLabel="Check availability"
         />
+        <GoogleRatingLine className="mt-6" />
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-16">

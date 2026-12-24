@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.spacioworkspace.com";
 export const SITE_NAME = "Spacio Workspace";
-export const SITE_UPDATED = "2026-12-23";
+export const SITE_UPDATED = "2026-12-24";
 
 export const PHONE_DISPLAY = "+91 70227 80310";
 export const PHONE_TEL = "+917022780310";

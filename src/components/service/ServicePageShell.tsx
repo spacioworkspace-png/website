@@ -6,6 +6,7 @@ import { RelatedPlans } from "@/components/RelatedPlans";
 import { HeroContactRow, WhatsAppLink, CallLink } from "@/components/ContactCtas";
 import { PlanOptions } from "@/components/service/PlanOptions";
 import { CentreDetails } from "@/components/service/CentreDetails";
+import { GoogleRatingLine } from "@/components/GoogleRatingLine";
 import { Reveal } from "@/components/Reveal";
 import { getPlan, priceLabel, whatsappUrl } from "@/lib/site";
 
@@ -93,6 +94,7 @@ export function ServicePageShell({
               whatsappLabel="WhatsApp Enquiry"
               bookTourLabel="Book Free Tour"
             />
+            <GoogleRatingLine className="mb-6" />
             {highlights.length > 0 ? (
               <ul className="flex flex-wrap gap-3 text-sm text-neutral-600">
                 {highlights.map((item) => (

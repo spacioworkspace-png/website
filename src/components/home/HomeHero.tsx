@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CallLink, WhatsAppLink } from "@/components/ContactCtas";
+import { GOOGLE_RATING } from "@/lib/google-rating";
 import { WA } from "@/lib/whatsapp-messages";
 import styles from "./HomeHero.module.css";
 
@@ -12,22 +13,29 @@ export function HomeHero() {
     <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.inner}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Boutique coworking space in Basavanagudi, Bangalore</p>
+          <p className={styles.eyebrow}>Coworking space and private offices in Basavanagudi, Bangalore</p>
 
           <h1 id="hero-heading" className={styles.title}>
-            A better place to do your best work.
+            Your private office in the heart of Basavanagudi
           </h1>
 
           <p className={styles.lead}>
-            Private cabins from ₹8,500 a month and your own desk at ₹4,000, near Gandhi Bazaar. Bring your laptop. Leave the noise, and the long office lease, behind.
+            Quiet cabins from ₹8,500 a month and your own desk at ₹4,000, on N.A.T. Road near Gandhi Bazaar. No long commercial lease.
+          </p>
+
+          <p className={styles.trust}>
+            <Link href="/reviews" className={styles.trustLink}>
+              <span aria-hidden="true">★ </span>
+              {GOOGLE_RATING.score} out of 5 on Google, from {GOOGLE_RATING.reviews} reviews
+            </Link>
           </p>
 
           <div className={styles.ctas}>
-            <Link href="/workspaces" className={styles.primaryCta}>
-              Explore Workspaces
+            <Link href="/book-tour" className={styles.primaryCta}>
+              Book a private tour
             </Link>
-            <Link href="/book-tour" className={styles.secondaryCta}>
-              Schedule a Private Tour
+            <Link href="/workspaces" className={styles.secondaryCta}>
+              Find your workspace
             </Link>
           </div>
 
@@ -41,17 +49,7 @@ export function HomeHero() {
             />
           </div>
 
-          <p className={styles.trust}>
-            <Link href="/reviews" className={styles.trustLink}>
-              Google Reviews
-            </Link>
-            {" · "}
-            1 Gbps internet
-            {" · "}
-            24/7 access for members
-          </p>
-
-          <p className={styles.locale}>Private cabins · Dedicated desks · Day pass · Virtual office</p>
+          <p className={styles.locale}>24/7 member access · 1 Gbps internet · Meeting rooms on site</p>
         </div>
 
         <div className={styles.media}>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReviewsResponse, SiteReview } from "@/app/api/reviews/route";
 import { MAPS_URL } from "@/lib/site";
+import { GOOGLE_RATING } from "@/lib/google-rating";
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -136,8 +137,9 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
             <span translate="no">Google Maps</span>
           </p>
         ) : (
-          <p className="mx-auto mt-4 max-w-2xl text-neutral-700">
-            See what members say about our Basavanagudi centre on Google.
+          <p className="mt-4 text-lg text-neutral-900">
+            <strong>{GOOGLE_RATING.score} out of 5</strong> from {GOOGLE_RATING.reviews} reviews on{" "}
+            <span translate="no">Google Maps</span>
           </p>
         )}
       </div>
@@ -169,7 +171,7 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
           rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90"
         >
-          {data?.total ? `Read all ${data.total} reviews on Google Maps` : "Read our reviews on Google Maps"}
+          {data?.total ? `Read all ${data.total} reviews on Google Maps` : `Read all ${GOOGLE_RATING.reviews} reviews on Google Maps`}
         </a>
       </p>
     </section>

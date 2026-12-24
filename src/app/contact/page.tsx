@@ -6,6 +6,7 @@ import { MapPin, Phone, Mail, Send, MessageCircle, Clock, ArrowRight } from "luc
 import { PlanVideoSection } from "@/components/PlanVideoSection";
 import { PublicTransportSection } from "@/components/PublicTransportSection";
 import { trackLead } from "@/lib/tracking";
+import { submitEnquiry } from "@/lib/leads";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -15,15 +16,20 @@ export default function ContactPage() {
     message: "",
     workspace: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "saved" | "whatsapp">("idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
     const message = `Hi! I'm ${formData.name}. Phone: ${formData.phone}. Email: ${formData.email}. ${formData.message}${formData.workspace ? ` I'm interested in: ${formData.workspace}` : ''}`;
     trackLead("contact_form", "contact");
-    window.open(`https://wa.me/917022780310?text=${encodeURIComponent(message)}`, '_blank');
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    const { workspace, ...details } = formData;
+    const saved = await submitEnquiry(
+      { form: "Contact", ...details, interest: workspace },
+      `https://wa.me/917022780310?text=${encodeURIComponent(message)}`
+    );
+    setStatus(saved ? "saved" : "whatsapp");
   };
 
   return (
@@ -52,9 +58,7 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={false}
             transition={{ duration: 0.6 }}
             className="card-premium rounded-2xl border-2 border-neutral-200 p-8 bg-white"
           >
@@ -157,12 +161,12 @@ export default function ContactPage() {
 
               <button
                 type="submit"
+                disabled={status === "sending"}
+                aria-busy={status === "sending"}
                 className="btn-premium w-full rounded-xl bg-primary px-6 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
               >
-                {submitted ? (
-                  <>
-                    <span>WhatsApp opened. Press send there.</span>
-                  </>
+                {status === "sending" ? (
+                  <span>Sending…</span>
                 ) : (
                   <>
                     <Send className="w-5 h-5" />
@@ -170,14 +174,19 @@ export default function ContactPage() {
                   </>
                 )}
               </button>
+              <p role="status" className="text-neutral-700">
+                {status === "saved"
+                  ? "Thank you. We have your enquiry and will get back to you. For a quicker reply, press send in WhatsApp too."
+                  : status === "whatsapp"
+                    ? "One more step: press send in WhatsApp so your message reaches us. If it did not open, call +91 70227 80310."
+                    : null}
+              </p>
             </form>
           </motion.div>
 
           {/* Contact Information */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={false}
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >

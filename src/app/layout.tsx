@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Coworking Space in Basavanagudi, Bangalore | Spacio",
   description:
-    "Premium coworking in Basavanagudi near Gandhi Bazaar. Private cabins, desks, meeting rooms and virtual office. Book a tour.",
+    "Private cabins from ₹8,500 and desks at ₹4,000 a month in Basavanagudi, near Gandhi Bazaar. Rated 4.9 on Google. Book a free private tour.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
