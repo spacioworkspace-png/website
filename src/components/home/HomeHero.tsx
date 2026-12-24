@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CallLink, WhatsAppLink } from "@/components/ContactCtas";
+import { SeasonScene } from "@/components/Season";
 import { GOOGLE_RATING } from "@/lib/google-rating";
 import { WA } from "@/lib/whatsapp-messages";
 import styles from "./HomeHero.module.css";
@@ -33,7 +34,7 @@ export function HomeHero() {
             <Link href="/book-tour" className={styles.primaryCta}>
               Book a private tour
             </Link>
-            <Link href="#explore" className={styles.secondaryCta}>
+            <Link href="#find" className={styles.secondaryCta}>
               Find your workspace
             </Link>
           </div>
@@ -74,6 +75,7 @@ export function HomeHero() {
                 <path pathLength={1} d="M400 120 L180 260 L90 0 M180 260 L0 420 M180 260 L300 610 L400 560 M300 610 L120 800" />
               </svg>
             </span>
+            <SeasonScene />
           </figure>
         </div>
       </div>

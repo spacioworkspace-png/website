@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { saveToNotion } from "@/lib/notion-enquiries";
 
 export const maxDuration = 20;
 
-/** Fields written to the enquiries sheet, with the longest value accepted for each. */
+/** Fields saved for each enquiry, with the longest value accepted for each. */
 const FIELDS = {
   form: 40,
   name: 120,
@@ -20,11 +21,32 @@ function reply(saved: boolean, status: number) {
   return NextResponse.json({ saved }, { status });
 }
 
-/** Saves one enquiry. `saved: true` is returned only once the sheet confirms the row was written. */
+async function saveToSheet(row: Record<string, string>, sheetsUrl: string): Promise<boolean> {
+  const res = await fetch(sheetsUrl, {
+    method: "POST",
+    body: new URLSearchParams(row),
+    redirect: "follow",
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  });
+  // Apps Script answers 200 even when it fails, so read what it says.
+  const result = (await res.json()) as { success?: boolean };
+  if (res.ok && result.success === true) return true;
+  console.error("Enquiry sheet did not confirm the save", res.status);
+  return false;
+}
+
+/** Saves one enquiry, to Notion if it is set up and otherwise to the Google Sheet. `saved: true` means it was confirmed. */
 export async function POST(request: NextRequest) {
-  const sheetsUrl = process.env.GOOGLE_SHEETS_WEB_APP_URL;
-  if (!sheetsUrl) {
-    console.error("GOOGLE_SHEETS_WEB_APP_URL is not set, so enquiries are not being saved");
+  const { NOTION_TOKEN, NOTION_DATABASE, GOOGLE_SHEETS_WEB_APP_URL } = process.env;
+  const save =
+    NOTION_TOKEN && NOTION_DATABASE
+      ? (row: Record<string, string>) => saveToNotion(row, NOTION_TOKEN.trim(), NOTION_DATABASE)
+      : GOOGLE_SHEETS_WEB_APP_URL
+        ? (row: Record<string, string>) => saveToSheet(row, GOOGLE_SHEETS_WEB_APP_URL)
+        : null;
+  if (!save) {
+    console.error("Neither Notion nor the Google Sheet is set up, so enquiries are not being saved");
     return reply(false, 503);
   }
 
@@ -40,27 +62,17 @@ export async function POST(request: NextRequest) {
     return reply(false, 400);
   }
 
-  const row = new URLSearchParams();
+  const row: Record<string, string> = {};
   for (const [key, max] of Object.entries(FIELDS)) {
     const value = body[key];
-    row.set(key, typeof value === "string" ? value.trim().slice(0, max) : "");
+    row[key] = typeof value === "string" ? value.trim().slice(0, max) : "";
   }
-  if (!row.get("name") || (row.get("phone") ?? "").replace(/\D/g, "").length < 7) return reply(false, 400);
+  if (!row.name || row.phone.replace(/\D/g, "").length < 7) return reply(false, 400);
 
   try {
-    const res = await fetch(sheetsUrl, {
-      method: "POST",
-      body: row,
-      redirect: "follow",
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
-    // Apps Script answers 200 even when it fails, so read what it says.
-    const result = (await res.json()) as { success?: boolean };
-    if (res.ok && result.success === true) return reply(true, 200);
-    console.error("Enquiry sheet did not confirm the save", res.status);
+    if (await save(row)) return reply(true, 200);
   } catch (error) {
-    console.error("Enquiry sheet could not be reached", error instanceof Error ? error.name : "unknown");
+    console.error("Enquiry could not be saved", error instanceof Error ? error.name : "unknown");
   }
   return reply(false, 502);
 }

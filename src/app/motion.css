@@ -1,0 +1,192 @@
+/*
+ * Motion that plays once as something comes into view. PlayInView sets data-play to "wait", then "go".
+ * Only transform, opacity and stroke offset move, so scrolling stays smooth on phones.
+ */
+[data-play] [class^="m-"] {
+  transform-box: fill-box;
+  animation-fill-mode: both;
+  animation-delay: var(--play-delay, 0ms);
+}
+.m-calm {
+  transform: scaleY(0.1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-play="wait"] .m-calm {
+  transform: scaleY(1);
+}
+[data-play="go"] .m-calm {
+  animation: m-calm 1.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.m-grow {
+  transform-origin: bottom;
+}
+[data-play="wait"] .m-grow {
+  transform: scaleY(0);
+}
+[data-play="go"] .m-grow {
+  animation-name: m-grow;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-play="go"] .m-later {
+  animation-delay: calc(var(--play-delay, 0ms) + 350ms);
+}
+
+[data-play] .m-hour,
+[data-play] .m-minute {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+}
+[data-play="go"] .m-minute {
+  animation: m-turn 1.8s cubic-bezier(0.4, 0, 0.1, 1) both;
+}
+[data-play="go"] .m-hour {
+  animation: m-hour 1.8s cubic-bezier(0.4, 0, 0.1, 1) both;
+}
+
+[data-play="wait"] :is(.m-pin, .m-ring) {
+  opacity: 0;
+}
+[data-play="go"] .m-pin {
+  animation-name: m-drop;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+[data-play="go"] .m-ring {
+  transform-origin: center;
+  animation-name: m-ring;
+  animation-duration: 0.7s;
+  animation-timing-function: ease-out;
+  animation-delay: calc(var(--play-delay, 0ms) + 450ms);
+}
+
+[data-play] .m-draw {
+  stroke-dasharray: 1;
+}
+[data-play="wait"] .m-draw {
+  stroke-dashoffset: 1;
+}
+[data-play="go"] .m-draw {
+  animation-name: m-draw;
+  animation-duration: 0.9s;
+  animation-timing-function: ease-in-out;
+}
+[data-play="wait"] .m-seat {
+  opacity: 0;
+}
+[data-play="go"] .m-seat {
+  transform-origin: center;
+  animation-name: m-seat;
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-delay: calc(var(--play-delay, 0ms) + 550ms + var(--seat) * 110ms);
+}
+
+/* A frosted glass door slides off each photo. */
+[data-play] .m-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 3px solid var(--primary);
+  background: linear-gradient(115deg, #e3eae8 0 38%, #eef3f1 38% 52%, #dbe5e2 52%);
+}
+[data-play="go"] .m-glass::after {
+  animation: m-slide 1.1s cubic-bezier(0.7, 0, 0.2, 1) var(--play-delay, 0ms) both;
+}
+
+/* An orange line runs along the top of each row, then rests. */
+.m-line {
+  position: relative;
+}
+.m-line::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+[data-play="go"].m-line::before {
+  animation: m-run 1.2s cubic-bezier(0.6, 0, 0.2, 1) var(--play-delay, 0ms) both;
+}
+
+@keyframes m-calm {
+  0%,
+  15% {
+    transform: scaleY(1);
+  }
+  30% {
+    transform: scaleY(0.7);
+  }
+  45% {
+    transform: scaleY(0.95);
+  }
+  100% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes m-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes m-turn {
+  from {
+    transform: rotate(-720deg);
+  }
+}
+@keyframes m-hour {
+  from {
+    transform: rotate(-60deg);
+  }
+}
+@keyframes m-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes m-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes m-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes m-seat {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes m-slide {
+  to {
+    transform: translateX(102%);
+  }
+}
+@keyframes m-run {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WhatsAppLink } from "@/components/ContactCtas";
+import { PlayInView } from "@/components/PlayInView";
 import { getPlan, priceLabel } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 import styles from "./WorkspaceChooser.module.css";
@@ -78,12 +79,12 @@ export function WorkspaceChooser({
         {heading}
       </h2>
       <p className={styles.intro}>Seven ways to work here, from a single day to a room for your whole team.</p>
-      <ul className={styles.list}>
+      <PlayInView className={styles.list}>
         {CHOICES.map((choice) => {
           const plan = getPlan(choice.planId);
           if (!plan) return null;
           return (
-            <li key={choice.planId} className={styles.row}>
+            <li key={choice.planId} className={`m-line ${styles.row}`}>
               <h3 className={styles.need}>{choice.need}</h3>
               <div>
                 <p className={styles.plan}>{plan.name}</p>
@@ -106,7 +107,7 @@ export function WorkspaceChooser({
             </li>
           );
         })}
-      </ul>
+      </PlayInView>
     </section>
   );
 }

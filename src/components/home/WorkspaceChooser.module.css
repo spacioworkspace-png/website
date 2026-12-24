@@ -89,6 +89,10 @@
   }
   .need {
     font-size: 1.75rem;
+    transition: transform 0.3s ease;
+  }
+  .row:hover .need {
+    transform: translateX(0.75rem);
   }
   .actions {
     flex-direction: column;

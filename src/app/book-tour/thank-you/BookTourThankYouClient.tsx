@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { ShareSpacio } from "@/components/ShareSpacio";
 import { trackTourConversion } from "@/lib/tracking";
 import { getLastEnquiry } from "@/lib/leads";
 import { WHATSAPP_URL } from "@/lib/site";
@@ -78,6 +79,10 @@ export function BookTourThankYouClient() {
             View plans
           </Link>
         </div>
+        <p className="mt-10 border-t border-neutral-200 pt-8 text-neutral-700">
+          Know someone else who needs a quiet place to work?{" "}
+          <ShareSpacio location="thank_you" className="font-semibold text-neutral-900 underline underline-offset-4" />
+        </p>
       </section>
     </div>
   );

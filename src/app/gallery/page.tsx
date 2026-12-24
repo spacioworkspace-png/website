@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CallLink } from "@/components/ContactCtas";
 import { PageIntro } from "@/components/PageIntro";
+import { PlayInView } from "@/components/PlayInView";
 import { VideoTourLibrary } from "@/components/VideoTourLibrary";
 
 const PHOTOS = [
@@ -33,11 +34,11 @@ export default function GalleryPage() {
       </PageIntro>
 
       <section className="mx-auto max-w-7xl px-4" aria-label="Photos">
-        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9">
+        <PlayInView className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9">
           {PHOTOS.map((photo, i) => (
             <li key={photo.file} className={photo.wide ? "col-span-2" : ""}>
               <figure>
-                <div className={`photo relative overflow-hidden bg-neutral-100 ${photo.wide ? "aspect-[16/9]" : "aspect-[4/3]"} ${photo.wide ? "" : "md:aspect-[8/9.3]"}`}>
+                <div className={`photo m-glass relative overflow-hidden bg-neutral-100 ${photo.wide ? "aspect-[16/9]" : "aspect-[4/3]"} ${photo.wide ? "" : "md:aspect-[8/9.3]"}`}>
                   <Image
                     src={`/images/${photo.file}.jpg`}
                     alt={photo.alt}
@@ -52,7 +53,7 @@ export default function GalleryPage() {
               </figure>
             </li>
           ))}
-        </ul>
+        </PlayInView>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:py-20">

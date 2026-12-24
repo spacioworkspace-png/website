@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import "./refined.css";
+import "./motion.css";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -12,6 +13,7 @@ import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { MarketingNoScript, MarketingScripts } from "@/components/MarketingScripts";
 import { MetaPixel } from "@/components/MetaPixel";
 import { organizationGraph } from "@/lib/schema";
+import { SeasonBar } from "@/components/Season";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { EMAIL, PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -94,6 +96,9 @@ export const metadata: Metadata = {
     : {}),
 };
 
+/** Pages are rebuilt at most once an hour, so the seasonal greeting changes and ends on its own. */
+export const revalidate = 3600;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -119,6 +124,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <SeasonBar />
         <Header />
         <Breadcrumbs />
         <Suspense fallback={null}>

@@ -1,5 +1,5 @@
 export type Enquiry = {
-  form: "Contact" | "Tour" | "Plan" | "Ad page";
+  form: "Contact" | "Tour" | "Plan" | "Ad page" | "Finder";
   name: string;
   phone: string;
   email?: string;

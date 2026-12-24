@@ -1,3 +1,4 @@
+import { ShareSpacio } from "@/components/ShareSpacio";
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
@@ -174,6 +175,9 @@ export function Footer() {
                 >
                   Instagram
                 </a>
+              </li>
+              <li>
+                <ShareSpacio location="footer" className="inline-flex min-h-[44px] items-center text-sm font-medium hover:text-primary hover:underline" />
               </li>
               <li className="mt-4 sm:mt-6">
                 <a 

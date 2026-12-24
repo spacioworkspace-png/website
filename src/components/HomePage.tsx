@@ -3,9 +3,14 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { GoogleReviews } from "@/components/GoogleReviews";
+import { CalmIcon, ClockIcon, PinIcon, PriceIcon } from "@/components/MotionIcons";
+import { PlayInView } from "@/components/PlayInView";
 import { HomeVideoShowcase } from "@/components/home/HomeVideoShowcase";
 import { QuietDoor } from "@/components/home/QuietDoor";
+import { WorkspaceFinder } from "@/components/home/WorkspaceFinder";
 import { WorkspaceChooser } from "@/components/home/WorkspaceChooser";
+import { SeasonLights } from "@/components/Season";
+import { currentSeason } from "@/lib/season";
 import { WhatsAppLink } from "@/components/ContactCtas";
 import {
   ADDRESS,
@@ -16,18 +21,22 @@ import { WA } from "@/lib/whatsapp-messages";
 
 const WHY = [
   {
+    icon: <CalmIcon />,
     title: "Calm you can hear",
     description: "Glass cabins, greenery and quiet. A place you are happy to bring a client to.",
   },
   {
+    icon: <PriceIcon />,
     title: "Less than a day pass",
     description: "Your own desk works out at about ₹133 a day over a 30-day month. A day pass is ₹200.",
   },
   {
+    icon: <ClockIcon />,
     title: "Open when you are",
     description: "Cabin and desk members come in at any hour, with secure entry and 1 Gbps internet.",
   },
   {
+    icon: <PinIcon />,
     title: "An address people know",
     description: "On N.A.T. Road near Gandhi Bazaar, Bull Temple and Lalbagh. Easy for clients, close to home.",
   },
@@ -55,7 +64,7 @@ export function HomePage() {
   return (
     <div className="bg-white">
       <QuietDoor />
-      <WorkspaceChooser />
+      <WorkspaceFinder />
 
       <GoogleReviews headingLevel="h2" />
       <HomeVideoShowcase />
@@ -71,14 +80,15 @@ export function HomePage() {
               The internet, meeting rooms and printing are already here. Bring your laptop and start.
             </p>
           </div>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <PlayInView className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((item) => (
               <li key={item.title} className="accent-rule pt-5 [--rule:#fff]">
+                {item.icon}
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-base font-medium text-white leading-relaxed">{item.description}</p>
               </li>
             ))}
-          </ul>
+          </PlayInView>
         </div>
       </section>
 
@@ -94,9 +104,10 @@ export function HomePage() {
             View Gallery →
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {gallery.map((img, i) => (
-            <div key={`${img.src}-${i}`} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
+        <PlayInView className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {gallery.map((img) => (
+            <li key={img.src}>
+              <div className="m-glass relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
               <Image
                 src={img.src}
                 alt={img.alt}
@@ -106,10 +117,13 @@ export function HomePage() {
                 loading="lazy"
                 quality={65}
               />
-            </div>
+              </div>
+            </li>
           ))}
-        </div>
+        </PlayInView>
       </section>
+
+      <WorkspaceChooser heading="Every plan and its price" />
 
       {/* Location */}
       <section className="mx-auto max-w-7xl px-4 py-14 md:py-20" aria-labelledby="location-heading">
@@ -167,9 +181,10 @@ export function HomePage() {
 
       {/* Final conversion */}
       <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-24">
-        <div className="rounded-3xl bg-primary px-6 py-12 md:px-12 md:py-16 text-center text-white">
+        <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-16 md:px-12 md:py-20 text-center text-white">
+          <SeasonLights />
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Sit in the chair before you decide
+            {currentSeason() ? "Start 2027 with a door of your own" : "Sit in the chair before you decide"}
           </h2>
           <p className="mt-4 text-white/85 max-w-xl mx-auto">
             A private tour is free and takes 15 to 20 minutes. See the cabins that are open, ask about price and terms, then take your time.

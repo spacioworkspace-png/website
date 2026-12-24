@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SeatsIcon } from "@/components/MotionIcons";
+import { PlayInView } from "@/components/PlayInView";
 import { getPlan, priceLabel } from "@/lib/site";
 
 const ROWS = [
@@ -14,13 +16,14 @@ export function CabinCompare() {
       <h2 id="cabin-sizes-heading" className="text-3xl text-neutral-900 md:text-4xl">
         Three sizes
       </h2>
-      <ul className="mt-6 grid gap-x-8 md:grid-cols-3">
+      <PlayInView className="mt-6 grid gap-x-8 md:grid-cols-3">
         {ROWS.map(({ id, seats, suits }) => {
           const plan = getPlan(id);
           if (!plan?.price) return null;
           const perSeat = Math.round(plan.price.amount / seats).toLocaleString("en-IN");
           return (
             <li key={id} className="accent-rule py-6">
+              <SeatsIcon seats={seats} />
               <h3 className="text-xl font-semibold text-neutral-900">
                 <Link href={plan.path} className="hover:underline">
                   {plan.name}
@@ -32,7 +35,7 @@ export function CabinCompare() {
             </li>
           );
         })}
-      </ul>
+      </PlayInView>
     </section>
   );
 }

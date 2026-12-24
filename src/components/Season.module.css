@@ -1,0 +1,102 @@
+.bar {
+  padding: 0.25rem 1rem;
+  background: #14432f;
+  color: #fff;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-left: 0.25rem;
+  font-weight: 600;
+  color: #ffd98a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lights {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 56px;
+  pointer-events: none;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.far,
+.near {
+  display: none;
+}
+
+/* Falls for about half a minute, then clears, so nothing moves endlessly beside the text. */
+@media (prefers-reduced-motion: no-preference) {
+  .far,
+  .near {
+    position: absolute;
+    inset: -240px 0 0;
+    display: block;
+    background-size: 240px 240px;
+    animation: fall 9s linear 3, clear 27s linear both;
+  }
+  .near {
+    background-size: 320px 240px;
+    animation-duration: 5.4s, 27s;
+    animation-iteration-count: 5, 1;
+  }
+  .snow .far {
+    background-image: radial-gradient(circle at 30px 40px, #fff 1.5px, transparent 2px),
+      radial-gradient(circle at 120px 110px, #fff 2px, transparent 2.5px),
+      radial-gradient(circle at 200px 30px, #fff 1.5px, transparent 2px),
+      radial-gradient(circle at 70px 190px, #fff 2px, transparent 2.5px),
+      radial-gradient(circle at 180px 200px, #fff 1.5px, transparent 2px);
+  }
+  .snow .near {
+    background-image: radial-gradient(circle at 60px 70px, #fff 3px, transparent 4px),
+      radial-gradient(circle at 250px 30px, #fff 3.5px, transparent 4.5px),
+      radial-gradient(circle at 170px 180px, #fff 3px, transparent 4px);
+  }
+  .gold .far {
+    background-image: radial-gradient(circle at 30px 40px, #ffd166 2px, transparent 2.6px),
+      radial-gradient(circle at 120px 110px, #fff1c9 2.5px, transparent 3.1px),
+      radial-gradient(circle at 200px 30px, #ffb703 2px, transparent 2.6px),
+      radial-gradient(circle at 70px 190px, #ffd166 2.5px, transparent 3.1px),
+      radial-gradient(circle at 180px 200px, #ff6b35 2px, transparent 2.6px);
+  }
+  .gold .near {
+    background-image: radial-gradient(circle at 60px 70px, #ffd166 3.5px, transparent 4.1px),
+      radial-gradient(circle at 250px 30px, #ffb703 4px, transparent 4.6px),
+      radial-gradient(circle at 170px 180px, #fff1c9 3.5px, transparent 4.1px);
+  }
+  .glow {
+    animation: glow 3.2s ease-in-out 9;
+  }
+  .glowLate {
+    animation-delay: 1.6s;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(240px);
+  }
+}
+@keyframes clear {
+  0%,
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.45;
+  }
+}
