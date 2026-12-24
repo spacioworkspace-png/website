@@ -6,7 +6,7 @@ import { WA } from "@/lib/whatsapp-messages";
 export const metadata = pageMeta({
   title: "Meeting Rooms in Basavanagudi, Bangalore | Book Hourly",
   description:
-    "Meeting rooms for about 4–12 people in Basavanagudi, South Bangalore, with AV for hybrid calls. Book by the hour. Call or WhatsApp your date and headcount.",
+    "Private meeting rooms near Gandhi Bazaar for about 4 to 12 people, with a screen and whiteboard. Send your date and headcount for a price.",
   path: "/workspaces/meeting-rooms",
   keywords: [...SEO_KEYWORDS.meetingRoom],
   ogImage: "/images/meeting-room-frosted-glass.jpg",
@@ -17,50 +17,22 @@ export default function MeetingRoomsPage() {
   return (
     <ServicePageShell
       planId="meeting-rooms"
-      eyebrow="Meeting Rooms · Basavanagudi"
-      title="Meeting rooms in Basavanagudi, Bangalore"
-      tagline="Make every conversation count."
-      lead="Book an AV-ready meeting room at Spacio for client presentations, interviews, board discussions and team sessions — in the heart of Basavanagudi."
+      eyebrow="Meeting rooms near Gandhi Bazaar, Bangalore"
+      title="Meeting rooms in Basavanagudi, by the hour"
+      lead="A private room with a screen and whiteboard, for about 4 to 12 people."
       heroImage="/images/meeting-room-frosted-glass.jpg"
-      heroImageAlt="Frosted-glass meeting room at Spacio Workspace"
+      heroImageAlt="Meeting room with a wall screen, whiteboard and a long table"
       trackingLocation="meeting-rooms-hero"
       whatsappMessage={WA.meetingRoom}
-      highlights={["About 4–12 people", "AV for hybrid calls", "Hourly booking"]}
-      features={[
-        { title: "Right-sized rooms", description: "Spaces suited to roughly 4–12 people depending on the room and setup." },
-        { title: "Hybrid-ready AV", description: "Screen and connectivity support for remote participants." },
-        { title: "Professional interior", description: "A composed setting that presents well for clients and candidates." },
-        { title: "Flexible booking", description: "Enquire for slots that match your agenda — same day when available." },
-        { title: "Central South Bengaluru", description: "Easy for guests coming from Jayanagar, Banashankari and nearby." },
-        { title: "Member convenience", description: "Desk and cabin members can ask about preferred booking access." },
-      ]}
-      storyTitle="A room when the conversation matters."
-      storyBody={[
-        "Not every discussion belongs in an open bay. Spacio meeting rooms give you privacy, a clean backdrop and the tools for hybrid calls.",
-        "Share your headcount, date and time on WhatsApp — we confirm availability and next steps.",
-      ]}
-      storyBullets={[
-        "Seating for small to mid-size meetings",
-        "AV support for presentations and video calls",
-        "Booking details shared on enquiry",
-      ]}
-      storyImage="/images/office-corridor-glass-partitions.jpg"
-      storyImageAlt="Glass-partitioned interiors at Spacio Workspace"
-      termsTitle="Booking on enquiry"
-      termsBody="Meeting room availability and booking terms are confirmed by our team. Send your date, time and headcount to check a slot."
-      termsFacts={["Capacity: about 4–12", "AV-ready", "Basavanagudi", "Hourly booking"]}
-      audiences={[
-        { title: "Client meetings", description: "Present proposals and updates in a private, professional room." },
-        { title: "Interviews & hiring", description: "A quiet setting for candidate conversations." },
-        { title: "Team sessions", description: "Planning, reviews and workshops away from the open floor." },
-      ]}
-      ctaTitle="Need a meeting room?"
-      ctaBody="Tell us your date, time and headcount — we’ll share availability."
-      related={[
-        { href: "/workspaces/day-pass", label: "Day pass" },
-        { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
-        { href: "/workspaces/solo-cabin", label: "Private cabins" },
-      ]}
+      main="Check a time"
+      bodyTitle="For the talks that need a room"
+      body={["Use it for client meetings, interviews, training or a decision that needs everyone in one place."]}
+      included={["Seats for about 4 to 12, depending on the room", "A screen for presentations and video calls", "A whiteboard", "1 Gbps internet"]}
+      steps={{"title": "To book", "items": ["Send the date, time and number of people.", "We confirm the room and the price.", "Arrive a few minutes early and we will show you in."]}}
+      note={{"title": "If plans change:", "text": "Cancel at least 24 hours before for a full refund."}}
+      quoteId="meeting"
+      form={{"heading": "Check a date and time", "text": "Tell us when, for how long and how many people. We will confirm the room and the price.", "need": "Meeting room", "hint": "For example: 12 January, 3 PM, two hours, six people"}}
+      related={[{"href": "/workspaces/day-pass", "label": "Day pass"}, {"href": "/workspaces/solo-cabin", "label": "Private cabins"}, {"href": "/workspaces/virtual-office", "label": "Virtual office"}]}
     />
   );
 }

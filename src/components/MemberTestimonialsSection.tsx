@@ -31,20 +31,18 @@ export function MemberTestimonialsSection({
 
   return (
     <section
-      id="member-testimonials"
       aria-labelledby={headingId}
-      className={`scroll-mt-24 border-y border-neutral-100 bg-white py-12 md:py-16 ${className}`}
+      className={`scroll-mt-24 border-y border-neutral-100 bg-neutral-50 py-14 md:py-20 ${className}`}
     >
       <TestimonialVideoJsonLd testimonials={testimonials} pagePath={pagePath} />
 
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-3xl text-center mb-10 md:mb-12">
-          <span className="badge-premium mb-3 inline-block text-xs sm:text-sm">Member stories</span>
-          <h2 id={headingId} className="text-2xl sm:text-3xl font-bold text-neutral-900">
-            What our members say
+        <div className="mb-10 max-w-3xl">
+          <h2 id={headingId} className="text-3xl text-neutral-900 md:text-4xl">
+            Two members, in their own words
           </h2>
           <p className="mt-3 text-neutral-700 leading-relaxed">
-            Two members on working at Spacio Workspace, Basavanagudi, in their own words.
+            Filmed at the centre, with captions and full transcripts.
           </p>
         </div>
 

@@ -15,19 +15,16 @@ export function HomeVideoShowcase() {
       <TestimonialVideoJsonLd testimonials={CUSTOMER_TESTIMONIALS} pagePath="/" />
 
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-2xl text-center mb-10 md:mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
-            Workspace tour
-          </p>
+        <div className="mb-10 max-w-2xl">
           <h2 id="video-experience-heading" className="text-3xl md:text-4xl font-bold text-neutral-900">
-            Watch the workspace tour
+            See it, then hear it
           </h2>
           <p className="mt-3 text-neutral-600 leading-relaxed">
             Walk through the centre in under a minute, then hear from two people who work here.
           </p>
         </div>
 
-        <div className="mb-12 max-w-4xl mx-auto">
+        <div className="mb-12">
           <WorkspaceVideoTour
             id="home-overview-tour"
             src={OVERVIEW_VIDEO_TOUR.src}

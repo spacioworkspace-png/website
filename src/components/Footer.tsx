@@ -17,9 +17,9 @@ export function Footer() {
   return (
     <footer className="border-t bg-gradient-to-b from-neutral-50 to-white pb-20 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12 md:py-16 text-sm">
-        <div className="grid gap-8 sm:gap-10 md:gap-12 md:grid-cols-4 mb-8 sm:mb-10 md:mb-12">
+        <div className="grid gap-8 sm:gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-4 mb-8 sm:mb-10 md:mb-12">
           {/* Brand Section */}
-          <div className="md:col-span-1">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4">Spacio Workspace</div>
             <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed mb-4 sm:mb-6">
               A boutique coworking space in Basavanagudi, Bangalore. Private cabins, dedicated desks, day passes, meeting rooms and a virtual office for professionals, startups and growing teams.

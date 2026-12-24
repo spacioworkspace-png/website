@@ -1,9 +1,9 @@
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Reviews | Spacio Workspace Basavanagudi",
+  title: "Spacio Workspace Reviews | 4.9 on Google, Basavanagudi",
   description:
-    "What members say about coworking at Spacio Workspace in Basavanagudi, Bangalore.",
+    "Read what members say about Spacio Workspace in Basavanagudi, rated 4.9 on Google from 120 reviews. Watch member videos, then visit us.",
   path: "/reviews",
 });
 

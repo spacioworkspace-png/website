@@ -1,0 +1,102 @@
+.section {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem;
+  scroll-margin-top: 5rem;
+}
+.heading {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  color: var(--ink);
+}
+.intro {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  color: var(--color-neutral-700);
+}
+.list {
+  margin-top: 2.25rem;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+.row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-neutral-200);
+}
+.need {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.plan {
+  font-weight: 600;
+  color: var(--ink);
+}
+.detail {
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-neutral-700);
+}
+.price {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+.whatsapp {
+  font-size: 0.9375rem;
+  color: #0f7a43;
+}
+.whatsapp:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (min-width: 1024px) {
+  .section {
+    padding: 6rem 1rem;
+  }
+  .row {
+    grid-template-columns: minmax(0, 4.6fr) minmax(0, 4.4fr) minmax(0, 2.2fr) auto;
+    column-gap: 2rem;
+    align-items: baseline;
+    padding: 1.625rem 0;
+    transition: background-color 0.2s ease;
+  }
+  .row:hover {
+    background: var(--orange-soft);
+  }
+  .need {
+    font-size: 1.75rem;
+  }
+  .actions {
+    flex-direction: column;
+    width: 12rem;
+  }
+  .link,
+  .whatsapp {
+    justify-content: flex-start;
+    min-height: 32px;
+  }
+}

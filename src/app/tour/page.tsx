@@ -23,7 +23,7 @@ export default function TourPage() {
         </motion.div>
       </section>
 
-      <PlanVideoSection showAllTours className="!border-t-0" />
+      <PlanVideoSection className="!border-t-0" />
     </div>
   );
 }

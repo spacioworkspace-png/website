@@ -2,6 +2,8 @@ import { SITE_URL } from "./site";
 
 export type CustomerTestimonial = {
   id: string;
+  /** Words spoken in the video, shown as its title. */
+  quote: string;
   /** Crawlable MP4 path under /public */
   videoSrc: string;
   poster: string;
@@ -44,6 +46,7 @@ function formatDurationLabel(totalSeconds: number): string {
 export const CUSTOMER_TESTIMONIALS: CustomerTestimonial[] = [
   {
     id: "private-cabin-member",
+    quote: "All the doors are clean and maintained",
     videoSrc: "/video-testimonial-founder.mp4",
     poster: "/images/spacio-workspace-customer-testimonial-private-cabin-basavanagudi.jpg",
     durationIso: secondsToIsoDuration(42.56),
@@ -60,6 +63,7 @@ export const CUSTOMER_TESTIMONIALS: CustomerTestimonial[] = [
   },
   {
     id: "team-member-basavanagudi",
+    quote: "Very cool and calm atmosphere",
     videoSrc: "/video-testimonial-team.mp4",
     poster: "/images/spacio-workspace-customer-testimonial-team-basavanagudi.jpg",
     durationIso: secondsToIsoDuration(72.81),

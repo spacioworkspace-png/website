@@ -1,16 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-
-const Breadcrumbs = dynamic(
-  () => import("@/components/Breadcrumbs").then((m) => ({ default: m.Breadcrumbs })),
-  { ssr: false }
-);
-
-const FloatingContact = dynamic(
-  () => import("@/components/FloatingContact").then((m) => ({ default: m.FloatingContact })),
-  { ssr: false }
-);
+import { useEffect } from "react";
+import { rememberSource } from "@/lib/leads";
 
 const MobileStickyBar = dynamic(
   () => import("@/components/MobileStickyBar").then((m) => ({ default: m.MobileStickyBar })),
@@ -23,10 +15,10 @@ const Analytics = dynamic(
 );
 
 export function DeferredWidgets() {
+  useEffect(rememberSource, []);
+
   return (
     <>
-      <Breadcrumbs />
-      <FloatingContact />
       <MobileStickyBar />
       <Analytics />
     </>

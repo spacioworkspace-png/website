@@ -29,7 +29,8 @@ const LABELS: Record<string, string> = {
 
 export function Breadcrumbs() {
   const pathname = usePathname() || "/";
-  if (pathname === "/") return null;
+  // Ad landing pages keep visitors on the offer.
+  if (pathname === "/" || pathname.endsWith("-bangalore")) return null;
 
   const segments = pathname.split("/").filter(Boolean);
   const crumbs = [
@@ -46,18 +47,18 @@ export function Breadcrumbs() {
   return (
     <nav aria-label="Breadcrumb" className="border-b border-neutral-100 bg-white">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <ol className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 py-3 text-sm text-neutral-600">
+      <ol className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 py-1 text-sm text-neutral-600">
         {crumbs.map((crumb, index) => {
           const last = index === crumbs.length - 1;
           return (
-            <li key={crumb.path} className="flex items-center gap-1">
+            <li key={crumb.path} className="flex min-h-[44px] items-center gap-1.5">
               {index > 0 ? <span aria-hidden="true">/</span> : null}
               {last ? (
                 <span className="font-medium text-neutral-900" aria-current="page">
                   {crumb.name}
                 </span>
               ) : (
-                <Link href={crumb.path} className="hover:text-primary">
+                <Link href={crumb.path} className="inline-flex items-center hover:text-primary">
                   {crumb.name}
                 </Link>
               )}

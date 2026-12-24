@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReviewsResponse, SiteReview } from "@/app/api/reviews/route";
+import { QuoteCard } from "@/components/QuoteCard";
+import { GOOGLE_QUOTES } from "@/lib/google-quotes";
 import { MAPS_URL } from "@/lib/site";
 import { GOOGLE_RATING } from "@/lib/google-rating";
 
@@ -100,7 +102,6 @@ function ReviewCard({ review }: { review: SiteReview }) {
 export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?: "h1" | "h2" }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [data, setData] = useState<ReviewsResponse | null>(null);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -113,8 +114,7 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
         fetch("/api/reviews")
           .then((res) => (res.ok ? (res.json() as Promise<ReviewsResponse>) : null))
           .then(setData)
-          .catch(() => setData(null))
-          .finally(() => setLoaded(true));
+          .catch(() => setData(null));
       },
       { rootMargin: "300px 0px" }
     );
@@ -124,56 +124,41 @@ export function GoogleReviews({ headingLevel: Heading = "h1" }: { headingLevel?:
 
   const reviews = data?.reviews ?? [];
   const mapsUrl = data?.mapsUrl ?? MAPS_URL;
+  const score = data?.rating ? data.rating.toFixed(1) : GOOGLE_RATING.score;
+  const total = data?.total ?? GOOGLE_RATING.reviews;
 
   return (
-    <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-      <div className="mb-10 text-center">
-        <Heading className="text-3xl font-bold text-neutral-900 sm:text-4xl md:text-5xl">
-          Reviews of Spacio Workspace
-        </Heading>
-        {data?.rating && data.total ? (
-          <p className="mt-4 text-lg text-neutral-900">
-            <strong>{data.rating.toFixed(1)} out of 5</strong> from {data.total} reviews on{" "}
-            <span translate="no">Google Maps</span>
-          </p>
-        ) : (
-          <p className="mt-4 text-lg text-neutral-900">
-            <strong>{GOOGLE_RATING.score} out of 5</strong> from {GOOGLE_RATING.reviews} reviews on{" "}
-            <span translate="no">Google Maps</span>
-          </p>
-        )}
-      </div>
+    <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+      <Heading className="text-4xl text-neutral-900 md:text-5xl">
+        {score} stars from {total} Google reviews
+      </Heading>
+      <p className="mt-4 max-w-2xl text-lg text-neutral-700">
+        We did not write these. Read them all on Google, including the critical ones.
+      </p>
 
-      {!loaded ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-          {[0, 1, 2].map((item) => (
-            <div key={item} className="h-64 rounded-2xl border border-neutral-200 bg-neutral-50" />
-          ))}
-        </div>
-      ) : reviews.length ? (
+      {reviews.length ? (
         <>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))}
           </div>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-neutral-600">
+          <p className="mt-6 max-w-3xl text-sm text-neutral-600">
             These are the reviews Google rates most relevant, in Google’s order. Google does not verify reviews, but
             checks for and removes fake content when it is identified.
           </p>
         </>
-      ) : null}
+      ) : (
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {GOOGLE_QUOTES.slice(0, 3).map((quote) => (
+            <QuoteCard key={quote.id} quote={quote} />
+          ))}
+        </div>
+      )}
 
-      <p className="mt-8 text-center">
-        <a
-          href={mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90"
-        >
-          {data?.total ? `Read all ${data.total} reviews on Google Maps` : `Read all ${GOOGLE_RATING.reviews} reviews on Google Maps`}
-        </a>
-      </p>
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-line mt-8">
+        Read every review on Google
+      </a>
     </section>
   );
 }

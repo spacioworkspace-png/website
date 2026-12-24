@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { PHONE_HREF, whatsappUrl } from "@/lib/site";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 import { WA } from "@/lib/whatsapp-messages";
 
 type NavItem = { href: string; label: string };
@@ -29,7 +30,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -51,7 +52,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
       {open ? (
         <nav
           id={panelId}
-          className="fixed inset-0 top-14 z-50 bg-white overflow-y-auto"
+          className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-white sm:top-16"
           aria-label="Mobile"
           role="dialog"
           aria-modal="true"
@@ -74,12 +75,15 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                 className="block text-center rounded-xl bg-primary px-5 py-3.5 text-white font-semibold min-h-[48px] shadow-md shadow-primary/20"
                 onClick={() => setOpen(false)}
               >
-                Schedule a Tour
+                Book a private tour
               </Link>
               <a
                 href={whatsappUrl(WA.general)}
                 className="block text-center rounded-xl border-2 border-primary/30 px-5 py-3.5 text-primary font-semibold min-h-[48px]"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackWhatsAppClick("mobile_menu_whatsapp");
+                  setOpen(false);
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -88,7 +92,10 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               <a
                 href={PHONE_HREF}
                 className="block text-center rounded-xl border border-neutral-300 px-5 py-3.5 text-neutral-900 font-semibold min-h-[48px]"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackPhoneClick("mobile_menu_call");
+                  setOpen(false);
+                }}
               >
                 Call Us
               </a>

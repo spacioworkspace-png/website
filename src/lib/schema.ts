@@ -219,35 +219,3 @@ export function videoObjectJsonLd(testimonial: CustomerTestimonial, pagePath: st
 
   return data;
 }
-
-export function howToTourJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "How to book a free tour of Spacio Workspace",
-    description:
-      "Visit the Basavanagudi coworking centre to see private cabins, dedicated desks and meeting rooms.",
-    totalTime: "PT20M",
-    step: [
-      {
-        "@type": "HowToStep",
-        position: 1,
-        name: "Choose a time",
-        text: "Open the book-tour page or WhatsApp +91 70227 80310 with a preferred date and time.",
-        url: `${SITE_URL}/book-tour`,
-      },
-      {
-        "@type": "HowToStep",
-        position: 2,
-        name: "Visit the centre",
-        text: "Come to No. 7, Sree Devi Complex, N.A.T. Road, Basavanagudi, Bengaluru 560004.",
-      },
-      {
-        "@type": "HowToStep",
-        position: 3,
-        name: "Walk the floor",
-        text: "A 15–20 minute tour covers cabins, desks, meeting rooms and common areas. There is no obligation to subscribe.",
-      },
-    ],
-  };
-}

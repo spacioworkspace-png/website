@@ -1,72 +1,38 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
-import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
   title: "Virtual Office in Bangalore | Basavanagudi GST Address",
   description:
-    `Virtual office in Basavanagudi, Bangalore at ${priceInText("virtual-office")}: business address, mail handling and document guidance. GST approval is not guaranteed.`,
+    "A Basavanagudi business address with mail handling for ₹15,000 a year. Ask for the document list for GST and company registration first.",
   path: "/workspaces/virtual-office",
   keywords: [...SEO_KEYWORDS.virtualOffice],
   ogImage: "/images/building-exterior-sree-devi-complex.jpg",
-  ogAlt: "Spacio Workspace building for virtual office address in Basavanagudi",
+  ogAlt: "Sree Devi Complex, the building behind the Spacio Workspace virtual office address",
 });
 
 export default function VirtualOfficePage() {
   return (
     <ServicePageShell
       planId="virtual-office"
-      eyebrow="Virtual Office · Basavanagudi"
-      title="Virtual office in Basavanagudi, Bangalore"
-      tagline="A professional business presence, wherever you work."
-      lead="Use Spacio’s Basavanagudi address for business correspondence and documentation support, with mail handling. We help you understand paperwork requirements — GST registration approval is decided by the authorities, not by Spacio."
+      eyebrow="Virtual office in Basavanagudi, Bangalore"
+      title="A Basavanagudi business address you can actually visit"
+      lead="A real workplace on N.A.T. Road, with your mail handled."
       heroImage="/images/building-exterior-sree-devi-complex.jpg"
-      heroImageAlt="Sree Devi Complex exterior — Spacio Workspace Basavanagudi"
+      heroImageAlt="Sree Devi Complex on N.A.T. Road, Basavanagudi"
       trackingLocation="virtual-office-hero"
       whatsappMessage={WA.virtualOffice}
-      highlights={["Basavanagudi address", "Mail handling", "Documentation guidance"]}
-      features={[
-        { title: "Business address", description: "A recognised Basavanagudi centre address for correspondence and filings." },
-        { title: "Mail handling", description: "Incoming mail managed with clear processes explained at enrolment." },
-        { title: "Documentation support", description: "Guidance on typical papers such as NOC, utility references and agreements where applicable." },
-        { title: "Transparent process", description: "We explain what we can provide — and what government departments decide." },
-        { title: "Renewal clarity", description: "Renewal steps and timelines are shared when you enquire." },
-        { title: "Optional workspace access", description: "Ask about day pass or desk options if you also need a place to work." },
-      ]}
-      storyTitle="Useful for GST, ROC and everyday business presence."
-      storyBody={[
-        "Many members use the Spacio address for GST and ROC-related paperwork. Requirements change — confirm the current document set with our team before you apply.",
-        "Spacio does not guarantee GST registration approval. We provide address and documentation support; statutory decisions rest with the authorities.",
-      ]}
-      storyBullets={[
-        "Basavanagudi, Bengaluru 560004 business address",
-        "Mail handling for virtual office members",
-        "Eligibility and documents explained case by case",
-      ]}
-      storyImage="/images/spacio-sign-green-wall.jpg"
-      storyImageAlt="Spacio Workspace signage in Basavanagudi"
-      termsTitle="Annual plan"
-      termsBody="Ask us on WhatsApp for the current document list, inclusions and renewal terms before you apply."
-      termsFacts={[
-        "Address: Gandhi Bazaar, Basavanagudi",
-        "Mail handling included",
-        "GST approval not guaranteed",
-        "Documents confirmed before you apply",
-      ]}
-      audiences={[
-        { title: "Founders & startups", description: "Need a credible Bengaluru address without leasing an office yet." },
-        { title: "Consultants & freelancers", description: "Want a professional footprint for invoices and registrations." },
-        { title: "Remote businesses", description: "Operate elsewhere but need a South Bengaluru correspondence base." },
-      ]}
-      ctaTitle="Need a Basavanagudi business address?"
-      ctaBody="Chat with our team about virtual office options, documents and next steps."
-      related={[
-        { href: "/workspaces/day-pass", label: "Day pass" },
-        { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
-        { href: "/book-tour", label: "Book a tour" },
-      ]}
+      main="Get the document list"
+      bodyTitle="More than a line on a letterhead"
+      body={["Use the address for business letters, invoices and registration paperwork. Come and see the building first. Your bank, clients and officials can find it too."]}
+      included={["Business address: Basavanagudi, Bengaluru 560004", "Your post received at the centre", "Help with the paperwork for GST and company registration", "Desks, day passes and meeting rooms in the same building"]}
+      steps={{"title": "How it works", "items": ["Tell us your business type and what you need the address for.", "We send the document list before you pay.", "Check it with your accountant, then go ahead."]}}
+      note={{"title": "Please note:", "text": "GST and company registration are approved by the authorities, so no provider can guarantee the result. We can make sure you have our papers in order."}}
+      quoteId="people"
+      form={{"heading": "Get the document list", "text": "Tell us your business type and what the address is for. We will send the list before you pay anything.", "need": "Virtual office", "hint": "For example: private limited company, GST registration"}}
+      related={[{"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}, {"href": "/workspaces/day-pass", "label": "Day pass"}, {"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}]}
     />
   );
 }

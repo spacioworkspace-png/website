@@ -8,18 +8,17 @@ export function VideoTourLibrary() {
 
   return (
     <section id="video-tours" aria-labelledby="video-tours-heading" className="scroll-mt-24">
-      <div className="text-center mb-8">
-        <span className="badge-premium mb-3 inline-block">Video tours</span>
+      <div className="mb-8">
         <h2 id="video-tours-heading" className="text-2xl sm:text-3xl font-bold text-neutral-900">
           Watch every workspace at Spacio
         </h2>
-        <p className="mt-3 text-neutral-700 max-w-2xl mx-auto">
+        <p className="mt-3 text-neutral-700 max-w-2xl">
           Each plan has its own walkthrough. Pick the space that fits you, then book a free in-person tour.
         </p>
       </div>
 
       <div className="space-y-10">
-        {tours.map((tour, index) => (
+        {tours.map((tour) => (
           <article
             key={tour.id}
             id={tour.id === "overview" ? "video-tour" : `video-tour-${tour.id}`}
@@ -27,9 +26,6 @@ export function VideoTourLibrary() {
           >
             <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-start">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
-                  {index === 0 ? "Start here" : "Plan tour"}
-                </p>
                 <h3 className="text-xl font-bold text-neutral-900">{tour.title}</h3>
                 <p className="mt-2 text-sm text-neutral-600 leading-relaxed">{tour.description}</p>
                 {"path" in tour && tour.path ? (

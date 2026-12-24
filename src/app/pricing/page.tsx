@@ -1,79 +1,68 @@
 import Link from "next/link";
-import { HeroContactRow } from "@/components/ContactCtas";
-import { GoogleRatingLine } from "@/components/GoogleRatingLine";
-import { PlanVideoSection } from "@/components/PlanVideoSection";
-import { PLANS, priceLabel, whatsappUrl } from "@/lib/site";
+import { EnquirySection } from "@/components/EnquirySection";
+import { PageIntro } from "@/components/PageIntro";
+import { PricingTable } from "@/components/PricingTable";
 import { WA } from "@/lib/whatsapp-messages";
 
 export default function PricingPage() {
   return (
-    <div className="bg-white min-h-screen">
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24 text-center">
-        <span className="badge-premium mb-4 inline-block">Prices</span>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-neutral-900">
-          Coworking prices in Basavanagudi, Bangalore
-        </h1>
-        <p className="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
-          Day passes, dedicated desks, private cabins and virtual office at one centre near Gandhi Bazaar.
-          Meeting rooms are quoted for your date, time and headcount.
-        </p>
-        <HeroContactRow
-          className="mt-8 justify-center"
-          location="membership-hero"
-          whatsappMessage={WA.membership}
-          whatsappLabel="Check availability"
-        />
-        <GoogleRatingLine className="mt-6" />
-      </section>
+    <div className="bg-white">
+      <PageIntro
+        eyebrow="Coworking prices in Basavanagudi, Bangalore"
+        title="Clear prices for every way of working here"
+        text="“From” prices depend on the cabin that is free. Everything else is the listed price."
+      >
+        <a href="#enquire" className="btn-main">
+          Get my exact quote
+        </a>
+        <Link href="/book-tour" className="btn-line">
+          Book a private tour
+        </Link>
+      </PageIntro>
 
-      <section className="mx-auto max-w-7xl px-4 pb-16">
-        <h2 className="text-2xl font-bold text-neutral-900 text-center mb-8">
-          Explore workspace options
+      <PricingTable />
+
+      <section className="mx-auto max-w-7xl px-4 py-14 md:py-20" aria-labelledby="before-heading">
+        <h2 id="before-heading" className="text-3xl text-neutral-900 md:text-4xl">
+          Before you pay
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PLANS.map((plan) => (
-            <li
-              key={plan.id}
-              className="rounded-2xl border border-neutral-200 p-5 bg-white flex flex-col"
-            >
-              <h3 className="text-lg font-bold text-neutral-900">{plan.name}</h3>
-              <p className="mt-2 text-sm text-neutral-600 flex-1">{plan.shortDescription}</p>
-              <p className="mt-3 text-sm font-semibold text-neutral-900">{priceLabel(plan)}</p>
-              <p className="text-sm text-neutral-600">{plan.startingOption}</p>
-              <div className="mt-4 flex flex-col gap-2">
-                <Link
-                  href={plan.path}
-                  className="text-sm font-semibold text-primary hover:underline"
-                >
-                  View {plan.name.toLowerCase()} details →
-                </Link>
-                <a
-                  href={whatsappUrl(
-                    plan.id.includes("cabin")
-                      ? WA.privateCabin
-                      : plan.id === "day-pass"
-                        ? WA.dayPass
-                        : plan.id === "dedicated-desks"
-                          ? WA.dedicatedDesk
-                          : plan.id === "meeting-rooms"
-                            ? WA.meetingRoom
-                            : plan.id === "virtual-office"
-                              ? WA.virtualOffice
-                              : WA.membership
-                  )}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {plan.ctaLabel}
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <dl className="mt-6 grid gap-x-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="accent-rule py-5">
+            <dt className="font-semibold text-neutral-900">Deposit</dt>
+            <dd className="mt-1 leading-relaxed text-neutral-700">
+              Refundable when you leave, as set out in our{" "}
+              <Link href="/refund" className="underline underline-offset-4">
+                refund policy
+              </Link>
+              . Your quote will state the amount.
+            </dd>
+          </div>
+          <div className="accent-rule py-5">
+            <dt className="font-semibold text-neutral-900">Cabins and desks</dt>
+            <dd className="mt-1 leading-relaxed text-neutral-700">Monthly memberships, without a long commercial lease.</dd>
+          </div>
+          <div className="accent-rule py-5">
+            <dt className="font-semibold text-neutral-900">Meeting rooms</dt>
+            <dd className="mt-1 leading-relaxed text-neutral-700">
+              Quoted for your date and headcount. Cancel at least 24 hours before for a full refund.
+            </dd>
+          </div>
+          <div className="accent-rule py-5">
+            <dt className="font-semibold text-neutral-900">GST and day passes</dt>
+            <dd className="mt-1 leading-relaxed text-neutral-700">
+              Ask us to show GST in your quote. Day passes are not refundable once bought.
+            </dd>
+          </div>
+        </dl>
       </section>
 
-      <PlanVideoSection showAllTours />
+      <EnquirySection
+        heading="Get my exact quote"
+        text="Tell us the plan, how many people and when you want to start. We will send the full figure, with GST and any deposit shown."
+        button="Get my exact quote"
+        trackingLocation="membership-hero"
+        whatsappMessage={WA.quoteExact}
+      />
     </div>
   );
 }

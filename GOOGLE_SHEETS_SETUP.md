@@ -1,5 +1,7 @@
 # Save every website enquiry to a Google Sheet
 
+Use the Status column to follow each enquiry: New, Replied, Toured, Joined or Lost.
+
 The contact form and the tour form send each enquiry to `/api/leads`. That route passes it to a small Google
 script, which adds a row to your sheet and emails you. Until this is set up, the forms still open WhatsApp, and
 the page tells the visitor to press send there.
@@ -15,9 +17,9 @@ the page tells the visitor to press send there.
 const NOTIFY_EMAIL = '';
 
 const COLUMNS = ['Received', 'Form', 'Name', 'Phone', 'Email', 'Interested in',
-  'Tour date', 'Tour time', 'Message', 'Page', 'Status'];
+  'Tour date', 'Tour time', 'Message', 'Page', 'Came from', 'Status', 'Reason lost'];
 const KEYS = ['form', 'name', 'phone', 'email', 'interest',
-  'preferredDate', 'preferredTime', 'message', 'page'];
+  'preferredDate', 'preferredTime', 'message', 'page', 'source'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

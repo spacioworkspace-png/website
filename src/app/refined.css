@@ -1,0 +1,176 @@
+/*
+ * Shared parts of the page layout, in the site's orange theme.
+ * Colours, corners and fonts come from globals.css; nothing here changes them.
+ */
+:root {
+  --ink: #1f2937;
+  /* Orange dark enough to read as small text on white (5.2:1) */
+  --orange-ink: #c2410c;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.badge-premium {
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--orange-ink);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Calm surfaces: cards do not jump, sweep or glow. */
+.card-premium::before,
+.btn-premium::before,
+.peacock-shimmer::after {
+  display: none;
+}
+.card-premium:hover,
+.hover-lift:hover,
+.card-hover:hover {
+  transform: none;
+}
+.photo {
+  border-radius: 1rem;
+}
+
+@layer components {
+  .btn-main,
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    font-size: 1rem !important;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-main {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-main:hover {
+    border-color: var(--orange-dark);
+    background: var(--orange-dark);
+  }
+  .btn-line {
+    border-color: #d4d4d4;
+    color: var(--ink);
+  }
+  .btn-line:hover {
+    border-color: var(--primary);
+    color: var(--orange-ink);
+  }
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.enquiry-form {
+  display: grid;
+  gap: 1rem;
+}
+.enquiry-form label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+.enquiry-form label span {
+  font-weight: 400;
+  color: #525252;
+}
+.enquiry-form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #8a8a8a;
+  border-radius: 0.75rem;
+  background: #fff;
+  /* 16px stops iPhones zooming into the field */
+  font-size: 1rem;
+  color: var(--ink);
+}
+.enquiry-form ::placeholder {
+  color: #6b6b6b;
+}
+.quote-text {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+/* Rules draw across as they come into view, where the browser can do it without script. */
+.accent-rule {
+  position: relative;
+}
+.accent-rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--rule, var(--primary));
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .accent-rule::before {
+      animation: accent-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+  main :is(a, button):active {
+    transform: scale(0.985);
+  }
+}
+@keyframes accent-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The phone button bar runs edge to edge. */
+.fixed.inset-x-0 {
+  max-width: none;
+}
+nav[aria-label="Breadcrumb"] a {
+  min-width: 0;
+}

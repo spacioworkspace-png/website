@@ -1,91 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MessageCircle, Phone } from "lucide-react";
 import { MobileNav } from "./MobileNav";
-import { WorkspacesNav } from "./WorkspacesNav";
-import { CallLink, WhatsAppLink } from "./ContactCtas";
+import { HeaderContact } from "./HeaderContact";
 
-const mobileNavItems = [
-  { href: "/", label: "Home" },
-  { href: "/workspaces", label: "Workspaces" },
-  { href: "/workspaces/solo-cabin", label: "Private Cabins" },
-  { href: "/workspaces/dedicated-desks", label: "Dedicated Desks" },
-  { href: "/workspaces/day-pass", label: "Day Pass" },
-  { href: "/workspaces/virtual-office", label: "Virtual Office" },
-  { href: "/workspaces/meeting-rooms", label: "Meeting Rooms" },
+const NAV = [
+  { href: "/workspaces/solo-cabin", label: "Private cabins" },
+  { href: "/workspaces/dedicated-desks", label: "Desks" },
+  { href: "/workspaces/day-pass", label: "Day pass" },
+  { href: "/workspaces/meeting-rooms", label: "Meeting rooms" },
+  { href: "/workspaces/virtual-office", label: "Virtual office" },
+  { href: "/pricing", label: "Prices" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/about", label: "About" },
+];
+
+const MOBILE_NAV = [
+  { href: "/workspaces", label: "Find your workspace" },
+  ...NAV,
+  { href: "/gallery", label: "Gallery" },
   { href: "/locations/basavanagudi", label: "Location" },
   { href: "/contact", label: "Contact" },
-  { href: "/book-tour", label: "Schedule a Tour" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-neutral-200/50 shadow-sm">
-      <div className="mx-auto flex h-14 sm:h-16 md:h-20 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 hover:opacity-80 transition-opacity min-w-0">
+    <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/95">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 xl:h-20">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label="Spacio Workspace, home">
           <Image
             src="/spacio-icon.png"
             alt=""
             width={153}
             height={176}
-            className="h-10 sm:h-11 md:h-14 w-auto shrink-0"
+            className="h-10 w-auto shrink-0 xl:h-12"
             loading="eager"
             unoptimized
           />
-          <div className="flex flex-col min-w-0">
-            <span className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight truncate">
-              Spacio Workspace
-            </span>
-            <span className="text-[10px] sm:text-xs text-neutral-600 hidden xs:block sm:block">
-              Namma Bengaluru
-            </span>
-          </div>
+          <span className="whitespace-nowrap font-semibold leading-tight text-neutral-900">Spacio Workspace</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
-          <Link
-            href="/"
-            className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-primary rounded-xl hover:bg-primary/5 transition-colors"
-          >
-            Home
-          </Link>
-          <WorkspacesNav />
-          <Link
-            href="/about"
-            className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-primary rounded-xl hover:bg-primary/5 transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            href="/locations/basavanagudi"
-            className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-primary rounded-xl hover:bg-primary/5 transition-colors"
-          >
-            Location
-          </Link>
-          <Link
-            href="/contact"
-            className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-primary rounded-xl hover:bg-primary/5 transition-colors"
-          >
-            Contact
-          </Link>
+        <nav className="hidden items-center xl:flex" aria-label="Main">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} className="nav-link">
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
-          <Link
-            href="/book-tour"
-            className="btn-premium rounded-xl bg-primary px-5 py-2.5 text-white font-semibold text-sm hover:bg-primary/90 transition-colors shadow-md shadow-primary/20 min-h-[44px] inline-flex items-center"
-          >
-            Schedule a Tour
-          </Link>
-          <WhatsAppLink location="header_whatsapp" variant="header" />
-          <CallLink
-            location="header_call"
-            variant="inherit"
-            className="rounded-xl border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:border-primary hover:text-primary transition-colors"
+        <div className="flex items-center gap-2">
+          <HeaderContact
+            phoneIcon={<Phone className="h-5 w-5" aria-hidden />}
+            whatsappIcon={<MessageCircle className="h-5 w-5" aria-hidden />}
           />
+          <Link href="/book-tour" className="btn-main hidden !min-h-[44px] whitespace-nowrap !px-5 !text-sm lg:inline-flex">
+            Book a private tour
+          </Link>
+          <MobileNav items={MOBILE_NAV} />
         </div>
-
-        <MobileNav items={mobileNavItems} />
       </div>
     </header>
   );

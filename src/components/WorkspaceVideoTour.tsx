@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LazyPosterVideo } from "@/components/LazyPosterVideo";
-import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 
 export type VideoTourProps = {
   id?: string;
@@ -59,17 +58,6 @@ export function WorkspaceVideoTour({
           {description}
         </p>
         {meta ? <p className="text-sm font-medium text-primary">{meta}</p> : null}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-neutral-500">
-          <a href={src} download className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
-            Download tour video
-          </a>
-          <Link href="/book-tour" className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
-            Book a free in-person tour
-          </Link>
-          <a href={PHONE_HREF} className="text-primary font-medium hover:underline min-h-[44px] inline-flex items-center">
-            Call {PHONE_DISPLAY}
-          </a>
-        </div>
       </figcaption>
     </figure>
   );

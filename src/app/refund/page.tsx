@@ -15,7 +15,7 @@ export default function RefundPage() {
         <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
           Refund Policy
         </h1>
-        <p className="text-neutral-600 mb-12">Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <p className="text-neutral-600 mb-12">Last updated: 22 December 2026</p>
 
         <div className="prose prose-lg max-w-none space-y-8 text-neutral-700">
           <section>

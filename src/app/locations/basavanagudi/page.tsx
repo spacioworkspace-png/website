@@ -2,9 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, MapPin, Clock, Wifi, Phone, Mail, Building2, Users, Train } from "lucide-react";
 import { PublicTransportSection } from "@/components/PublicTransportSection";
-import { CabinDeskCompare } from "@/components/CabinDeskCompare";
 import { FaqSection } from "@/components/FaqSection";
-import { PlanVideoSection } from "@/components/PlanVideoSection";
+import { PricingTable } from "@/components/PricingTable";
 import { CallLink } from "@/components/ContactCtas";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
@@ -13,32 +12,22 @@ import { ADDRESS, EMAIL, LOCATION_FAQS, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SIT
 export const metadata = pageMeta({
   title: "Coworking near Bull Temple & Gandhi Bazaar | Spacio",
   description:
-    "Coworking near Bull Temple and Lalbagh in Basavanagudi. Private cabins, dedicated desks and meeting rooms at Spacio Workspace.",
+    "Find Spacio Workspace at Sree Devi Complex, N.A.T. Road, Basavanagudi. Directions, landmarks, hours and workspace prices in one place.",
   path: "/locations/basavanagudi",
   keywords: [...SEO_KEYWORDS.location],
   ogImage: "/images/building-exterior-sree-devi-complex.jpg",
   ogAlt: "Coworking space near Bull Temple and Lalbagh, Basavanagudi",
 });
 
-const services = [
-  { href: "/workspaces/solo-cabin", label: "Private cabins", detail: "Solo, 3-seater and 6-seater enclosed cabins" },
-  { href: "/workspaces/dedicated-desks", label: "Dedicated desks", detail: "Assigned desk with 24/7 access" },
-  { href: "/workspaces/day-pass", label: "Day pass", detail: "Flexible day access, 9 AM–7 PM" },
-  { href: "/workspaces/meeting-rooms", label: "Meeting rooms", detail: "Hourly booking for 4–12 people" },
-  { href: "/workspaces/virtual-office", label: "Virtual office", detail: "GST address and mail handling" },
-];
-
 export default function BasavanagudiLocationPage() {
   return (
     <div className="bg-white min-h-screen">
-      <section className="mx-auto max-w-7xl scroll-mt-16 px-4 py-16 md:py-20">
-        <div className="mb-10 text-center max-w-3xl mx-auto">
-          <span className="badge-premium mb-4 inline-block">Basavanagudi, Bangalore</span>
-          <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            Coworking Space in <span className="text-gradient">Basavanagudi</span>, Bangalore
-          </h1>
-          <p className="mt-4 text-lg text-neutral-700">
-            Private cabins, dedicated desks, meeting rooms and virtual office solutions for professionals, startups and growing teams in South Bangalore.
+      <section className="mx-auto max-w-7xl scroll-mt-16 px-4 py-10 md:py-16">
+        <div className="mb-8 max-w-3xl">
+          <p className="badge-premium">Address, directions and prices</p>
+          <h1 className="mt-3 text-4xl text-neutral-900 md:text-6xl">Coworking space in Basavanagudi, Bangalore</h1>
+          <p className="mt-5 text-lg text-neutral-700">
+            One centre, at Sree Devi Complex on N.A.T. Road. Close to Gandhi Bazaar, Bull Temple and Lalbagh.
           </p>
         </div>
 
@@ -122,91 +111,18 @@ export default function BasavanagudiLocationPage() {
         </div>
       </section>
 
-      <PlanVideoSection showAllTours />
-
-      <section className="mx-auto max-w-7xl px-4 pb-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
-          Why Basavanagudi
-        </h2>
-        <p className="text-neutral-700 max-w-3xl mb-8">
-          Spacio sits on N.A.T. Road in Gandhi Bazaar, a walkable South Bangalore neighbourhood.
-          Bull Temple is about five minutes away. Lalbagh Botanical Gardens is about ten minutes.
-          The Green Line metro at Lalbagh Station is roughly 2.5 km, so commutes from JP Nagar,
-          Banashankari, and the city centre do not require a Koramangala hop.{" "}
-          See{" "}
-          <Link href="/locations/jayanagar" className="font-semibold text-primary hover:underline">
-            how to reach us from Jayanagar
-          </Link>
-          .
-        </p>
-        <div className="grid sm:grid-cols-3 gap-4">
-          {[
-            { icon: MapPin, title: "Gandhi Bazaar / N.A.T. Road", desc: "Walkable South Bangalore neighbourhood, a short hop from the coworking centre." },
-            { icon: Train, title: "Lalbagh Metro", desc: "Green Line access about 8–10 minutes away by auto." },
-            { icon: Building2, title: "Bull Temple & Lalbagh", desc: "Useful landmarks when you brief a client or cab driver." },
-          ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-neutral-200 p-5">
-              <item.icon className="w-6 h-6 text-primary mb-3" />
-              <h3 className="font-bold text-neutral-900 mb-1">{item.title}</h3>
-              <p className="text-sm text-neutral-600">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
-          Who this centre suits
-        </h2>
-        <div className="grid md:grid-cols-3 gap-4">
-          {[
-            { icon: Users, title: "Professionals and consultants", desc: "A private cabin or dedicated desk for client calls without working from home." },
-            { icon: Building2, title: "Startups and small teams", desc: "3-seater and 6-seater cabins when two to six people need one lockable room." },
-            { icon: Clock, title: "South Bangalore commuters", desc: "A workspace in Basavanagudi instead of a daily trip to the CBD or Outer Ring Road." },
-          ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-neutral-200 p-5">
-              <item.icon className="w-6 h-6 text-primary mb-3" />
-              <h3 className="font-bold text-neutral-900 mb-1">{item.title}</h3>
-              <p className="text-sm text-neutral-600">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
-          Workspace plans at this location
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((service) => (
-            <Link
-              key={service.href}
-              href={service.href}
-              className="rounded-2xl border-2 border-neutral-200 p-5 hover:border-primary transition-colors"
-            >
-              <div className="font-bold text-neutral-900 mb-1">{service.label}</div>
-              <p className="text-sm text-neutral-600 mb-3">{service.detail}</p>
-              <span className="text-sm font-semibold text-primary inline-flex items-center gap-1">
-                View plan <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <PublicTransportSection />
 
-      <CabinDeskCompare />
+      <PricingTable origin="basavanagudi" />
 
-      <FaqSection items={LOCATION_FAQS} title="Basavanagudi coworking FAQ" />
-      <div className="mx-auto max-w-3xl px-4 pb-16 flex flex-wrap justify-center gap-3">
-        <Link href="/book-tour" className="rounded-xl bg-primary px-6 py-3 text-white font-semibold">
-          Book a free tour
+      <p className="mx-auto max-w-7xl px-4 pt-6 text-neutral-700">
+        Coming from further south?{" "}
+        <Link href="/locations/jayanagar" className="font-semibold text-neutral-900 underline underline-offset-4">
+          How to reach us from Jayanagar
         </Link>
-        <Link href="/contact" className="rounded-xl border-2 border-primary px-6 py-3 text-primary font-semibold">
-          Contact
-        </Link>
-      </div>
+      </p>
+
+      <FaqSection items={LOCATION_FAQS} title="Before you set off" />
     </div>
   );
 }

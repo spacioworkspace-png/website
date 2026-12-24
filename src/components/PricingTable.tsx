@@ -1,52 +1,68 @@
 import Link from "next/link";
-import { PLANS, priceLabel, whatsappUrl } from "@/lib/site";
-import { WA } from "@/lib/whatsapp-messages";
+import { WhatsAppLink } from "@/components/ContactCtas";
+import { PLANS, priceLabel } from "@/lib/site";
+import { whatsappMessageForPlan } from "@/lib/whatsapp-messages";
 
-export function PricingTable() {
+const SEATS: Record<string, number> = { "three-seater-cabin": 3, "six-seater-cabin": 6 };
+
+/** Every plan and price in one table. On phones the hours move under the plan name. */
+export function PricingTable({ origin = "pricing" }: { origin?: string }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-4" aria-labelledby="plans-table-heading">
-      <h2 id="plans-table-heading" className="text-2xl font-bold text-neutral-900 mb-4">
-        Plans at a glance
+    <section className="mx-auto max-w-7xl px-4" aria-labelledby="plans-table-heading">
+      <h2 id="plans-table-heading" className="sr-only">
+        All prices
       </h2>
-      <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm border-collapse">
-        <thead>
-          <tr className="border-b border-neutral-200">
-            <th className="p-4 font-semibold">Workspace</th>
-            <th className="p-4 font-semibold">Start with</th>
-            <th className="p-4 font-semibold">Fits</th>
-            <th className="p-4 font-semibold">Access</th>
-            <th className="p-4 font-semibold">Price</th>
-            <th className="p-4 font-semibold">Next step</th>
+      <table className="w-full border-collapse text-left">
+        <thead className="border-b-2 border-primary text-sm text-neutral-900">
+          <tr>
+            <th scope="col" className="py-3 pr-4 font-semibold">Workspace</th>
+            <th scope="col" className="hidden py-3 pr-4 font-semibold md:table-cell">For</th>
+            <th scope="col" className="hidden py-3 pr-4 font-semibold md:table-cell">Access</th>
+            <th scope="col" className="py-3 pr-4 font-semibold">Price</th>
+            <th scope="col" className="hidden py-3 font-semibold sm:table-cell">Ask</th>
           </tr>
         </thead>
         <tbody>
-          {PLANS.map((plan) => (
-            <tr key={plan.id} className="border-b border-neutral-100">
-              <td className="p-4">
-                <Link href={plan.path} className="font-semibold text-primary hover:underline">
-                  {plan.name}
-                </Link>
-              </td>
-              <td className="p-4 text-neutral-600">{plan.startingOption}</td>
-              <td className="p-4 text-neutral-600">{plan.capacity}</td>
-              <td className="p-4 text-neutral-600">{plan.access}</td>
-              <td className="p-4 text-neutral-600">{priceLabel(plan)}</td>
-              <td className="p-4">
-                <a
-                  href={whatsappUrl(WA.membership)}
-                  className="font-semibold text-primary hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Enquire
-                </a>
-              </td>
-            </tr>
-          ))}
+          {PLANS.map((plan) => {
+            const seats = SEATS[plan.id];
+            return (
+              <tr key={plan.id} className="border-b border-neutral-200 align-top">
+                <th scope="row" className="py-4 pr-4 font-normal">
+                  <Link
+                    href={plan.path}
+                    className="inline-flex min-h-[32px] items-center text-lg font-semibold text-neutral-900 underline decoration-primary decoration-2 underline-offset-4"
+                  >
+                    {plan.name}
+                  </Link>
+                  <span className="block text-sm text-neutral-600 md:hidden">
+                    {plan.capacity}. {plan.access}.
+                  </span>
+                </th>
+                <td className="hidden py-5 pr-4 text-neutral-700 md:table-cell">{plan.capacity}</td>
+                <td className="hidden py-5 pr-4 text-neutral-700 md:table-cell">{plan.access}</td>
+                <td className="py-5 pr-4 font-semibold text-neutral-900">
+                  {priceLabel(plan)}
+                  {seats && plan.price ? (
+                    <span className="block text-sm font-normal text-neutral-600">
+                      About ₹{Math.round(plan.price.amount / seats).toLocaleString("en-IN")} a seat
+                    </span>
+                  ) : null}
+                </td>
+                <td className="hidden py-2 sm:table-cell">
+                  <WhatsAppLink
+                    location={`${origin}-${plan.id}`}
+                    message={whatsappMessageForPlan(plan.id)}
+                    variant="inherit"
+                    className="font-medium text-[#0f7a43] hover:underline"
+                  >
+                    WhatsApp
+                  </WhatsAppLink>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
-      </div>
     </section>
   );
 }

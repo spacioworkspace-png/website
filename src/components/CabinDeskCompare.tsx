@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { getPlan, priceLabel } from "@/lib/site";
 
 export function CabinDeskCompare() {
@@ -7,12 +6,12 @@ export function CabinDeskCompare() {
   const desk = getPlan("dedicated-desks");
 
   return (
-    <section className="py-16 bg-neutral-50">
-      <div className="mx-auto max-w-5xl px-4">
-        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3 text-center">
+    <section className="mt-14 bg-neutral-50 py-14 md:mt-20 md:py-20">
+      <div className="mx-auto max-w-7xl px-4">
+        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3">
           Private cabin or dedicated desk?
         </h2>
-        <p className="text-neutral-600 text-center max-w-2xl mx-auto mb-8">
+        <p className="text-neutral-600 max-w-2xl mb-8">
           Both are at Spacio Basavanagudi with 1Gbps internet and 24/7 access. Pick the enclosed cabin if you need a door. Pick the desk if you want a reserved seat in a shared bay.
         </p>
         <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
@@ -55,21 +54,6 @@ export function CabinDeskCompare() {
               </tr>
             </tbody>
           </table>
-        </div>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/workspaces/solo-cabin"
-            className="rounded-xl bg-primary px-5 py-3 text-white font-semibold inline-flex items-center gap-2"
-          >
-            View private cabins
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/workspaces/dedicated-desks"
-            className="rounded-xl border-2 border-primary px-5 py-3 text-primary font-semibold"
-          >
-            View dedicated desks
-          </Link>
         </div>
       </div>
     </section>

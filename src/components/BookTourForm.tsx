@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Clock, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
@@ -36,12 +35,8 @@ export function BookTourForm() {
   };
 
   return (
-    <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-      <motion.div
-        initial={false}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        className="card-premium rounded-2xl border-2 border-primary/20 p-8 bg-white"
+    <div className="grid md:grid-cols-2 gap-8">
+      <div className="card-premium rounded-2xl border-2 border-primary/20 p-8 bg-white"
       >
         <h2 className="text-2xl font-bold text-neutral-900 mb-6">Tour Details</h2>
         <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
@@ -162,9 +157,9 @@ export function BookTourForm() {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="btn-premium w-full rounded-xl bg-primary px-6 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70 disabled:cursor-wait min-h-[52px]"
+            className="w-full rounded-xl bg-primary px-6 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70 disabled:cursor-wait min-h-[52px]"
           >
-            {submitting ? "Opening WhatsApp…" : "Book Free Tour via WhatsApp"}
+            {submitting ? "Sending…" : "Request this time"}
             {!submitting ? <ArrowRight className="w-5 h-5" aria-hidden /> : null}
           </button>
           <CallLink
@@ -172,16 +167,12 @@ export function BookTourForm() {
             className="w-full rounded-xl border-2 border-primary/30 px-6 py-4 text-base font-semibold"
             variant="outline"
           >
-            Or Call Us to Book
+            Or call us
           </CallLink>
         </form>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={false}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        className="space-y-6"
+      <div className="space-y-6"
       >
         <div className="card-premium rounded-2xl border-2 border-primary/20 p-6 bg-gradient-to-br from-primary/5 to-white">
           <h3 className="text-xl font-bold text-neutral-900 mb-4">What to Expect</h3>
@@ -227,7 +218,7 @@ export function BookTourForm() {
             About 15 to 20 minutes. Stay longer if you have more questions.
           </p>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

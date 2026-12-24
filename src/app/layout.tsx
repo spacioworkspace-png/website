@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import "./refined.css";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -118,6 +120,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Header />
+        <Breadcrumbs />
         <Suspense fallback={null}>
           <DeferredWidgets />
         </Suspense>

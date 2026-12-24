@@ -6,7 +6,7 @@ import { SITE_FAQS } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Contact Spacio Workspace | Basavanagudi, Bangalore",
   description:
-    "Contact Spacio Workspace for office space in Basavanagudi. Call, WhatsApp or visit No 7, Sree Devi Complex, N.A.T. Road — near Bull Temple and Lalbagh.",
+    "Call or WhatsApp +91 70227 80310 about a cabin, desk, meeting room or virtual office at Spacio Workspace, N.A.T. Road, Basavanagudi.",
   path: "/contact",
   keywords: [...SEO_KEYWORDS.location],
 });

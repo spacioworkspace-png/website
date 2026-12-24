@@ -98,7 +98,7 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <PlanVideoSection showAllTours />
+      <PlanVideoSection />
     </div>
   );
 }

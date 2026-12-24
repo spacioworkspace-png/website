@@ -35,7 +35,9 @@ export function CustomerTestimonialVideo({
     >
       {showStoryHeading ? (
         <header className="mb-4">
-          <h3 className="text-lg font-bold text-neutral-900">Customer story</h3>
+          <h3 id={titleId} className="quote-text text-neutral-900">
+            “{testimonial.quote}”
+          </h3>
           {byline ? (
             <p className="mt-1 text-base font-semibold text-neutral-900">{byline}</p>
           ) : null}
@@ -88,11 +90,6 @@ export function CustomerTestimonialVideo({
         </div>
 
         <figcaption className="mt-3 space-y-3">
-          <p id={titleId} className="text-base font-semibold text-neutral-900">
-            {testimonial.title}
-          </p>
-          <p className="text-sm text-neutral-600 leading-relaxed">{testimonial.description}</p>
-
           <details className="group rounded-xl border border-neutral-200 bg-neutral-50/80">
             <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-neutral-900 min-h-[44px] flex items-center justify-between [&::-webkit-details-marker]:hidden">
               Read transcript

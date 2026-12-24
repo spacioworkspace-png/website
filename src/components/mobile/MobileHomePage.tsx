@@ -125,7 +125,7 @@ export function MobileHomePage() {
               <h3 className="m-serif mt-5 text-2xl text-[var(--m-navy)]">{space.title}</h3>
               <p className="mt-2 m-body">{space.description}</p>
               <div className="mt-5 flex flex-col gap-2.5">
-                <Link href={space.href} className="m-btn m-btn-navy w-full">
+                <Link href={space.href} className="m-btn m-btn-main w-full">
                   {space.cta}
                 </Link>
                 <a
@@ -242,7 +242,7 @@ export function MobileHomePage() {
           />
         </div>
         <div className="mt-5 flex flex-col gap-2.5">
-          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="m-btn m-btn-navy w-full">
+          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="m-btn m-btn-main w-full">
             Get Directions
           </a>
           <Link href="/locations/basavanagudi" className="m-btn m-btn-outline w-full">

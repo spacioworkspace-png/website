@@ -1,219 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Camera, Building2, MapPin } from "lucide-react";
+import { CallLink } from "@/components/ContactCtas";
+import { PageIntro } from "@/components/PageIntro";
 import { VideoTourLibrary } from "@/components/VideoTourLibrary";
-import { ContactCtaPair } from "@/components/ContactCtas";
+
+const PHOTOS = [
+  { file: "office-corridor-glass-partitions", caption: "The cabin corridor", alt: "Corridor of glass-walled cabins under a lit wooden ceiling", wide: true },
+  { file: "workspace-orange-screens", caption: "Dedicated desks", alt: "Marble-topped desks with orange screens beside frosted glass cabins" },
+  { file: "solo-cabin-workspace", caption: "Solo cabin", alt: "Solo cabin with a wooden desk, high-back chair and etched glass wall" },
+  { file: "workspace-numbered-cabins", caption: "Single desk in a cabin", alt: "Single desk with a green screen inside a glass cabin" },
+  { file: "3-seater-cabin-orange-screens", caption: "3-seater cabin", alt: "Cabin with a long white desk, green screens and three chairs" },
+  { file: "6-seater-cabin-workspace", caption: "6-seater cabin", alt: "Team cabin with six chairs and orange desk screens" },
+  { file: "meeting-room-frosted-glass", caption: "Meeting room", alt: "Meeting room with a wall screen, whiteboard and a long table" },
+  { file: "workspace-yellow-green-walls", caption: "Shared workspace", alt: "Glass-walled cabins in the shared workspace" },
+  { file: "water-fountain-ganesha-green-wall", caption: "Water feature", alt: "Water feature with a Ganesha idol against a green wall" },
+  { file: "spacio-sign-green-wall", caption: "The green wall", alt: "Spacio Workspace sign on a wall of green leaves" },
+  { file: "building-exterior-sree-devi-complex", caption: "Sree Devi Complex, N.A.T. Road", alt: "Sree Devi Complex seen from the street" },
+];
+
 export default function GalleryPage() {
-  const galleryCategories = [
-    {
-      title: "Private Cabins",
-      description: "Solo, 3-seater, and 6-seater private cabins",
-      count: 7,
-    },
-    {
-      title: "Dedicated Desks",
-      description: "Personal workspace areas",
-      count: 1,
-    },
-    {
-      title: "Meeting Rooms",
-      description: "Professional meeting and conference spaces",
-      count: 1,
-    },
-    {
-      title: "Common Areas",
-      description: "Lounge, kitchen, and collaboration spaces",
-      count: 2,
-    },
-    {
-      title: "Amenities",
-      description: "Modern facilities and infrastructure",
-      count: 2,
-    },
-    {
-      title: "Location",
-      description: "Basavanagudi neighborhood views",
-      count: 2,
-    },
-  ];
-
   return (
-    <div className="bg-white min-h-screen">
-      {/* Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh opacity-30" />
-        <div className="relative z-10 text-center">
-          <span className="badge-premium mb-4 inline-block">Photo Gallery</span>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mt-4">
-            Explore Our <span className="text-gradient">Premium Space</span>
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-neutral-700 max-w-2xl mx-auto">
-            The private cabins, dedicated desks, meeting room and shared areas at our coworking space in Basavanagudi, Bangalore. Every photo was taken at the centre you will visit.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
-              href="https://wa.me/917022780310?text=I'd like to book a free tour to see Spacio Workspace in person"
-              className="btn-premium inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 text-white font-semibold text-lg hover:bg-primary/90 transition-all duration-300 shadow-xl hover:scale-105"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Book Free Tour
-              <ArrowRight className="w-5 h-5" />
-            </a>
-            <a
-              href="tel:+917022780310"
-              className="rounded-xl border-2 border-primary/30 px-8 py-4 font-semibold text-neutral-900 hover:border-primary hover:bg-primary/5 transition-all duration-300"
-            >
-              Call Now
-            </a>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white">
+      <PageIntro
+        eyebrow="Photos of our office space in Basavanagudi, Bangalore"
+        title="The space, as it is"
+        text="Every photo was taken at the centre you will visit. Private cabins start at ₹8,500 a month and a dedicated desk is ₹4,000."
+      >
+        <Link href="/book-tour" className="btn-main">
+          Book a private tour
+        </Link>
+        <CallLink location="gallery-cta" variant="inherit" className="btn-line" />
+      </PageIntro>
 
-      {/* Gallery Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {galleryCategories.map((category) => (
-            <div
-              key={category.title}
-              className="card-premium rounded-xl border-2 border-neutral-200 p-4 text-center bg-white hover:border-primary transition-all duration-300 cursor-pointer"
-            >
-              <Camera className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-bold text-neutral-900 mb-1 text-sm">{category.title}</h3>
-              <p className="text-xs text-neutral-600 mb-2">{category.description}</p>
-              <span className="text-xs text-primary font-semibold">{category.count === 1 ? "1 photo" : `${category.count} photos`}</span>
-            </div>
+      <section className="mx-auto max-w-7xl px-4" aria-label="Photos">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9">
+          {PHOTOS.map((photo, i) => (
+            <li key={photo.file} className={photo.wide ? "col-span-2" : ""}>
+              <figure>
+                <div className={`photo relative overflow-hidden bg-neutral-100 ${photo.wide ? "aspect-[16/9]" : "aspect-[4/3]"} ${photo.wide ? "" : "md:aspect-[8/9.3]"}`}>
+                  <Image
+                    src={`/images/${photo.file}.jpg`}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    quality={68}
+                    sizes={photo.wide ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 50vw, 33vw"}
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm text-neutral-700">{photo.caption}</figcaption>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Photo Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[
-            { src: "/images/office-corridor-glass-partitions.jpg", category: "Common Areas", alt: "Modern office corridor with glass partitions" },
-            { src: "/images/workspace-orange-screens.jpg", category: "Private Cabins", alt: "Workspace with orange privacy screens" },
-            { src: "/images/workspace-green-screens.jpg", category: "Dedicated Desks", alt: "Workspace with green privacy screens" },
-            { src: "/images/meeting-room-frosted-glass.jpg", category: "Meeting Rooms", alt: "Professional meeting room with frosted glass" },
-            { src: "/images/water-fountain-ganesha-green-wall.jpg", category: "Amenities", alt: "Vastu-compliant water fountain with Ganesha" },
-            { src: "/images/modern-bathroom-wash-area.jpg", category: "Amenities", alt: "Modern bathroom and wash area amenities" },
-            { src: "/images/workspace-yellow-green-walls.jpg", category: "Private Cabins", alt: "Modern workspace with colorful walls" },
-            { src: "/images/workspace-numbered-cabins.jpg", category: "Private Cabins", alt: "Private numbered cabins at Spacio Workspace" },
-            { src: "/images/spacio-sign-green-wall.jpg", category: "Location", alt: "Spacio Workspace sign on green plant wall" },
-            { src: "/images/building-exterior-sree-devi-complex.jpg", category: "Location", alt: "Spacio Workspace building exterior" },
-            { src: "/images/solo-cabin-workspace.jpg", category: "Private Cabins", alt: "Solo cabin workspace" },
-            { src: "/images/3-seater-cabin-orange-screens.jpg", category: "Private Cabins", alt: "3-seater cabin with orange screens" },
-            { src: "/images/6-seater-cabin-workspace.jpg", category: "Private Cabins", alt: "6-seater cabin workspace" },
-            { src: "/images/hero-solo-cabin.jpg", category: "Private Cabins", alt: "Premium solo cabin interior at Spacio" },
-            { src: "/images/spacio-hero.jpg", category: "Common Areas", alt: "Spacio Workspace interior overview" },
-          ].map((img) => (
-            <div
-              key={`${img.category}-${img.src}`}
-              className="card-premium aspect-square w-full rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-neutral-50 ring-2 ring-neutral-200 overflow-hidden group cursor-pointer relative hover:scale-105 transition-transform duration-300"
-            >
-              <Image 
-                src={img.src} 
-                alt={img.alt}
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-300"
-                loading="lazy"
-                quality={75}
-                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                <Camera className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                <p className="text-white text-sm font-semibold">{img.category}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Workspace video tours */}
-      <section className="mx-auto max-w-7xl px-4 py-12 md:py-20">
+      <section className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <VideoTourLibrary />
-      </section>
-
-      {/* Location Photos */}
-      <section className="mx-auto max-w-7xl px-4 py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-neutral-900 mb-4">
-            Our <span className="text-gradient">Location</span>
-          </h2>
-          <p className="text-lg text-neutral-700 max-w-2xl mx-auto">
-            On N.A.T. Road in Basavanagudi, near Bull Temple, Lalbagh and Gandhi Bazaar.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-4">
-          {[
-            { src: "/images/building-exterior-sree-devi-complex.jpg", title: "Sree Devi Complex", desc: "Spacio Workspace Building" },
-            { src: "/images/spacio-sign-green-wall.jpg", title: "Spacio Entrance", desc: "Find your true space" },
-            { src: "/images/office-corridor-glass-partitions.jpg", title: "Modern Interior", desc: "The cabin corridor" },
-          ].map((img) => (
-            <div
-              key={`location-${img.src}`}
-              className="card-premium aspect-video w-full rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-neutral-50 ring-2 ring-neutral-200 overflow-hidden group cursor-pointer relative hover:scale-105 transition-transform duration-300"
-            >
-              <Image 
-                src={img.src} 
-                alt={img.title}
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-300"
-                loading="lazy"
-                quality={75}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-                <p className="text-white font-semibold">{img.title}</p>
-                <p className="text-white/90 text-sm">{img.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <div className="card-premium rounded-3xl border-2 border-primary/20 p-12 bg-gradient-to-br from-primary/5 to-white">
-          <h2 className="text-4xl font-bold text-neutral-900 mb-4">
-            Ready to See It in Person?
-          </h2>
-          <p className="text-xl text-neutral-700 mb-8 max-w-2xl mx-auto">
-            Photos only tell you so much. Come and hear how quiet the cabins are. A tour is free and takes about 15 to 20 minutes.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <ContactCtaPair
-              location="gallery-cta"
-              whatsappMessage="I'd like to book a free tour to see Spacio Workspace in person"
-              whatsappLabel="WhatsApp to Book Tour"
-              callLabel="Call Us"
-            />
-            <Link
-              href="/book-tour"
-              className="rounded-xl border-2 border-primary/30 px-8 py-4 font-semibold text-neutral-900 hover:border-primary hover:bg-primary/5 transition-all duration-300 inline-flex items-center min-h-[44px]"
-            >
-              Book Online
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SEO Content */}
-      <section className="mx-auto max-w-4xl px-4 pb-20">
-        <div className="prose prose-lg max-w-none text-neutral-700 leading-relaxed">
-          <h2 className="text-2xl font-bold text-neutral-900 mb-6">
-            What the photos show
-          </h2>
-          <p className="mb-4">
-            These photos show the <strong>private cabins</strong> (solo, 3-seater and 6-seater), <strong>dedicated desks</strong>,
-            the <strong>meeting room</strong> and the shared areas at Spacio Workspace in Basavanagudi, Bangalore.
-          </p>
-          <p>
-            Private cabins start at ₹8,500 a month and a dedicated desk is ₹4,000 a month. To see them in person,
-            book a free tour, WhatsApp us or call +91 70227 80310.
-          </p>
-        </div>
       </section>
     </div>
   );

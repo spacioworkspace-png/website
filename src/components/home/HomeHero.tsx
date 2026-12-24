@@ -33,17 +33,17 @@ export function HomeHero() {
             <Link href="/book-tour" className={styles.primaryCta}>
               Book a private tour
             </Link>
-            <Link href="/workspaces" className={styles.secondaryCta}>
+            <Link href="#explore" className={styles.secondaryCta}>
               Find your workspace
             </Link>
           </div>
 
           <div className={styles.contactCtas}>
-            <CallLink location="home_hero_call" className={styles.secondaryCta} variant="inherit" />
+            <CallLink location="home_hero_call" className={styles.contactLink} variant="inherit" />
             <WhatsAppLink
               location="home_hero_whatsapp"
               message={WA.general}
-              className={styles.secondaryCta}
+              className={styles.contactLink}
               variant="inherit"
             />
           </div>
@@ -63,10 +63,17 @@ export function HomeHero() {
               quality={68}
               sizes="(max-width: 1023px) 100vw, 55vw"
             />
-            <figcaption className={styles.locationCard}>
-              <span className={styles.locationCardTitle}>Spacio Workspace</span>
-              <span className={styles.locationCardSub}>Basavanagudi · Bangalore</span>
-            </figcaption>
+            {/* Frosted cabin doors that slide open once. Hidden when motion is reduced. */}
+            <span className={`${styles.door} ${styles.doorLeft}`} aria-hidden="true">
+              <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+                <path pathLength={1} d="M0 190 L250 90 L320 0 M250 90 L400 420 M0 560 L190 480 L250 90 M190 480 L400 800" />
+              </svg>
+            </span>
+            <span className={`${styles.door} ${styles.doorRight}`} aria-hidden="true">
+              <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+                <path pathLength={1} d="M400 120 L180 260 L90 0 M180 260 L0 420 M180 260 L300 610 L400 560 M300 610 L120 800" />
+              </svg>
+            </span>
           </figure>
         </div>
       </div>

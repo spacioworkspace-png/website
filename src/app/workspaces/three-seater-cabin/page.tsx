@@ -1,13 +1,12 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
-import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: "3-Seater Office Cabin in Basavanagudi, Bangalore | Spacio",
+  title: "3-Seater Office Cabin in Basavanagudi from ₹16,000 | Spacio",
   description:
-    `3-seater private cabin in Basavanagudi, Bangalore, ${priceInText("three-seater-cabin")}. Lockable, 24/7 access, for co-founders and small teams. Book a free tour.`,
+    "A lockable office for up to three people in Basavanagudi, from ₹16,000 a month. 24/7 access and 1 Gbps internet. Check if a cabin is free.",
   path: "/workspaces/three-seater-cabin",
   keywords: [...SEO_KEYWORDS.privateCabin],
   ogImage: "/images/3-seater-cabin-orange-screens.jpg",
@@ -18,50 +17,26 @@ export default function ThreeSeaterCabinPage() {
   return (
     <ServicePageShell
       planId="three-seater-cabin"
-      eyebrow="Private Cabins · 3-Seater"
+      selector={[
+        { href: "/workspaces/solo-cabin", label: "For one" },
+        { href: "/workspaces/three-seater-cabin", label: "Up to three", current: true },
+        { href: "/workspaces/six-seater-cabin", label: "Up to six" },
+      ]}
+      eyebrow="Private cabins at Spacio Workspace"
       title="3-seater office cabin in Basavanagudi, Bangalore"
-      tagline="A private cabin for partners and small teams."
-      lead="Room for up to three people in an enclosed cabin — suited to co-founders, boutique agencies and partner practices in Basavanagudi. Availability is limited."
+      lead="One lockable room for co-founders, a small practice or a partner team. About ₹5,333 a seat."
       heroImage="/images/3-seater-cabin-orange-screens.jpg"
-      heroImageAlt="3-seater cabin at Spacio Workspace"
+      heroImageAlt="Cabin with a long white desk, green screens and three chairs"
       trackingLocation="three-seater-cabin-hero"
-      whatsappMessage={WA.privateCabin}
-      highlights={["Up to 3 people", "Enclosed cabin", "24/7 member access"]}
-      features={[
-        { title: "Team-scale privacy", description: "A lockable cabin for three — collaborate without an open bay." },
-        { title: "Professional presence", description: "Host clients and partners in a composed private room." },
-        { title: "1Gbps internet", description: "Shared connectivity that supports calls and creative work." },
-        { title: "24/7 access", description: "Member access around the clock for cabin teams." },
-        { title: "Storage", description: "Space for team essentials inside the cabin." },
-        { title: "Meeting rooms nearby", description: "Book larger rooms when you need more seats." },
-      ]}
-      storyTitle="A compact HQ in South Bengaluru."
-      storyBody={[
-        "The 3-seater cabin is for teams that have outgrown a single desk but do not need a large commercial lease.",
-        "See solo and 6-seater options if your headcount differs — we will help you choose on a tour.",
-      ]}
-      storyBullets={[
-        "Private cabin for up to three",
-        "Basavanagudi location",
-        "Monthly membership",
-      ]}
-      storyImage="/images/workspace-yellow-green-walls.jpg"
-      storyImageAlt="Cabin interiors at Spacio Workspace"
-      termsTitle="Limited cabin inventory"
-      termsBody="The final price depends on the cabin. Ask us which 3-seater cabins are free now."
-      termsFacts={["Capacity: 3", "Private cabin", "24/7 access", "Basavanagudi"]}
-      audiences={[
-        { title: "Co-founders", description: "A shared private room to build and meet from." },
-        { title: "Agencies", description: "A boutique team base with room for collaboration." },
-        { title: "Professional partners", description: "CAs, lawyers and consultants working as a small practice." },
-      ]}
-      ctaTitle="Enquire about a 3-seater cabin"
-      ctaBody="WhatsApp our team or schedule a private tour."
-      related={[
-        { href: "/workspaces/solo-cabin", label: "Solo cabin" },
-        { href: "/workspaces/six-seater-cabin", label: "6-seater cabin" },
-        { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
-      ]}
+      whatsappMessage={WA.threeSeater}
+      main="Check 3-seater availability"
+      second={{"href": "/book-tour", "label": "Book a private tour"}}
+      bodyTitle="Three of you, one door"
+      body={["Enough room to work side by side and talk freely, without sharing a floor with strangers or signing a long commercial lease."]}
+      included={["A lockable cabin for up to three", "24/7 access with secure entry", "1 Gbps internet", "Monthly membership"]}
+      quoteId="people"
+      form={{"heading": "Is a 3-seater free?", "text": "The final price depends on the cabin. Tell us when you want to start.", "need": "3-seater cabin", "hint": "For example: from the first of next month"}}
+      related={[{"href": "/workspaces/solo-cabin", "label": "All cabin sizes"}, {"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}, {"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}]}
     />
   );
 }

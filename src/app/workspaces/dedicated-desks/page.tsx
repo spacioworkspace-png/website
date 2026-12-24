@@ -2,68 +2,40 @@ import { CabinDeskCompare } from "@/components/CabinDeskCompare";
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
-import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
   title: "Dedicated Desks in Basavanagudi, Bangalore | Spacio",
   description:
-    `Your own desk in Basavanagudi, South Bangalore at ${priceInText("dedicated-desks")}, with locker, 1Gbps internet and 24/7 access. Book a free tour or call.`,
+    "Your own desk and locker in Basavanagudi for ₹4,000 a month, with 24/7 access and 1 Gbps internet. Visit first or try a ₹200 day pass.",
   path: "/workspaces/dedicated-desks",
   keywords: [...SEO_KEYWORDS.dedicatedDesk],
   ogImage: "/images/workspace-orange-screens.jpg",
-  ogAlt: "Dedicated desk coworking space in Basavanagudi",
+  ogAlt: "Dedicated desks at Spacio Workspace Basavanagudi",
 });
 
 export default function DedicatedDesksPage() {
   return (
     <ServicePageShell
       planId="dedicated-desks"
-      eyebrow="Dedicated Desks · Basavanagudi"
-      title="Dedicated desks in Basavanagudi, Bangalore"
-      tagline="A consistent workspace for your everyday routine."
-      lead="Your assigned desk at Spacio — ergonomic seating, storage and 24/7 member access — for professionals who want rhythm without a private cabin lease."
+      eyebrow="Dedicated desks in Basavanagudi, Bangalore"
+      title="A desk in Basavanagudi that is yours every morning"
+      lead="Your own desk and locker, with access at any hour."
       heroImage="/images/workspace-orange-screens.jpg"
-      heroImageAlt="Dedicated desks at Spacio Workspace Basavanagudi"
+      heroImageAlt="Marble-topped desks with orange screens beside frosted glass cabins"
       trackingLocation="dedicated-desks-hero"
       whatsappMessage={WA.dedicatedDesk}
-      highlights={["Assigned seat", "Locker storage", "24/7 member access"]}
-      features={[
-        { title: "Your fixed desk", description: "An assigned seat you can return to each day, with space for your setup." },
-        { title: "Secure storage", description: "Locker / pedestal storage so you can leave essentials overnight." },
-        { title: "24/7 member access", description: "Cabin and dedicated-desk members can access the centre around the clock." },
-        { title: "1Gbps internet", description: "Reliable fibre for video calls, design files and development work." },
-        { title: "Professional setting", description: "A composed shared bay suited to everyday client-ready work." },
-        { title: "South Bengaluru base", description: "Basavanagudi location with easy links across the south of the city." },
-      ]}
-      storyTitle="Everyday focus, without the overhead of a full office."
-      storyBody={[
-        "Dedicated desks suit consultants, freelancers and remote employees who want consistency: the same seat, the same rhythm, and a professional address to work from.",
-        "Prefer a door and full privacy? Compare with our private cabins on a tour — inventory is limited.",
-      ]}
-      storyBullets={[
-        "Assigned desk with ergonomic seating",
-        "High-speed internet and common amenities",
-        "Monthly membership",
-      ]}
-      storyImage="/images/workspace-numbered-cabins.jpg"
-      storyImageAlt="Numbered workspace bays at Spacio"
-      termsTitle="Simple monthly membership"
-      termsBody="Your desk, locker and 24/7 access on a monthly membership. Ask us about current availability, GST and any deposit on WhatsApp or during a tour."
-      termsFacts={["Assigned seat", "Locker storage", "24/7 member access", "Basavanagudi centre"]}
-      audiences={[
-        { title: "Consultants & freelancers", description: "A reliable daily base with storage and professional surroundings." },
-        { title: "Remote employees", description: "Structure and connectivity without renting a full private office." },
-        { title: "Growing independents", description: "Ready for a desk now, with a clear path to a cabin later if needed." },
-      ]}
-      ctaTitle="Ready for your dedicated desk?"
-      ctaBody="Enquire for availability or schedule a tour to see the floor in person."
-      related={[
-        { href: "/workspaces/solo-cabin", label: "Private cabins" },
-        { href: "/workspaces/day-pass", label: "Day pass" },
-        { href: "/workspaces/virtual-office", label: "Virtual office" },
-      ]}
-      afterVideo={<CabinDeskCompare />}
-    />
+      main="Check desk availability"
+      second={{"href": "/workspaces/day-pass", "label": "Try a day first, ₹200"}}
+      bodyTitle="Less than a day pass"
+      body={["Your setup stays put. Lock your things away. Come back tomorrow and carry on.", "Spread over 30 days, that is about ₹133 a day, less than our ₹200 day pass. If you come in more than 20 days a month, the desk costs less."]}
+      included={["Your own assigned desk", "A locker", "24/7 access with secure entry", "1 Gbps internet", "Monthly membership"]}
+      note={{"title": "Good to know:", "text": "The desk is in a shared area. If you spend most of the day on calls, look at a solo cabin."}}
+      quoteId="desk"
+      form={{"heading": "Ask which desks are free", "text": "Tell us when you want to start. You can sit at the desk before you decide.", "need": "Dedicated desk", "hint": "For example: from Monday"}}
+      related={[{"href": "/workspaces/solo-cabin", "label": "Private cabins"}, {"href": "/workspaces/day-pass", "label": "Day pass"}, {"href": "/workspaces/virtual-office", "label": "Virtual office"}]}
+    >
+      <CabinDeskCompare />
+    </ServicePageShell>
   );
 }

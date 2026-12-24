@@ -216,11 +216,11 @@ export const PLANS: Plan[] = [
     faqs: [
       {
         q: "Are meeting rooms available at Spacio Workspace?",
-        a: "Yes. Meeting rooms for about 4 to 12 people include AV for hybrid calls. WhatsApp us to check availability and booking details.",
+        a: "Yes. Meeting rooms for about 4 to 12 people have a screen for video calls and a whiteboard. WhatsApp us to check a time.",
       },
       {
         q: "How do I book a meeting room in Basavanagudi?",
-        a: "Rooms are booked by the hour. Send us your date, time and headcount on WhatsApp or call +91 70227 80310 to confirm a slot.",
+        a: "Rooms are booked by the hour. Send us your date, time and headcount on WhatsApp or call +91 70227 80310 to confirm a slot. Cancel at least 24 hours before for a full refund.",
       },
     ],
   },
@@ -241,11 +241,11 @@ export const PLANS: Plan[] = [
     faqs: [
       {
         q: "Do you provide virtual office services?",
-        a: "Yes. The virtual office plan includes a GST/ROC-ready Basavanagudi address plus mail handling. Contact us for current plan details.",
+        a: "Yes. The virtual office plan gives you a Basavanagudi business address and handles your mail. Ask us for the document list before you pay.",
       },
       {
         q: "Can I use Spacio for GST registration in Bangalore?",
-        a: "The virtual office provides a business address in Basavanagudi, Bengaluru 560004 that members commonly use for GST, ROC and mail. Confirm documentation needs with our team before applying.",
+        a: "Virtual office members commonly use it for GST and company paperwork. The authorities decide on approval, so nobody can guarantee it. Ask for our document list first.",
       },
     ],
   },
@@ -282,7 +282,7 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I book a meeting room?",
-    a: "Yes. Meeting rooms for roughly 4–12 people are available with AV for hybrid calls. Enquire for booking slots.",
+    a: "Yes. Rooms for about 4 to 12 people are booked by the hour, with a screen and whiteboard. Send your date, time and headcount. Cancel at least 24 hours before for a full refund.",
   },
   {
     q: "Can I visit before booking?",
@@ -290,7 +290,7 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I reach Spacio from Jayanagar?",
-    a: "Spacio is a short ride from Jayanagar into Basavanagudi via N.A.T. Road / Gandhi Bazaar. Autos, cabs and BMTC buses connect the neighbourhoods throughout the day. The centre is about 2.5 km from Lalbagh Metro (Green Line).",
+    a: "Spacio is a short ride from Jayanagar into Basavanagudi via N.A.T. Road / Gandhi Bazaar. Autos, cabs and BMTC buses connect the neighbourhoods throughout the day.",
   },
   {
     q: "What are the operating hours?",
@@ -302,6 +302,34 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
 ];
 
+/** The questions buyers raise before they commit. Add an answer only when the centre has confirmed it. */
+export const BUYING_FAQS: { q: string; a: string }[] = [
+  {
+    q: "Is ₹8,500 the final price for a cabin?",
+    a: "It is the starting price for a solo cabin. The exact figure depends on which cabin is free. Ask for a quote and we will show GST and any deposit.",
+  },
+  {
+    q: "Do I get my deposit back?",
+    a: "Yes. It is refundable when you leave, once dues are cleared and keys and access cards are returned. Refunds take 14 to 21 business days.",
+  },
+  {
+    q: "Am I locked into a long contract?",
+    a: "Cabins and desks are monthly memberships, not a commercial lease. Ask us about notice before you join.",
+  },
+  {
+    q: "Our team is not one, three or six people. Can you fit us?",
+    a: "We list solo, 3-seater and 6-seater cabins. Tell us your team size and start date, and we will tell you what we can do.",
+  },
+  {
+    q: "Can I really come in at night or on a Sunday?",
+    a: "Yes. Cabin and desk members have 24/7 access. Day passes run from 9 AM to 7 PM.",
+  },
+  {
+    q: "Can I try it before I commit?",
+    a: "Yes. Take a free tour, or work here for a day for ₹200.",
+  },
+];
+
 export const LOCATION_FAQS: { q: string; a: string }[] = [
   SITE_FAQS[0],
   {
@@ -309,8 +337,8 @@ export const LOCATION_FAQS: { q: string; a: string }[] = [
     a: "Private cabins, dedicated desks, meeting rooms by the hour, day passes, and a virtual office address for GST and mail.",
   },
   {
-    q: "How do I get to Spacio Workspace by metro or bus?",
-    a: "The centre is about 2.5 km from Lalbagh Metro Station on the Green Line. BMTC stops are a short walk on N.A.T. Road and Gandhi Bazaar. Autos and cabs run throughout the day.",
+    q: "How do I get to Spacio Workspace?",
+    a: "BMTC stops are a two to three minute walk away, on N.A.T. Road and Gandhi Bazaar. By auto or cab, ask for Sree Devi Complex, N.A.T. Road. Call us and we will guide you from the nearest metro station.",
   },
   {
     q: "Who is this coworking space for?",
@@ -333,7 +361,7 @@ export const PRICING_FAQS = [
   },
   {
     q: "Are there hidden fees?",
-    a: "We explain plan inclusions, deposits and any add-ons clearly when you enquire. Confirm GST and deposit details on a tour or WhatsApp.",
+    a: "Ask for your exact quote before you pay. It will show the plan price, GST and any deposit. The deposit is refundable when you leave, once dues are cleared and keys and access cards are returned.",
   },
   {
     q: "Can I try Spacio before taking a monthly plan?",

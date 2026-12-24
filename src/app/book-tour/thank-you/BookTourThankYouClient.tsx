@@ -10,6 +10,7 @@ import { WHATSAPP_URL } from "@/lib/site";
 export function BookTourThankYouClient() {
   const [status, setStatus] = useState<"checking" | "saved" | "whatsapp">("checking");
   const [whatsappUrl, setWhatsappUrl] = useState(WHATSAPP_URL);
+  const [when, setWhen] = useState("");
 
   useEffect(() => {
     trackTourConversion();
@@ -20,7 +21,10 @@ export function BookTourThankYouClient() {
     const enquiry = getLastEnquiry();
     Promise.resolve(enquiry?.saved ?? false).then((saved) => {
       if (!active) return;
-      if (enquiry) setWhatsappUrl(enquiry.whatsappUrl);
+      if (enquiry) {
+        setWhatsappUrl(enquiry.whatsappUrl);
+        setWhen(enquiry.when ?? "");
+      }
       setStatus(saved ? "saved" : "whatsapp");
     });
     return () => {
@@ -41,7 +45,7 @@ export function BookTourThankYouClient() {
         </h1>
         <p role="status" className="mt-4 text-lg text-neutral-700">
           {status === "saved"
-            ? "Your visit is confirmed once you hear from us by phone or WhatsApp. For a quicker reply, press send in WhatsApp too."
+            ? `${when ? `You asked for ${when}. ` : ""}It is confirmed once you hear from us by phone or WhatsApp. For a quicker reply, press send in WhatsApp too.`
             : status === "whatsapp"
               ? "Your tour details are ready in WhatsApp. Press send there so your request reaches us, and we will confirm your visit."
               : "This takes a few seconds."}

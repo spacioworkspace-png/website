@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
           Privacy Policy
         </h1>
-        <p className="text-neutral-600 mb-12">Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <p className="text-neutral-600 mb-12">Last updated: 24 December 2026</p>
 
         <div className="prose prose-lg max-w-none space-y-8 text-neutral-700">
           <section>
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-2xl font-bold text-neutral-900 mt-8 mb-4">3. How We Use Your Information</h2>
-            <p>We use your information for the following purposes:</p>
+            <p>We use your information for the following purposes. When you send a form on this website, we save your enquiry and how you reached the site, so that we can reply:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>To provide and manage our coworking space services</li>
               <li>To process payments and manage billing</li>

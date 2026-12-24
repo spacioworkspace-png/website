@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FaqSection } from "@/components/FaqSection";
-import { PublicTransportSection } from "@/components/PublicTransportSection";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
 import { ADDRESS, MAPS_URL, PHONE_DISPLAY, PHONE_HREF, SITE_FAQS, whatsappUrl } from "@/lib/site";
@@ -10,7 +9,7 @@ import { WA } from "@/lib/whatsapp-messages";
 export const metadata = pageMeta({
   title: "Coworking Space Near Jayanagar | Spacio Basavanagudi",
   description:
-    "Looking for coworking near Jayanagar? Spacio Workspace is a short ride away in Basavanagudi — private cabins, desks, day pass and virtual office.",
+    "Working from Jayanagar? Our one centre is in neighbouring Basavanagudi, with desks at ₹4,000 a month and private cabins from ₹8,500.",
   path: "/locations/jayanagar",
   keywords: [
     ...SEO_KEYWORDS.location,
@@ -42,12 +41,11 @@ export default function JayanagarNearbyPage() {
           <div className="max-w-3xl">
             <span className="badge-premium mb-4 inline-block">Near Jayanagar · South Bengaluru</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight">
-              Coworking space near Jayanagar — based in{" "}
-              <span className="text-gradient">Basavanagudi</span>.
+              Coworking space near Jayanagar, based in Basavanagudi
             </h1>
             <p className="mt-5 text-lg text-neutral-700 leading-relaxed">
               Spacio Workspace does not have a Jayanagar branch. Our centre sits in Basavanagudi on N.A.T. Road,
-              Gandhi Bazaar — a short ride from Jayanagar for founders, consultants and teams across South Bengaluru.
+              Gandhi Bazaar, a short ride from Jayanagar for founders, consultants and teams across South Bengaluru.
             </p>
           </div>
 
@@ -65,9 +63,8 @@ export default function JayanagarNearbyPage() {
             <div className="rounded-3xl border border-primary/15 bg-gradient-to-br from-white to-orange-50/50 p-6 sm:p-8">
               <h2 className="text-2xl md:text-3xl font-bold text-neutral-900">How to reach from Jayanagar</h2>
               <ul className="mt-5 space-y-3 text-neutral-700 leading-relaxed list-disc pl-5">
-                <li>Autos and cabs typically take 10–20 minutes depending on traffic.</li>
+                <li>Take an auto or cab. The time depends on traffic.</li>
                 <li>Approach via N.A.T. Road / Gandhi Bazaar into Basavanagudi.</li>
-                <li>Lalbagh Metro (Green Line) is about 2.5 km from the centre.</li>
                 <li>BMTC routes serve Gandhi Bazaar and surrounding corridors.</li>
               </ul>
               <p className="mt-6 text-sm text-neutral-800 leading-relaxed">
@@ -107,13 +104,13 @@ export default function JayanagarNearbyPage() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { href: "/workspaces/day-pass", label: "Day Pass", detail: "Flexible 9 AM–7 PM coworking days" },
-              { href: "/workspaces/dedicated-desks", label: "Dedicated Desks", detail: "A consistent everyday seat" },
+              { href: "/workspaces/day-pass", label: "Day Pass", detail: "A seat from 9 AM to 7 PM" },
+              { href: "/workspaces/dedicated-desks", label: "Dedicated Desks", detail: "Your own seat and locker" },
               { href: "/workspaces/virtual-office", label: "Virtual Office", detail: "Basavanagudi business address" },
-              { href: "/workspaces/solo-cabin", label: "Private Cabins", detail: "Enquire for limited availability" },
-              { href: "/workspaces/meeting-rooms", label: "Meeting Rooms", detail: "AV-ready rooms for 4–12" },
+              { href: "/workspaces/solo-cabin", label: "Private Cabins", detail: "For one, three or six people" },
+              { href: "/workspaces/meeting-rooms", label: "Meeting Rooms", detail: "For about 4 to 12 people, by the hour" },
               { href: "/locations/basavanagudi", label: "Basavanagudi guide", detail: "Neighbourhood and landmarks" },
             ].map((item) => (
               <Link
@@ -129,8 +126,7 @@ export default function JayanagarNearbyPage() {
         </div>
       </section>
 
-      <PublicTransportSection />
-      <FaqSection items={faqs} title="Jayanagar travellers — FAQs" />
+      <FaqSection items={faqs} title="Coming from Jayanagar" />
     </div>
   );
 }

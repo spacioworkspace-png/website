@@ -12,7 +12,7 @@ export function PlanSeo({ planId }: { planId: string }) {
   return (
     <>
       <JsonLd data={serviceOfferJsonLd(planId)} />
-      <FaqSection items={cost ? [cost, ...plan.faqs] : plan.faqs} title={`Questions about ${plan.name}`} />
+      <FaqSection items={cost ? [cost, ...plan.faqs] : plan.faqs} title={`${plan.name}: common questions`} />
     </>
   );
 }

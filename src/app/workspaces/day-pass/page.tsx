@@ -1,13 +1,12 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
-import { priceInText } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
-  title: `Coworking Day Pass in Bangalore, ${priceInText("day-pass")} | Spacio`,
+  title: "Coworking Day Pass in Bangalore, ₹200 a day | Spacio",
   description:
-    `Coworking day pass at ${priceInText("day-pass")} in Basavanagudi, South Bangalore. Seat, 1Gbps WiFi, tea and coffee, 9 AM–7 PM. Call or WhatsApp for seats.`,
+    "A seat in Basavanagudi from 9 AM to 7 PM for ₹200, with fast internet, tea and coffee. Message us on WhatsApp to confirm a seat for today.",
   path: "/workspaces/day-pass",
   keywords: [...SEO_KEYWORDS.dayPass],
   ogImage: "/images/workspace-green-screens.jpg",
@@ -18,50 +17,23 @@ export default function DayPassPage() {
   return (
     <ServicePageShell
       planId="day-pass"
-      eyebrow="Day Pass · Basavanagudi"
-      title="Coworking day pass in Basavanagudi, Bangalore"
-      tagline="Step into a better working day."
-      lead="A Spacio day pass gives you a full day of productive coworking in Basavanagudi — 9 AM to 7 PM — with high-speed internet and a professional setting. Ideal when you need flexibility without a monthly commitment."
-      heroImage="/images/workspace-green-screens.jpg"
-      heroImageAlt="Day pass coworking area at Spacio Workspace Basavanagudi"
+      eyebrow="Coworking day pass in Basavanagudi, Bangalore"
+      title="A proper office for the day, ₹200"
+      lead="A seat, fast internet, tea and coffee, from 9 AM to 7 PM."
+      heroImage="/images/workspace-yellow-green-walls.jpg"
+      heroImageAlt="Glass-walled cabins in the shared workspace"
       trackingLocation="day-pass-hero"
       whatsappMessage={WA.dayPass}
-      highlights={["9 AM – 7 PM access", "1Gbps internet", "Enquire for availability"]}
-      features={[
-        { title: "Daytime access", description: "Work from 9 AM to 7 PM in a calm, professional Basavanagudi centre." },
-        { title: "Reliable connectivity", description: "1Gbps fibre for calls, uploads and everyday business tools." },
-        { title: "Shared workspace", description: "A seat in our coworking area with natural light and a composed atmosphere." },
-        { title: "Pantry access", description: "Tea and coffee available during your day-pass visit." },
-        { title: "Meeting room add-ons", description: "Enquire if you need a private room for a client conversation." },
-        { title: "No long lock-in", description: "Use Spacio for a day when you need it, with no monthly commitment." },
-      ]}
-      storyTitle="Perfect for focused days away from home."
-      storyBody={[
-        "Whether you are visiting South Bengaluru, between offices, or simply need a better setting for the day, a day pass keeps work simple.",
-        "Day-pass hours are separate from 24/7 member access — guests work 9 AM to 7 PM.",
-      ]}
-      storyBullets={[
-        "Workspace seat with high-speed WiFi and common areas",
-        "Printing support available on request",
-        "Purchase or arrange on arrival after confirming availability",
-      ]}
-      storyImage="/images/workspace-orange-screens.jpg"
-      storyImageAlt="Open coworking seating at Spacio Workspace"
-      termsTitle="Clear terms. Flexible access."
-      termsBody="Call, WhatsApp us or visit to confirm today’s availability."
-      termsFacts={["Access: 9 AM – 7 PM", "Location: Basavanagudi", "Internet: 1Gbps", "Best for: flexible day work"]}
-      audiences={[
-        { title: "Freelancers", description: "A professional day base for client work, proposals and focused deep work." },
-        { title: "Remote employees", description: "A composed alternative to cafés when you need reliable calls and WiFi." },
-        { title: "Visiting professionals", description: "In South Bengaluru for the day and need somewhere serious to work." },
-      ]}
-      ctaTitle="Ready for a better working day?"
-      ctaBody="Enquire on WhatsApp for day-pass availability, or schedule a short visit to see the space."
-      related={[
-        { href: "/workspaces/dedicated-desks", label: "Dedicated desks" },
-        { href: "/workspaces/meeting-rooms", label: "Meeting rooms" },
-        { href: "/workspaces/virtual-office", label: "Virtual office" },
-      ]}
+      main="Get a seat for today"
+      mainOnWhatsApp
+      bodyTitle="Here by mid-morning"
+      body={["For a day between offices, a visit to South Bengaluru, or a deadline that home will not let you meet."]}
+      included={["A seat from 9 AM to 7 PM", "1 Gbps internet", "Tea and coffee", "Printing on request", "Shared areas"]}
+      steps={{"title": "How it works", "items": ["Message us on WhatsApp with the day you want.", "We confirm your seat.", "Arrive any time after 9 AM."]}}
+      note={{"title": "Good to know:", "text": "Day passes are not refundable, so check the date before you pay."}}
+      quoteId="internet"
+      form={{"heading": "Coming another day?", "text": "Send us the date and we will confirm your seat.", "need": "Day pass", "hint": "For example: this Thursday, two people"}}
+      related={[{"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}, {"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}, {"href": "/workspaces/solo-cabin", "label": "Private cabins"}]}
     />
   );
 }

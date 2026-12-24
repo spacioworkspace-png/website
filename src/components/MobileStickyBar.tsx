@@ -34,7 +34,7 @@ export function MobileStickyBar() {
           href="/book-tour"
           className="inline-flex items-center justify-center min-h-[48px] rounded-xl bg-primary px-3 text-sm font-semibold text-white shadow-md shadow-primary/25"
         >
-          Schedule a Tour
+          Book a tour
         </Link>
       </div>
     </div>
