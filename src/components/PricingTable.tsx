@@ -6,11 +6,11 @@ import { whatsappMessageForPlan } from "@/lib/whatsapp-messages";
 const SEATS: Record<string, number> = { "three-seater-cabin": 3, "six-seater-cabin": 6 };
 
 /** Every plan and price in one table. On phones the hours move under the plan name. */
-export function PricingTable({ origin = "pricing" }: { origin?: string }) {
+export function PricingTable({ origin = "pricing", heading }: { origin?: string; /** Shown above the table. Without it the heading is for screen readers only. */ heading?: string }) {
   return (
     <section className="mx-auto max-w-7xl px-4" aria-labelledby="plans-table-heading">
-      <h2 id="plans-table-heading" className="sr-only">
-        All prices
+      <h2 id="plans-table-heading" className={heading ? "mb-6 text-3xl text-neutral-900 md:text-4xl" : "sr-only"}>
+        {heading ?? "All prices"}
       </h2>
       <table className="w-full border-collapse text-left">
         <thead className="border-b-2 border-primary text-sm text-neutral-900">

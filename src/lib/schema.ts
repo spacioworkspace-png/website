@@ -27,6 +27,38 @@ export function faqJsonLd(faqs: Faq[]) {
   };
 }
 
+/** A page of photos, with the dates it was first published and last changed. */
+export function imageGalleryJsonLd(page: {
+  path: string;
+  name: string;
+  datePublished: string;
+  dateModified: string;
+  photos: { file: string; caption: string; alt: string }[];
+  citations: { url: string; name: string }[];
+}) {
+  const url = `${SITE_URL}${page.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "@id": `${url}#gallery`,
+    url,
+    name: page.name,
+    inLanguage: "en-IN",
+    datePublished: page.datePublished,
+    dateModified: page.dateModified,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    about: { "@id": `${SITE_URL}/#localbusiness` },
+    image: page.photos.map((photo) => ({
+      "@type": "ImageObject",
+      contentUrl: `${SITE_URL}/images/${photo.file}.jpg`,
+      name: photo.caption,
+      caption: photo.alt,
+    })),
+    citation: page.citations.map((source) => ({ "@type": "CreativeWork", name: source.name, url: source.url })),
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
