@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE_URL}${plan.image}`],
     })),
     { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/students", changeFrequency: "monthly", priority: 0.8 },
     {
       path: "/locations/basavanagudi",
       changeFrequency: "weekly",

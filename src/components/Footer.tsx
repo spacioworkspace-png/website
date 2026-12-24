@@ -80,6 +80,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/students" className="text-neutral-700 hover:text-primary transition-colors duration-300">
+                  For students
+                </Link>
+              </li>
+              <li>
                 <Link href="/gallery" className="text-neutral-700 hover:text-primary transition-colors duration-300">
                   Gallery
                 </Link>

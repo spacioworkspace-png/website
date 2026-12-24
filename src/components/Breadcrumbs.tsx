@@ -12,6 +12,7 @@ const LABELS: Record<string, string> = {
   basavanagudi: "Basavanagudi",
   jayanagar: "Near Jayanagar",
   gallery: "Gallery",
+  students: "For students",
   reviews: "Reviews",
   contact: "Contact",
   "book-tour": "Book a tour",

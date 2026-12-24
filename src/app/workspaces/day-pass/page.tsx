@@ -33,7 +33,7 @@ export default function DayPassPage() {
       note={{"title": "Good to know:", "text": "Day passes are not refundable, so check the date before you pay."}}
       quoteId="internet"
       form={{"heading": "Coming another day?", "text": "Send us the date and we will confirm your seat.", "need": "Day pass", "hint": "For example: this Thursday, two people"}}
-      related={[{"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}, {"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}, {"href": "/workspaces/solo-cabin", "label": "Private cabins"}]}
+      related={[{"href": "/students", "label": "For students"}, {"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}, {"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}, {"href": "/workspaces/solo-cabin", "label": "Private cabins"}]}
     />
   );
 }
