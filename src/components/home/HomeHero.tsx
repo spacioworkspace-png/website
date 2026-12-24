@@ -5,8 +5,7 @@ import { GOOGLE_RATING } from "@/lib/google-rating";
 import { WA } from "@/lib/whatsapp-messages";
 import styles from "./HomeHero.module.css";
 
-/** Optimized private cabin — best LCP asset for premium hero photography. */
-const HERO_IMAGE = "/images/hero-solo-cabin.jpg";
+const HERO_IMAGE = "/images/office-corridor-glass-partitions.jpg";
 
 export function HomeHero() {
   return (
@@ -56,7 +55,7 @@ export function HomeHero() {
           <figure className={styles.figure}>
             <Image
               src={HERO_IMAGE}
-              alt="Private solo cabin interior at Spacio Workspace, Basavanagudi, Bangalore"
+              alt="Corridor of glass-walled private cabins under a lit wooden ceiling at Spacio Workspace, Basavanagudi, Bangalore"
               fill
               className={styles.image}
               priority
