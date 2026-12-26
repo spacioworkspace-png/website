@@ -9,8 +9,8 @@ export function SeasonBar() {
   return (
     <aside className={styles.bar} aria-label="Season's greetings">
       <p>
-        {season === "christmas" ? "Merry Christmas from Spacio." : "Happy New Year from Spacio."}{" "}
-        <Link href="/book-tour">Book a New Year tour</Link>
+        {season === "christmas" ? "Merry Christmas. We are open." : "Happy New Year from Spacio."}{" "}
+        <Link href="/book-tour">{season === "christmas" ? "Book a tour" : "Book a New Year tour"}</Link>
       </p>
     </aside>
   );

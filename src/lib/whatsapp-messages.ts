@@ -5,7 +5,7 @@ export const WA = {
   tour: "Hello Spacio, I would like to schedule a private tour of your Basavanagudi workspace.",
   dayPass:
     "Hello Spacio, is a day-pass seat free today?",
-  student: "Hello Spacio, I am a student at (college). Is a day-pass seat free on (date)?",
+  student: "Hello Spacio, I am a student at (college). Is a ₹150 student day-pass seat free on (date)?",
   privateCabin: "Hello Spacio, I'd like to explore the available private cabins.",
   soloCabin: "Hello Spacio, I'd like to know which solo cabins are free, from (start date).",
   threeSeater: "Hello Spacio, I'd like to know if a 3-seater cabin is free, from (start date).",

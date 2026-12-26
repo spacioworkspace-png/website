@@ -1,6 +1,7 @@
 import { ServicePageShell } from "@/components/service/ServicePageShell";
 import { pageMeta } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
+import { STUDENT_DAY_PASS } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
@@ -30,7 +31,7 @@ export default function DayPassPage() {
       body={["For a day between offices, a visit to South Bengaluru, or a deadline that home will not let you meet."]}
       included={["A seat from 9 AM to 7 PM", "1 Gbps internet", "Tea and coffee", "Printing on request", "Shared areas"]}
       steps={{"title": "How it works", "items": ["Message us on WhatsApp with the day you want.", "We confirm your seat.", "Arrive any time after 9 AM."]}}
-      note={{"title": "Good to know:", "text": "Day passes are not refundable, so check the date before you pay."}}
+      note={{"title": "Good to know:", "text": `Students aged 18 or over pay ₹${STUDENT_DAY_PASS} a day. Day passes are not refundable, so check the date before you pay.`}}
       quoteId="internet"
       form={{"heading": "Coming another day?", "text": "Send us the date and we will confirm your seat.", "need": "Day pass", "hint": "For example: this Thursday, two people"}}
       related={[{"href": "/students", "label": "For students"}, {"href": "/workspaces/dedicated-desks", "label": "Dedicated desks"}, {"href": "/workspaces/meeting-rooms", "label": "Meeting rooms"}, {"href": "/workspaces/solo-cabin", "label": "Private cabins"}]}

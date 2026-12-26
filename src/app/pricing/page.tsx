@@ -1,3 +1,4 @@
+import { STUDENT_DAY_PASS } from "@/lib/site";
 import Link from "next/link";
 import { EnquirySection } from "@/components/EnquirySection";
 import { PageIntro } from "@/components/PageIntro";
@@ -50,7 +51,7 @@ export default function PricingPage() {
           <div className="accent-rule py-5">
             <dt className="font-semibold text-neutral-900">GST and day passes</dt>
             <dd className="mt-1 leading-relaxed text-neutral-700">
-              Ask us to show GST in your quote. Day passes are not refundable once bought.
+              Ask us to show GST in your quote. Students aged 18 or over pay ₹{STUDENT_DAY_PASS} for a day pass. Day passes are not refundable once bought.
             </dd>
           </div>
         </dl>

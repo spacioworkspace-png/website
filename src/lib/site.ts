@@ -70,6 +70,9 @@ export const OVERVIEW_VIDEO_TOUR = {
   poster: "/images/building-exterior-sree-devi-complex.jpg",
 };
 
+/** Student price for a day pass, in rupees. Students must be 18 or over. */
+export const STUDENT_DAY_PASS = 150;
+
 export const PLANS: Plan[] = [
   {
     id: "day-pass",
@@ -89,6 +92,14 @@ export const PLANS: Plan[] = [
       {
         q: "Can I book a day pass at Spacio Workspace?",
         a: "Yes. Day passes are available for single-day coworking access from 9 AM to 7 PM, including high-speed WiFi and common areas. WhatsApp us to check seats.",
+      },
+      {
+        q: "Is there a student price for the day pass?",
+        a: `Yes. Students aged 18 or over pay ₹${STUDENT_DAY_PASS} a day instead of ₹200. Tell us your college when you message.`,
+      },
+      {
+        q: "Can I use a day pass on a Sunday?",
+        a: "Yes, we are open on Sundays. Message us first to check that a seat is free.",
       },
       {
         q: "What is included in a Spacio day pass?",
@@ -294,7 +305,7 @@ export const SITE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What are the operating hours?",
-    a: "Cabin and dedicated-desk members have 24/7 access. Day-pass guests work 9 AM–7 PM. Visit tours are arranged by appointment.",
+    a: "Cabin and dedicated-desk members have 24/7 access. Day-pass guests work 9 AM–7 PM. We are open on Sundays. Visit tours are arranged by appointment.",
   },
   {
     q: "How can I enquire about membership?",
@@ -322,7 +333,7 @@ export const BUYING_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I really come in at night or on a Sunday?",
-    a: "Yes. Cabin and desk members have 24/7 access. Day passes run from 9 AM to 7 PM.",
+    a: "Yes. Cabin and desk members have 24/7 access, and we are open on Sundays. Day passes run from 9 AM to 7 PM.",
   },
   {
     q: "Can I try it before I commit?",

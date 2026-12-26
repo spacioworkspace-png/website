@@ -5,13 +5,13 @@ import { EnquirySection } from "@/components/EnquirySection";
 import { FaqSection } from "@/components/FaqSection";
 import { PageIntro } from "@/components/PageIntro";
 import { pageMeta } from "@/lib/seo";
-import { getPlan, priceLabel } from "@/lib/site";
+import { getPlan, priceLabel, STUDENT_DAY_PASS } from "@/lib/site";
 import { WA } from "@/lib/whatsapp-messages";
 
 export const metadata = pageMeta({
   title: "Study Space for Students in Basavanagudi | Spacio",
   description:
-    "A desk, fast internet, tea and coffee for ₹200 a day, close to BMS College of Engineering and National College, Basavanagudi. Message us to check a seat.",
+    "A desk, fast internet, tea and coffee for ₹150 a day for students, close to BMS College of Engineering and National College, Basavanagudi. Message us to check a seat.",
   path: "/students",
   keywords: ["study space Basavanagudi", "study room Basavanagudi", "coworking space for students Bangalore"],
   ogImage: "/images/workspace-orange-screens.jpg",
@@ -22,6 +22,7 @@ const WAYS = [
   {
     need: "One good day",
     planId: "day-pass",
+    price: `₹${STUDENT_DAY_PASS} a day for students`,
     text: "For a deadline, a mock test or the week before exams. A seat from 9 AM to 7 PM, with fast internet, tea and coffee.",
     link: "See the day pass",
   },
@@ -68,11 +69,19 @@ const COLLEGES = [
 const FAQS = [
   {
     q: "How much does it cost to study at Spacio for a day?",
-    a: "A day pass is ₹200. It covers a seat from 9 AM to 7 PM, fast internet, tea and coffee.",
+    a: "₹150 for students. The usual price is ₹200. It covers a seat from 9 AM to 7 PM, fast internet, tea and coffee.",
   },
   {
     q: "Is a day pass or a monthly desk cheaper?",
-    a: "Twenty day passes cost ₹4,000, the same as a dedicated desk for a month. If you will come more than 20 days, take the desk. You also get a locker and access at any hour.",
+    a: "Up to 26 days a month, student day passes cost less than the ₹4,000 desk. The desk also gives you a locker and access at any hour, so it can still be worth it before exams.",
+  },
+  {
+    q: "How do I get the student price?",
+    a: "Tell us your college when you message to check a seat. You need to be 18 or over.",
+  },
+  {
+    q: "Are you open on Sundays?",
+    a: "Yes. Message us first to check that a seat is free.",
   },
   {
     q: "Can I study here at night?",
@@ -97,7 +106,7 @@ export default function StudentsPage() {
       <PageIntro
         eyebrow="Study space for students in Basavanagudi, Bangalore"
         title="Library full? Home too loud?"
-        text="Get a desk for the day for ₹200, with fast internet, tea and coffee, from 9 AM to 7 PM. We are on N.A.T. Road, close to Gandhi Bazaar."
+        text="Students aged 18 or over get a desk for the day for ₹150, with fast internet, tea and coffee, from 9 AM to 7 PM, Sundays included. We are on N.A.T. Road, close to Gandhi Bazaar."
       >
         <WhatsAppLink location="students-hero-whatsapp" message={WA.student} variant="inherit" className="btn-main">
           Check a seat on WhatsApp
@@ -131,7 +140,7 @@ export default function StudentsPage() {
             return (
               <li key={way.planId} className="accent-rule py-6">
                 <h3 className="text-xl font-semibold text-neutral-900">{way.need}</h3>
-                <p className="mt-2 text-lg font-semibold text-[var(--orange-ink)]">{priceLabel(plan)}</p>
+                <p className="mt-2 text-lg font-semibold text-[var(--orange-ink)]">{way.price ?? priceLabel(plan)}</p>
                 <p className="mt-3 leading-relaxed text-neutral-700">{way.text}</p>
                 <p className="mt-4">
                   <Link href={plan.path} className={link}>

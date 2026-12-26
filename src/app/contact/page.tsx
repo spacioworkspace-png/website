@@ -63,7 +63,7 @@ export default function ContactPage() {
               {[
                 ["Monday to Friday", "9 AM to 7 PM"],
                 ["Saturday", "10 AM to 5 PM"],
-                ["Sunday", "Closed to visitors"],
+                ["Sunday", "Open"],
                 ["Cabin and desk members", "24/7 access"],
               ].map(([day, hours]) => (
                 <div key={day} className="flex justify-between gap-6 border-t border-neutral-200 py-2.5">
